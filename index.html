@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopPhoto Kit – Batch Resize Product Photos for Etsy, Amazon, Shopify & eBay</title>
+<meta name="description" content="Resize, pad and crop product photos in bulk to Etsy, Amazon, Shopify and eBay sizes. Runs entirely in your browser, so your photos are never uploaded.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="/">ShopPhoto Kit</a>
+  <nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/about">About</a></nav>
+</header>
+<main>
+  <h1>Batch-resize product photos for your marketplace listings</h1>
+  <p class="lead">Drop in your product photos, pick Etsy, Amazon, Shopify or eBay, and download listing-ready images in one go. Everything runs in your browser, so your photos never leave your computer.</p>
+
+  <div class="card">
+    <div id="drop" class="drop" tabindex="0">
+      <strong>Drop photos here</strong> or click to choose (JPG, PNG, WebP)
+      <input id="file" type="file" accept="image/*" multiple hidden>
+    </div>
+
+    <div class="controls">
+      <div>
+        <label for="preset">Marketplace size</label>
+        <select id="preset">
+          <option value="2000x1500">Etsy listing (4:3, 2000×1500)</option>
+          <option value="2000x2000">Amazon main image (square, 2000×2000)</option>
+          <option value="2048x2048">Shopify product (square, 2048×2048)</option>
+          <option value="1600x1600">eBay listing (square, 1600×1600)</option>
+          <option value="1080x1080">Instagram post (1080×1080)</option>
+          <option value="1080x1350">Instagram portrait (1080×1350)</option>
+          <option value="custom">Custom size…</option>
+        </select>
+      </div>
+      <div id="customBox" hidden>
+        <label>Width × height (px)</label>
+        <div style="display:flex;gap:6px"><input id="cw" type="number" min="16" max="8000" value="1200"><input id="ch" type="number" min="16" max="8000" value="1200"></div>
+      </div>
+      <div>
+        <label for="mode">Fit</label>
+        <select id="mode">
+          <option value="pad">Fit whole photo, fill edges with background</option>
+          <option value="cover">Fill frame, crop edges</option>
+        </select>
+      </div>
+      <div>
+        <label for="bg">Background (for "fit")</label>
+        <select id="bg">
+          <option value="#ffffff">White</option>
+          <option value="#f5f5f5">Light grey</option>
+          <option value="#000000">Black</option>
+        </select>
+      </div>
+      <div>
+        <label for="fmt">Format &amp; quality</label>
+        <select id="fmt">
+          <option value="image/jpeg|0.9">JPG, high quality</option>
+          <option value="image/jpeg|0.8">JPG, smaller files</option>
+          <option value="image/png|1">PNG (lossless)</option>
+          <option value="image/webp|0.9">WebP</option>
+        </select>
+      </div>
+      <div>
+        <label for="prefix">File name prefix (optional)</label>
+        <input id="prefix" type="text" placeholder="e.g. blue-mug">
+      </div>
+    </div>
+
+    <button id="run" class="btn" disabled>Resize photos</button>
+    <button id="zip" class="btn secondary" disabled>Download all as ZIP (Pro)</button>
+    <p id="status" class="note"></p>
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <h2>Why sellers use it</h2>
+  <div class="features">
+    <div class="card"><strong>Private by design</strong><p class="note">Photos are processed on your device with your browser's built-in canvas. Nothing is uploaded to a server.</p></div>
+    <div class="card"><strong>One click for a whole shoot</strong><p class="note">Resize dozens of photos at once instead of editing them one by one.</p></div>
+    <div class="card"><strong>No stretched products</strong><p class="note">"Fit" keeps the whole product and adds clean edges, so nothing gets distorted or cut off.</p></div>
+  </div>
+
+  <h2>Size guide</h2>
+  <p class="note">These are common recommended sizes. Marketplaces update their rules, so check each platform's current image guidelines before listing.</p>
+  <table>
+    <tr><th>Platform</th><th>Preset</th><th>Notes</th></tr>
+    <tr><td>Etsy</td><td>2000×1500 (4:3)</td><td>Landscape 4:3 thumbnails crop cleanly in search results.</td></tr>
+    <tr><td>Amazon</td><td>2000×2000</td><td>Main images usually need a pure white background; large images enable zoom.</td></tr>
+    <tr><td>Shopify</td><td>2048×2048</td><td>Square images keep product grids consistent.</td></tr>
+    <tr><td>eBay</td><td>1600×1600</td><td>Larger photos display better in the gallery and zoom view.</td></tr>
+  </table>
+
+  <h2>Free vs Pro</h2>
+  <p>Free: up to 10 photos per batch, downloaded one by one. <a href="/pricing">Pro</a>: unlimited batch size and one-click ZIP download, for a one-time payment.</p>
+</main>
+<footer class="site">
+  <div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div>
+  <div>© 2026 ShopPhoto Kit</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const FREE_LIMIT = 10;
+const isPro = () => { try { return localStorage.getItem('spk_pro') === '1'; } catch (e) { return false; } };
+const $ = id => document.getElementById(id);
+let files = [], outputs = [];
+
+const drop = $('drop'), input = $('file');
+drop.onclick = () => input.click();
+drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') input.click(); };
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+drop.ondragleave = () => drop.classList.remove('over');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); };
+input.onchange = () => addFiles(input.files);
+$('preset').onchange = () => { $('customBox').hidden = $('preset').value !== 'custom'; };
+
+function addFiles(list) {
+  files = [...list].filter(f => f.type.startsWith('image/'));
+  outputs = []; $('grid').innerHTML = ''; $('zip').disabled = true;
+  let msg = files.length + ' photo(s) selected.';
+  if (!isPro() && files.length > FREE_LIMIT) msg += ` The free version processes the first ${FREE_LIMIT}. <a href="/pricing">Go Pro</a> for unlimited.`;
+  $('status').innerHTML = msg;
+  $('run').disabled = files.length === 0;
+}
+
+function size() {
+  if ($('preset').value === 'custom') return [clamp(+$('cw').value), clamp(+$('ch').value)];
+  return $('preset').value.split('x').map(Number);
+}
+const clamp = v => Math.max(16, Math.min(8000, Math.round(v) || 1200));
+
+function loadImage(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { res(img); URL.revokeObjectURL(url); };
+    img.onerror = () => { rej(new Error('Could not read ' + file.name)); URL.revokeObjectURL(url); };
+    img.src = url;
+  });
+}
+
+async function process(file, W, H, mode, bg, type, q) {
+  const img = await loadImage(file);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  if (type !== 'image/png' || mode === 'pad') { ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); }
+  const s = mode === 'cover' ? Math.max(W / img.width, H / img.height) : Math.min(W / img.width, H / img.height);
+  const w = img.width * s, h = img.height * s;
+  ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+  return new Promise(r => c.toBlob(r, type, q));
+}
+
+$('run').onclick = async () => {
+  const [W, H] = size(), mode = $('mode').value, bg = $('bg').value;
+  const [type, q] = $('fmt').value.split('|'); const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[type];
+  const prefix = $('prefix').value.trim().replace(/[^\w-]+/g, '-');
+  const batch = isPro() ? files : files.slice(0, FREE_LIMIT);
+  $('run').disabled = true; outputs = []; $('grid').innerHTML = '';
+  for (let i = 0; i < batch.length; i++) {
+    $('status').textContent = `Processing ${i + 1} of ${batch.length}…`;
+    try {
+      const blob = await process(batch[i], W, H, mode, bg, type, +q);
+      const base = prefix ? `${prefix}-${String(i + 1).padStart(2, '0')}` : batch[i].name.replace(/\.[^.]+$/, '');
+      const name = `${base}-${W}x${H}.${ext}`;
+      outputs.push({ name, blob });
+      const url = URL.createObjectURL(blob);
+      const d = document.createElement('div'); d.className = 'thumb';
+      d.innerHTML = `<img src="${url}" alt=""><a href="${url}" download="${name}">Download</a><br>${name}`;
+      $('grid').appendChild(d);
+    } catch (e) { $('status').textContent = e.message; }
+  }
+  $('status').innerHTML = `Done: ${outputs.length} photo(s) at ${W}×${H}.` + (isPro() ? '' : ' Download each one below, or <a href="/pricing">go Pro</a> to get them all as one ZIP.');
+  $('run').disabled = false; $('zip').disabled = outputs.length === 0;
+};
+
+$('zip').onclick = async () => {
+  if (!isPro()) { location.href = '/pricing'; return; }
+  const zip = new JSZip(); outputs.forEach(o => zip.file(o.name, o.blob));
+  const blob = await zip.generateAsync({ type: 'blob' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'shopphoto-kit.zip'; a.click();
+};
+</script>
+</body>
+</html>
