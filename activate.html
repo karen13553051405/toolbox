@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activate Pro – ShopPhoto Kit</title><meta name="description" content="Activate your ShopPhoto Kit Pro license key."><link rel="stylesheet" href="/style.css"></head>
+<body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
+<main class="legal">
+<h1>Activate Pro</h1>
+<p class="lead">Paste the license key from your purchase confirmation or email.</p>
+<div class="card">
+ <label for="key">License key</label>
+ <input id="key" type="text" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off">
+ <p><button id="go" class="btn">Activate</button></p>
+ <p id="msg" class="note"></p>
+</div>
+<p class="note">Don't have a key yet? <a href="/pricing">Get Pro for $19</a>. Lost your key? Email <a href="mailto:13553051405@163.com">13553051405@163.com</a> with your order email.</p>
+<script>
+const PRODUCT = 'prod_6rYt5t8qH9je714pVt8z6k';
+const msg = t => document.getElementById('msg').textContent = t;
+try { if (localStorage.getItem('spk_pro') === '1') msg('Pro is already active in this browser.'); } catch (e) {}
+document.getElementById('go').onclick = async () => {
+  const key = document.getElementById('key').value.trim();
+  if (!key) return msg('Please paste your license key.');
+  msg('Checking your key…');
+  try {
+    const r = await fetch('https://api.creem.io/v1/client/licenses/activate', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key, instance_name: 'browser-' + Math.random().toString(36).slice(2, 10) })
+    });
+    if (r.status === 404) return msg('That key was not found. Please check it and try again.');
+    if (!r.ok) return msg('Could not check the key right now (error ' + r.status + '). Please try again in a minute.');
+    const d = await r.json();
+    if (d.product_id !== PRODUCT || d.status !== 'active') return msg('This key is not an active ShopPhoto Kit Pro license.');
+    localStorage.setItem('spk_pro', '1'); localStorage.setItem('spk_key', key);
+    if (d.instance && d.instance.id) localStorage.setItem('spk_instance', d.instance.id);
+    msg('Pro is now active in this browser. Redirecting…');
+    setTimeout(() => location.href = '/', 1200);
+  } catch (e) { msg('Could not reach the license server. Please check your connection and try again.'); }
+};
+</script>
+</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
