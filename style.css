@@ -34,3 +34,4 @@ th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 footer.site{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 footer.site a{color:var(--muted);margin-right:14px}
 .legal{max-width:760px}
+.tablewrap{overflow-x:auto}.tablewrap table{min-width:640px}

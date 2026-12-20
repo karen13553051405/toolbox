@@ -12,7 +12,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/style.css"></head>
 <body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
 <main class="{cls}">"""
-FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
+FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
 """
 pages = {
 "activate": ("Activate Pro", "Activate your ShopPhoto Kit Pro license key.", "legal", f"""
@@ -240,7 +240,132 @@ guides = {
 <li><a href="https://www.ebay.com/sellercenter/listings/photo-tips" rel="nofollow">eBay Seller Center: Photo tips</a></li>
 </ul>
 """),
+"marketplace-image-sizes": ("Marketplace Product Image Size Cheat Sheet (2026)", "Etsy, Amazon, Shopify and eBay product photo sizes side by side: minimums, recommended sizes, file limits and photo counts, with links to each official rule.", "legal", f"""
+<h1>Product image sizes for every marketplace, side by side</h1>
+<div class="card"><strong>Quick answer:</strong> if you sell on several marketplaces, a <strong>2000×2000 px square</strong> photo works almost everywhere. It meets Etsy's 2,000 px recommendation, enables zoom on Amazon, and is well above eBay's 500 px minimum. Shopify stores commonly use 2048×2048.</div>
+{CHECKED}
+<h2>The cheat sheet</h2>
+<div class="tablewrap"><table>
+<tr><th>Marketplace</th><th>Minimum</th><th>Recommended</th><th>Limits</th><th>Photos per listing</th><th>Our preset</th></tr>
+<tr><td><a href="/etsy-image-size">Etsy</a></td><td>First photo under 635 px may rank lower in search</td><td>At least 2,000 px wide and tall</td><td>No animated GIFs; transparency shows as black</td><td>Up to 20</td><td><a href="/?preset=etsy">2000×2000</a></td></tr>
+<tr><td><a href="/amazon-image-requirements">Amazon</a></td><td>500 px on the longest side</td><td>Over 1,000 px for zoom; 2000×2000 is a safe choice</td><td>Up to 10,000 px; JPEG, TIFF, PNG or non-animated GIF; pure white main image</td><td>At least 6 recommended</td><td><a href="/?preset=amazon">2000×2000</a></td></tr>
+<tr><td><a href="/shopify-image-size">Shopify</a></td><td>No hard minimum; about 800 px looks soft when zoomed</td><td>2048×2048 is the common choice</td><td>5000×5000 px (25 MP) and 20 MB</td><td>Depends on your theme</td><td><a href="/?preset=shopify">2048×2048</a></td></tr>
+<tr><td><a href="/ebay-photo-size">eBay</a></td><td>500 px on the longest side</td><td>About 1600×1600</td><td>12 MB per photo; no borders</td><td>At least 1 required</td><td><a href="/?preset=ebay">1600×1600</a></td></tr>
+</table></div>
+<p class="note">"Recommended" means what the platform itself recommends, except Shopify's 2048 px, which is common practice rather than an official Shopify number.</p>
+<h2>One photo set for every marketplace</h2>
+<p>Most multi-channel sellers shoot once and list everywhere. The simplest workflow:</p>
+<ol>
+<li>Shoot or export your originals as large as your camera allows.</li>
+<li>Make a square 2000×2000 set. It fits Etsy, Amazon and eBay without any further changes.</li>
+<li>If your Shopify theme looks best at 2048 px, make a second set with the Shopify preset. It takes seconds.</li>
+<li>For Amazon main images, use a pure white background, and use <em>Fit</em> with white padding so nothing gets cropped.</li>
+</ol>
+<p><a class="btn" href="/">Resize a batch for free</a></p>
+<p class="note">Runs in your browser. Your photos are never uploaded.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Mixing shapes in one listing.</strong> Thumbnails crop differently on each platform. Keeping every photo square avoids surprises.</li>
+<li><strong>Upscaling small photos.</strong> Stretching a 600 px photo to 2,000 px meets the number but looks blurry. Reshoot instead.</li>
+<li><strong>Adding borders or text to the main photo.</strong> eBay doesn't allow borders, and Amazon doesn't allow text, logos or badges on the main image.</li>
+<li><strong>Huge PNG files.</strong> For photos, high-quality JPG gives much smaller files with no visible difference.</li>
+</ul>
+<h2>What about Poshmark, Mercari and Depop?</h2>
+<p>These resale apps don't publish pixel requirements. Their help pages focus on photo count instead: Mercari allows up to 12 photos per listing, and Depop allows up to 4 photos and a video in the app, or up to 8 photos on the web. Square photos are the safe choice for all three. Poshmark tested a switch from square to portrait photos in late 2025, so check how your covershot looks after uploading.</p>
+<h2>Official sources</h2>
+<ul>
+<li><a href="https://help.etsy.com/hc/articles/115015663347" rel="nofollow">Etsy Help: Requirements and best practices for images</a></li>
+<li><a href="https://sellercentral.amazon.com/gp/help/external/G9FUUH87RBNXGKB7" rel="nofollow">Amazon Seller Central: Technical image file requirements</a></li>
+<li><a href="https://help.shopify.com/en/manual/online-store/images/theme-images" rel="nofollow">Shopify Help Center: Theme images</a></li>
+<li><a href="https://www.ebay.com/help/policies/listing-policies/picture-policy?id=4370" rel="nofollow">eBay: Picture policy</a></li>
+<li><a href="https://www.mercari.com/us/help_center/article/451" rel="nofollow">Mercari: Creating a listing</a></li>
+<li><a href="https://depophelp.zendesk.com/hc/en-gb/articles/360032716413-Listing-on-Depop" rel="nofollow">Depop Help: How to list an item</a></li>
+</ul>
+"""),
 }
+CALC = r"""
+<h1>Etsy fee calculator</h1>
+<p class="lead">See exactly what Etsy takes from a sale and what you keep. Works for US, UK, Canada, Australia and EU shops. Nothing is sent anywhere: the maths runs in your browser.</p>
+<div class="card">
+<div class="controls">
+<div><label for="c">Your shop's payment account</label><select id="c">
+<option value="us">United States (USD)</option><option value="uk">United Kingdom (GBP)</option><option value="ca">Canada (CAD)</option><option value="au">Australia (AUD)</option><option value="eu">Eurozone, e.g. Germany, France (EUR)</option></select></div>
+<div><label for="intl">Buyer location</label><select id="intl"><option value="0">Domestic</option><option value="1">International</option></select></div>
+<div><label for="price">Item price</label><input id="price" type="number" min="0" step="0.01" value="25"></div>
+<div><label for="ship">Shipping you charge</label><input id="ship" type="number" min="0" step="0.01" value="5"></div>
+<div><label for="gift">Gift wrap you charge</label><input id="gift" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="tax">Sales tax / VAT collected on the order</label><input id="tax" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="cost">Your cost to make the item</label><input id="cost" type="number" min="0" step="0.01" value="6"></div>
+<div><label for="shipcost">Your actual shipping cost</label><input id="shipcost" type="number" min="0" step="0.01" value="4.5"></div>
+<div><label for="lst">Listing fee (in your currency)</label><input id="lst" type="number" min="0" step="0.01" value="0.20"></div>
+<div><label for="ads">Offsite Ads</label><select id="ads"><option value="0">This sale didn't come from an Offsite Ad</option><option value="0.15">Offsite Ads sale, 15%</option><option value="0.12">Offsite Ads sale, 12% (shops over $10k/year)</option></select></div>
+<div><label for="fx">Listing currency differs from payment account?</label><select id="fx"><option value="0">No</option><option value="0.025">Yes, add 2.5% conversion</option></select></div>
+<div><label for="rof">Regulatory operating fee %, if your country has one</label><input id="rof" type="number" min="0" step="0.01" value="0"></div>
+</div>
+</div>
+<h2>Result</h2>
+<div class="tablewrap"><table id="out"></table></div>
+<p class="note" id="hint"></p>
+<h2>How the calculation works</h2>
+<ul>
+<li><strong>Listing fee:</strong> $0.20 USD per listing, charged when you list or renew (listings auto-renew every four months or when an item sells). Shops outside the US pay the equivalent in their currency, so adjust the field above.</li>
+<li><strong>Transaction fee:</strong> 6.5% of the item price plus shipping and gift wrap. US sellers don't pay it on sales tax; sellers elsewhere pay it on the price including VAT.</li>
+<li><strong>Payment processing:</strong> a percentage of the whole order, including shipping and tax, plus a flat fee. US 3% + $0.25. UK 4% + £0.20. Eurozone 4% + €0.30. Canada and Australia 3% + 0.25 for domestic orders and 4% + 0.25 for international ones (Canada counts US buyers as domestic).</li>
+<li><strong>Offsite Ads:</strong> 15% of the order total, or 12% once your shop passes $10,000 in yearly sales. Capped at $100 per order. You only pay it when a buyer clicked an Etsy ad on another site and bought within 30 days.</li>
+<li><strong>Currency conversion:</strong> 2.5% when your listing currency is different from your payment account currency.</li>
+<li><strong>Regulatory operating fee:</strong> a small percentage charged to shops in some countries. Etsy lists the current countries and rates in its help centre.</li>
+</ul>
+<p class="note">VAT on Etsy's own fees, Etsy Ads (on-site), shipping labels bought through Etsy and Share &amp; Save credits are not included. Fee figures last checked December 2026.</p>
+<h2>Better photos sell for more</h2>
+<p>Once your numbers work, make sure your listing photos do too. Etsy recommends photos at least 2,000 px wide and tall. <a href="/etsy-image-size">Read the Etsy photo size guide</a> or <a href="/?preset=etsy">resize a batch for Etsy for free</a>.</p>
+<h2>Official sources</h2>
+<ul>
+<li><a href="https://www.etsy.com/legal/fees/" rel="nofollow">Etsy Fees &amp; Payments Policy</a></li>
+<li><a href="https://www.etsy.com/legal/etsy-payments/" rel="nofollow">Etsy Payments Policy (processing fees by country)</a></li>
+<li><a href="https://help.etsy.com/hc/en-us/articles/115015628847" rel="nofollow">Etsy Help: Payment processing fees</a></li>
+</ul>
+<script>
+(function(){
+var P={us:{p:.03,f:.25,s:'$',taxFree:true,cur:'USD'},uk:{p:.04,f:.20,s:'£',cur:'GBP'},ca:{p:.03,pi:.04,f:.25,s:'C$',cur:'CAD'},au:{p:.03,pi:.04,f:.25,s:'A$',cur:'AUD'},eu:{p:.04,f:.30,s:'€',cur:'EUR'}};
+var ids=['c','intl','price','ship','gift','tax','cost','shipcost','lst','ads','fx','rof'];
+function v(id){var x=parseFloat(document.getElementById(id).value);return isNaN(x)||x<0?0:x}
+function calc(){
+ var c=document.getElementById('c').value,k=P[c],intl=document.getElementById('intl').value==='1';
+ var price=v('price'),ship=v('ship'),gift=v('gift'),tax=v('tax');
+ var sub=price+ship+gift, gross=sub+tax;
+ var txBase=k.taxFree?sub:sub+tax;
+ var tx=txBase*.065;
+ var pp=(intl&&k.pi?k.pi:k.p), proc=gross*pp+k.f;
+ var adsRate=parseFloat(document.getElementById('ads').value), ads=Math.min(sub*adsRate,100);
+ var fx=sub*parseFloat(document.getElementById('fx').value);
+ var rof=sub*v('rof')/100;
+ var lst=v('lst');
+ var fees=lst+tx+proc+ads+fx+rof;
+ var received=sub-fees; // tax is passed through
+ var profit=received-v('cost')-v('shipcost');
+ var s=k.s;function m(x){return (x<0?'−':'')+s+Math.abs(x).toFixed(2)}
+ var rows=[['Buyer pays (incl. tax)',m(gross)],['Listing fee',m(-lst)],['Transaction fee (6.5%)',m(-tx)],['Payment processing ('+(pp*100)+'% + '+s+k.f.toFixed(2)+')',m(-proc)]];
+ if(ads)rows.push(['Offsite Ads ('+adsRate*100+'%'+(sub*adsRate>100?', capped; Etsy caps at $100 USD':'')+')',m(-ads)]);
+ if(fx)rows.push(['Currency conversion (2.5%)',m(-fx)]);
+ if(rof)rows.push(['Regulatory operating fee',m(-rof)]);
+ rows.push(['<strong>Total Etsy fees</strong>','<strong>'+m(-fees)+'</strong>']);
+ rows.push(['Fees as % of item + shipping',sub?(fees/sub*100).toFixed(1)+'%':'–']);
+ rows.push(['Your costs (item + shipping)',m(-(v('cost')+v('shipcost')))]);
+ rows.push(['<strong>Profit per sale</strong>','<strong>'+m(profit)+'</strong>']);
+ rows.push(['Profit margin',sub?(profit/sub*100).toFixed(1)+'%':'–']);
+ document.getElementById('out').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td style="text-align:right">'+r[1]+'</td></tr>'}).join('');
+ // break-even item price
+ var costs=v('cost')+v('shipcost')+lst+k.f;
+ var r=.065+pp+adsRate+parseFloat(document.getElementById('fx').value)+v('rof')/100;
+ var be=(costs-ship-gift+(ship+gift)*r+(k.taxFree?0:0))/(1-r);
+ document.getElementById('hint').textContent=(r<1&&be>0?'Break-even item price at this shipping charge: about '+m(be)+' (ignoring tax). ':'')+'Sales tax/VAT is collected for the government and passed through, so it is not counted as your income.';
+}
+ids.forEach(function(id){var e=document.getElementById(id);e.addEventListener('input',calc);e.addEventListener('change',calc)});
+calc();
+})();
+</script>
+"""
+guides["etsy-fee-calculator"]=("Etsy Fee Calculator (2026): See What You Keep per Sale", "Free Etsy fee calculator for US, UK, Canada, Australia and EU shops: listing, transaction, payment processing and Offsite Ads fees, profit and break-even price.", "legal", CALC)
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:

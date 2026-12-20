@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etsy Fee Calculator (2026): See What You Keep per Sale – ShopPhoto Kit</title><meta name="description" content="Free Etsy fee calculator for US, UK, Canada, Australia and EU shops: listing, transaction, payment processing and Offsite Ads fees, profit and break-even price.">
+<link rel="canonical" href="https://shopphotokit.net/etsy-fee-calculator">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ShopPhoto Kit">
+<meta property="og:title" content="Etsy Fee Calculator (2026): See What You Keep per Sale – ShopPhoto Kit"><meta property="og:description" content="Free Etsy fee calculator for US, UK, Canada, Australia and EU shops: listing, transaction, payment processing and Offsite Ads fees, profit and break-even price.">
+<meta property="og:url" content="https://shopphotokit.net/etsy-fee-calculator"><meta property="og:image" content="https://shopphotokit.net/og.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css"></head>
+<body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
+<main class="legal">
+<h1>Etsy fee calculator</h1>
+<p class="lead">See exactly what Etsy takes from a sale and what you keep. Works for US, UK, Canada, Australia and EU shops. Nothing is sent anywhere: the maths runs in your browser.</p>
+<div class="card">
+<div class="controls">
+<div><label for="c">Your shop's payment account</label><select id="c">
+<option value="us">United States (USD)</option><option value="uk">United Kingdom (GBP)</option><option value="ca">Canada (CAD)</option><option value="au">Australia (AUD)</option><option value="eu">Eurozone, e.g. Germany, France (EUR)</option></select></div>
+<div><label for="intl">Buyer location</label><select id="intl"><option value="0">Domestic</option><option value="1">International</option></select></div>
+<div><label for="price">Item price</label><input id="price" type="number" min="0" step="0.01" value="25"></div>
+<div><label for="ship">Shipping you charge</label><input id="ship" type="number" min="0" step="0.01" value="5"></div>
+<div><label for="gift">Gift wrap you charge</label><input id="gift" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="tax">Sales tax / VAT collected on the order</label><input id="tax" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="cost">Your cost to make the item</label><input id="cost" type="number" min="0" step="0.01" value="6"></div>
+<div><label for="shipcost">Your actual shipping cost</label><input id="shipcost" type="number" min="0" step="0.01" value="4.5"></div>
+<div><label for="lst">Listing fee (in your currency)</label><input id="lst" type="number" min="0" step="0.01" value="0.20"></div>
+<div><label for="ads">Offsite Ads</label><select id="ads"><option value="0">This sale didn't come from an Offsite Ad</option><option value="0.15">Offsite Ads sale, 15%</option><option value="0.12">Offsite Ads sale, 12% (shops over $10k/year)</option></select></div>
+<div><label for="fx">Listing currency differs from payment account?</label><select id="fx"><option value="0">No</option><option value="0.025">Yes, add 2.5% conversion</option></select></div>
+<div><label for="rof">Regulatory operating fee %, if your country has one</label><input id="rof" type="number" min="0" step="0.01" value="0"></div>
+</div>
+</div>
+<h2>Result</h2>
+<div class="tablewrap"><table id="out"></table></div>
+<p class="note" id="hint"></p>
+<h2>How the calculation works</h2>
+<ul>
+<li><strong>Listing fee:</strong> $0.20 USD per listing, charged when you list or renew (listings auto-renew every four months or when an item sells). Shops outside the US pay the equivalent in their currency, so adjust the field above.</li>
+<li><strong>Transaction fee:</strong> 6.5% of the item price plus shipping and gift wrap. US sellers don't pay it on sales tax; sellers elsewhere pay it on the price including VAT.</li>
+<li><strong>Payment processing:</strong> a percentage of the whole order, including shipping and tax, plus a flat fee. US 3% + $0.25. UK 4% + £0.20. Eurozone 4% + €0.30. Canada and Australia 3% + 0.25 for domestic orders and 4% + 0.25 for international ones (Canada counts US buyers as domestic).</li>
+<li><strong>Offsite Ads:</strong> 15% of the order total, or 12% once your shop passes $10,000 in yearly sales. Capped at $100 per order. You only pay it when a buyer clicked an Etsy ad on another site and bought within 30 days.</li>
+<li><strong>Currency conversion:</strong> 2.5% when your listing currency is different from your payment account currency.</li>
+<li><strong>Regulatory operating fee:</strong> a small percentage charged to shops in some countries. Etsy lists the current countries and rates in its help centre.</li>
+</ul>
+<p class="note">VAT on Etsy's own fees, Etsy Ads (on-site), shipping labels bought through Etsy and Share &amp; Save credits are not included. Fee figures last checked December 2026.</p>
+<h2>Better photos sell for more</h2>
+<p>Once your numbers work, make sure your listing photos do too. Etsy recommends photos at least 2,000 px wide and tall. <a href="/etsy-image-size">Read the Etsy photo size guide</a> or <a href="/?preset=etsy">resize a batch for Etsy for free</a>.</p>
+<h2>Official sources</h2>
+<ul>
+<li><a href="https://www.etsy.com/legal/fees/" rel="nofollow">Etsy Fees &amp; Payments Policy</a></li>
+<li><a href="https://www.etsy.com/legal/etsy-payments/" rel="nofollow">Etsy Payments Policy (processing fees by country)</a></li>
+<li><a href="https://help.etsy.com/hc/en-us/articles/115015628847" rel="nofollow">Etsy Help: Payment processing fees</a></li>
+</ul>
+<script>
+(function(){
+var P={us:{p:.03,f:.25,s:'$',taxFree:true,cur:'USD'},uk:{p:.04,f:.20,s:'£',cur:'GBP'},ca:{p:.03,pi:.04,f:.25,s:'C$',cur:'CAD'},au:{p:.03,pi:.04,f:.25,s:'A$',cur:'AUD'},eu:{p:.04,f:.30,s:'€',cur:'EUR'}};
+var ids=['c','intl','price','ship','gift','tax','cost','shipcost','lst','ads','fx','rof'];
+function v(id){var x=parseFloat(document.getElementById(id).value);return isNaN(x)||x<0?0:x}
+function calc(){
+ var c=document.getElementById('c').value,k=P[c],intl=document.getElementById('intl').value==='1';
+ var price=v('price'),ship=v('ship'),gift=v('gift'),tax=v('tax');
+ var sub=price+ship+gift, gross=sub+tax;
+ var txBase=k.taxFree?sub:sub+tax;
+ var tx=txBase*.065;
+ var pp=(intl&&k.pi?k.pi:k.p), proc=gross*pp+k.f;
+ var adsRate=parseFloat(document.getElementById('ads').value), ads=Math.min(sub*adsRate,100);
+ var fx=sub*parseFloat(document.getElementById('fx').value);
+ var rof=sub*v('rof')/100;
+ var lst=v('lst');
+ var fees=lst+tx+proc+ads+fx+rof;
+ var received=sub-fees; // tax is passed through
+ var profit=received-v('cost')-v('shipcost');
+ var s=k.s;function m(x){return (x<0?'−':'')+s+Math.abs(x).toFixed(2)}
+ var rows=[['Buyer pays (incl. tax)',m(gross)],['Listing fee',m(-lst)],['Transaction fee (6.5%)',m(-tx)],['Payment processing ('+(pp*100)+'% + '+s+k.f.toFixed(2)+')',m(-proc)]];
+ if(ads)rows.push(['Offsite Ads ('+adsRate*100+'%'+(sub*adsRate>100?', capped; Etsy caps at $100 USD':'')+')',m(-ads)]);
+ if(fx)rows.push(['Currency conversion (2.5%)',m(-fx)]);
+ if(rof)rows.push(['Regulatory operating fee',m(-rof)]);
+ rows.push(['<strong>Total Etsy fees</strong>','<strong>'+m(-fees)+'</strong>']);
+ rows.push(['Fees as % of item + shipping',sub?(fees/sub*100).toFixed(1)+'%':'–']);
+ rows.push(['Your costs (item + shipping)',m(-(v('cost')+v('shipcost')))]);
+ rows.push(['<strong>Profit per sale</strong>','<strong>'+m(profit)+'</strong>']);
+ rows.push(['Profit margin',sub?(profit/sub*100).toFixed(1)+'%':'–']);
+ document.getElementById('out').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td style="text-align:right">'+r[1]+'</td></tr>'}).join('');
+ // break-even item price
+ var costs=v('cost')+v('shipcost')+lst+k.f;
+ var r=.065+pp+adsRate+parseFloat(document.getElementById('fx').value)+v('rof')/100;
+ var be=(costs-ship-gift+(ship+gift)*r+(k.taxFree?0:0))/(1-r);
+ document.getElementById('hint').textContent=(r<1&&be>0?'Break-even item price at this shipping charge: about '+m(be)+' (ignoring tax). ':'')+'Sales tax/VAT is collected for the government and passed through, so it is not counted as your income.';
+}
+ids.forEach(function(id){var e=document.getElementById(id);e.addEventListener('input',calc);e.addEventListener('change',calc)});
+calc();
+})();
+</script>
+</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
