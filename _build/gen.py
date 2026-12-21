@@ -12,7 +12,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/style.css"></head>
 <body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
 <main class="{cls}">"""
-FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
+FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
 """
 pages = {
 "activate": ("Activate Pro", "Activate your ShopPhoto Kit Pro license key.", "legal", f"""
@@ -58,7 +58,7 @@ document.getElementById('go').onclick = async () => {{
   <ul><li>Up to 10 photos per batch</li><li>All marketplace presets and custom sizes</li><li>JPG, PNG and WebP output</li><li>Download photos one by one</li></ul>
   <a class="btn secondary" href="/">Start resizing</a></div>
  <div class="card"><h3>Pro (lifetime)</h3><div class="price">$19 <span class="note">one-time</span></div>
-  <ul><li>Unlimited photos per batch</li><li>Download everything as one ZIP</li><li>Works on every ShopPhoto Kit tool: the resizer, compressor, watermark tool and every tool we add later</li><li>Email support</li></ul>
+  <ul><li>Unlimited photos per batch</li><li>Download everything as one ZIP</li><li>Works on every ShopPhoto Kit tool: the resizer, compressor, watermark tool, white background tool and every tool we add later</li><li>Email support</li></ul>
   <a class="btn" id="buy" href="https://www.creem.io/product/prod_6rYt5t8qH9je714pVt8z6k">Buy Pro – $19</a>
   <p class="note">Payments are processed securely by our reseller Creem, which handles checkout, invoices and sales tax. After purchase your license key is shown on the confirmation page and sent by email. <a href="/activate">Enter it here</a> to unlock Pro.</p></div>
 </div>
@@ -174,7 +174,7 @@ guides = {
 <h2>Resize to Amazon's size in bulk</h2>
 <p>ShopPhoto Kit's Amazon preset makes square 2000×2000 images. Choose <em>Fit</em> with a <em>White</em> background to keep the whole product and fill the edges with pure white.</p>
 {cta("amazon", "Amazon")}
-<p class="note">Note: the resizer pads with white around your photo. It doesn't remove an existing coloured background from the photo itself.</p>
+<p class="note">Note: the resizer pads with white around your photo. It doesn't remove an existing coloured background from the photo itself. To trim borders, clean an off-white backdrop to pure white and make the product fill 85% of a square, use the <a href="/square-white-background">square white background tool</a>.</p>
 <h2>FAQ</h2>
 <p><strong>Why is my image not zoomable?</strong> It's probably 1,000 px or smaller on the longest side. Upload a larger image.</p>
 <p><strong>Should I enlarge a small photo?</strong> Avoid it. Upscaling makes images soft and can look pixelated, which Amazon's quality rules don't allow.</p>
@@ -594,6 +594,97 @@ $('zip').onclick=async function(){if(!isPro()){location.href='/pricing';return}v
 </script>
 """
 guides["watermark-product-photos"]=("Batch Watermark Product Photos Free (Text or Logo)", "Free batch watermark tool for Etsy and Shopify sellers: add your shop name or logo to many product photos at once, in a corner or tiled. Runs in your browser.", "legal", WATERMARK)
+WHITEBG = r"""
+<h1>Square white background for product photos</h1>
+<p class="lead">Turn a batch of product photos into centred, square images on a pure white (RGB 255, 255, 255) background, with the product filling the frame the way Amazon's main image rules expect. Everything runs in your browser; your photos are never uploaded.</p>
+<div class="card">
+<div id="drop" class="drop" tabindex="0">Drop product photos here or click to choose (JPG, PNG, WebP)</div>
+<input id="file" type="file" accept="image/*" multiple hidden>
+<div class="controls">
+<div><label for="size">Canvas size</label><select id="size"><option value="2000" selected>2000 × 2000 (Amazon, Etsy)</option><option value="2048">2048 × 2048 (Shopify)</option><option value="1600">1600 × 1600 (eBay)</option><option value="1000">1000 × 1000 (smallest with Amazon zoom)</option></select></div>
+<div><label for="fill">Product fills</label><select id="fill"><option value="0.85" selected>85% of the frame</option><option value="0.9">90%</option><option value="0.8">80%</option><option value="0.95">95%</option></select></div>
+<div><label for="trim">Trim empty borders first</label><select id="trim"><option value="1" selected>Yes: crop to the product</option><option value="0">No: keep the whole photo</option></select></div>
+<div><label for="clean">Off-white background</label><select id="clean"><option value="12" selected>Turn near-white to pure white</option><option value="24">Stronger (light grey backdrops)</option><option value="0">Leave as is</option></select></div>
+<div><label for="bg">Canvas colour</label><select id="bg"><option value="#ffffff" selected>Pure white</option><option value="#f5f5f5">Light grey (#F5F5F5)</option></select></div>
+<div><label for="fmt">Save as</label><select id="fmt"><option value="image/jpeg|0.92">JPG, high quality</option><option value="image/png|1">PNG</option><option value="image/webp|0.9">WebP</option></select></div>
+</div>
+<div id="previewWrap" hidden><p class="note">Preview of the first photo (grey line = canvas edge):</p><canvas id="preview" style="max-width:min(100%,420px);border:1px solid var(--line);border-radius:8px"></canvas><p id="pinfo" class="note"></p></div>
+<p><button id="run" class="btn" disabled>Make square white photos</button> <button id="zip" class="btn secondary" disabled>Download all as ZIP (Pro)</button></p>
+<p id="status" class="note" aria-live="polite"></p>
+<div id="grid" class="grid"></div>
+</div>
+<p class="note">Free: up to 10 photos per batch, downloaded one by one. <a href="/pricing">Pro</a> unlocks unlimited batches and ZIP download on every ShopPhoto Kit tool. Already bought? <a href="/activate">Activate your key</a>.</p>
+<h2>What this tool does (and doesn't)</h2>
+<ul>
+<li><strong>Works best with</strong> photos shot on a white or very light backdrop, and PNGs with a transparent background (for example from a background remover). Transparent areas become pure white.</li>
+<li><strong>Trims</strong> the empty space around the product, then centres it on a square canvas so it fills the size you choose.</li>
+<li><strong>Cleans</strong> off-white backdrop pixels that touch the edge of the photo to pure white, so the background reads as 255, 255, 255. White parts inside the product are left alone unless they touch the edge.</li>
+<li><strong>Does not</strong> cut a product out of a coloured or busy background. Remove that background first, save as PNG, then bring it here.</li>
+</ul>
+<h2>Amazon main image checklist</h2>
+<ul>
+<li>Pure white background (RGB 255, 255, 255).</li>
+<li>The product fills most of the frame. Sellers commonly aim for about 85%, which is this tool's default.</li>
+<li>No text, logos, borders or watermarks on the main image.</li>
+<li>At least 1,000 px on the longest side so shoppers can zoom; 2000 × 2000 is a safe choice. See the <a href="/amazon-image-requirements">full Amazon image guide</a>.</li>
+</ul>
+<h2>Tips</h2>
+<ul>
+<li>Shoot on white paper or a light box with even lighting. The less shadow on the backdrop, the cleaner the result.</li>
+<li>If a white product blends into the backdrop, choose <em>Leave as is</em> for the off-white option so its edges aren't touched.</li>
+<li>Next steps: <a href="/product-photo-checker">check the batch against marketplace rules</a> or <a href="/compress-photos-for-etsy">compress the files</a>.</li>
+</ul>
+<h2>Official sources</h2>
+<ul>
+<li><a href="https://sellercentral.amazon.com/gp/help/external/G1881" rel="nofollow">Amazon Seller Central: Product image requirements</a></li>
+</ul>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+var FREE_LIMIT=10,MAXSIDE=4000;function isPro(){try{return localStorage.getItem('spk_pro')==='1'}catch(e){return false}}
+function $(i){return document.getElementById(i)}
+var files=[],outputs=[],drop=$('drop'),input=$('file');
+drop.onclick=function(){input.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' ')input.click()};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over')};drop.ondragleave=function(){drop.classList.remove('over')};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');add(e.dataTransfer.files)};input.onchange=function(){add(input.files)};
+['size','fill','trim','clean','bg'].forEach(function(id){$(id).addEventListener('change',preview)});
+function load(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){res(i);URL.revokeObjectURL(u)};i.onerror=function(){rej(new Error('Could not read '+f.name));URL.revokeObjectURL(u)};i.src=u})}
+function add(list){files=[].slice.call(list).filter(function(f){return f.type.indexOf('image/')===0});outputs=[];$('grid').innerHTML='';$('zip').disabled=true;
+ var m=files.length+' photo(s) selected.';if(!isPro()&&files.length>FREE_LIMIT)m+=' The free version processes the first '+FREE_LIMIT+'. <a href="/pricing">Go Pro</a> for unlimited.';$('status').innerHTML=m;$('run').disabled=!files.length;preview()}
+async function render(file){
+ var img=await load(file),w=img.naturalWidth,h=img.naturalHeight,r=Math.min(1,MAXSIDE/Math.max(w,h));w=Math.max(1,Math.round(w*r));h=Math.max(1,Math.round(h*r));
+ var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+ var id=x.getImageData(0,0,w,h),d=id.data,tol=+$('clean').value,lim=255-Math.max(tol,8),n=w*h;
+ function light(p){var k=p*4;return d[k]>=lim&&d[k+1]>=lim&&d[k+2]>=lim}
+ if(tol>0){var seen=new Uint8Array(n),st=new Int32Array(n),sp=0,p,i;
+  function push(q){if(!seen[q]&&light(q)){seen[q]=1;st[sp++]=q}}
+  for(i=0;i<w;i++){push(i);push((h-1)*w+i)}for(i=0;i<h;i++){push(i*w);push(i*w+w-1)}
+  while(sp){p=st[--sp];var k=p*4;d[k]=d[k+1]=d[k+2]=255;var px=p%w;if(px>0)push(p-1);if(px<w-1)push(p+1);if(p>=w)push(p-w);if(p<n-w)push(p+w)}
+  x.putImageData(id,0,0)}
+ var bx=0,by=0,bw=w,bh=h;
+ if($('trim').value==='1'){var x0=w,y0=h,x1=-1,y1=-1;for(var yy=0;yy<h;yy++)for(var xx=0;xx<w;xx++){if(!light(yy*w+xx)){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}}
+  if(x1>=0){bx=x0;by=y0;bw=x1-x0+1;bh=y1-y0+1}}
+ var S=+$('size').value,f=+$('fill').value,sc=S*f/Math.max(bw,bh);if($('trim').value!=='1')sc=Math.min(sc,S/Math.max(bw,bh));
+ var dw=Math.round(bw*sc),dh=Math.round(bh*sc),o=document.createElement('canvas');o.width=o.height=S;var ox=o.getContext('2d');
+ ox.fillStyle=$('bg').value;ox.fillRect(0,0,S,S);ox.imageSmoothingQuality='high';ox.drawImage(c,bx,by,bw,bh,Math.round((S-dw)/2),Math.round((S-dh)/2),dw,dh);
+ return {c:o,fill:Math.round(Math.max(dw,dh)/S*100),up:sc>2}}
+var pv=0;async function preview(){if(!files.length)return;var my=++pv;try{var R=await render(files[0])}catch(e){$('status').textContent=e.message;return}if(my!==pv)return;
+ var p=$('preview'),k=Math.min(1,420/R.c.width);p.width=R.c.width*k;p.height=R.c.height*k;p.getContext('2d').drawImage(R.c,0,0,p.width,p.height);
+ $('pinfo').textContent='Product spans '+R.fill+'% of the canvas on its longest side.'+(R.up?' The product was enlarged a lot to fill the frame; start from a larger photo if it looks soft.':'');$('previewWrap').hidden=false}
+$('run').onclick=async function(){
+ var f=$('fmt').value.split('|'),type=f[0],q=+f[1],ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[type],batch=isPro()?files:files.slice(0,FREE_LIMIT);
+ $('run').disabled=true;outputs=[];$('grid').innerHTML='';
+ for(var i=0;i<batch.length;i++){$('status').textContent='Processing '+(i+1)+' of '+batch.length+'…';
+  try{var R=await render(batch[i]),b=await new Promise(function(r){R.c.toBlob(r,type,q)}),name=batch[i].name.replace(/\.[^.]+$/,'')+'-white-'+R.c.width+'.'+ext;
+   outputs.push({name:name,blob:b});var u=URL.createObjectURL(b),d=document.createElement('div');d.className='thumb';d.innerHTML='<img src="'+u+'" alt=""><a href="'+u+'" download="'+name+'">Download</a><br>'+name;$('grid').appendChild(d)}
+  catch(e){$('status').textContent=e.message}}
+ $('status').innerHTML='Done: '+outputs.length+' photo(s) on a square white background.'+(isPro()?'':' Download each one below, or <a href="/pricing">go Pro</a> to get them all as one ZIP.');
+ $('run').disabled=false;$('zip').disabled=!outputs.length};
+$('zip').onclick=async function(){if(!isPro()){location.href='/pricing';return}var z=new JSZip();outputs.forEach(function(o){z.file(o.name,o.blob)});var b=await z.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='shopphoto-kit-white-background.zip';a.click()};
+})();
+</script>
+"""
+guides["square-white-background"]=("Square White Background for Product Photos (Free, Batch)", "Free batch tool: center product photos on a square pure white (255, 255, 255) background, trim empty borders and fill 85% of the frame for Amazon main images. Runs in your browser.", "legal", WHITEBG)
 TITLES = r"""
 <h1>Listing title length checker</h1>
 <p class="lead">Paste one title, or a whole list with one title per line, and see at once whether each fits Etsy, eBay, Amazon, Google Shopping and Shopify. It also flags characters Amazon rejects, repeated words and stray spaces. Nothing you type leaves your browser.</p>
