@@ -12,7 +12,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/style.css"></head>
 <body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
 <main class="{cls}">"""
-FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
+FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
 """
 pages = {
 "activate": ("Activate Pro", "Activate your ShopPhoto Kit Pro license key.", "legal", f"""
@@ -58,7 +58,7 @@ document.getElementById('go').onclick = async () => {{
   <ul><li>Up to 10 photos per batch</li><li>All marketplace presets and custom sizes</li><li>JPG, PNG and WebP output</li><li>Download photos one by one</li></ul>
   <a class="btn secondary" href="/">Start resizing</a></div>
  <div class="card"><h3>Pro (lifetime)</h3><div class="price">$19 <span class="note">one-time</span></div>
-  <ul><li>Unlimited photos per batch</li><li>Download everything as one ZIP</li><li>Works on every ShopPhoto Kit tool: the resizer, the photo compressor and every tool we add later</li><li>Email support</li></ul>
+  <ul><li>Unlimited photos per batch</li><li>Download everything as one ZIP</li><li>Works on every ShopPhoto Kit tool: the resizer, compressor, watermark tool and every tool we add later</li><li>Email support</li></ul>
   <a class="btn" id="buy" href="https://www.creem.io/product/prod_6rYt5t8qH9je714pVt8z6k">Buy Pro – $19</a>
   <p class="note">Payments are processed securely by our reseller Creem, which handles checkout, invoices and sales tax. After purchase your license key is shown on the confirmation page and sent by email. <a href="/activate">Enter it here</a> to unlock Pro.</p></div>
 </div>
@@ -498,6 +498,102 @@ $('zip').onclick=async function(){if(!isPro()){location.href='/pricing';return}v
 </script>
 """
 guides["compress-photos-for-etsy"]=("Compress Product Photos Under 1 MB for Etsy (Free, Batch)", "Free batch photo compressor for Etsy, Shopify and eBay sellers: shrink listing photos under 1 MB or any target size in your browser, keeping them sharp.", "legal", COMPRESS)
+WATERMARK = r"""
+<h1>Batch watermark product photos</h1>
+<p class="lead">Add your shop name or logo to a whole batch of product photos in one go. Choose the position, size and opacity, or tile it across the photo. Everything runs in your browser; your photos are never uploaded.</p>
+<div class="card">
+<div id="drop" class="drop" tabindex="0">Drop product photos here or click to choose (JPG, PNG, WebP)</div>
+<input id="file" type="file" accept="image/*" multiple hidden>
+<div class="controls">
+<div><label for="kind">Watermark type</label><select id="kind"><option value="text">Text</option><option value="logo">Logo image</option></select></div>
+<div id="textBox"><label for="wtext">Watermark text</label><input id="wtext" type="text" value="© Your Shop Name" maxlength="80"></div>
+<div id="logoBox" hidden><label for="logo">Logo file (PNG with transparency works best)</label><input id="logo" type="file" accept="image/*"></div>
+<div><label for="pos">Position</label><select id="pos"><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tr">Top right</option><option value="tl">Top left</option><option value="c">Centre</option><option value="tile">Tiled across the photo</option></select></div>
+<div><label for="size">Size</label><select id="size"><option value="0.04">Small</option><option value="0.06" selected>Medium</option><option value="0.09">Large</option></select></div>
+<div><label for="op">Opacity</label><select id="op"><option value="0.35">Subtle (35%)</option><option value="0.55" selected>Medium (55%)</option><option value="0.8">Strong (80%)</option></select></div>
+<div><label for="col">Text colour</label><select id="col"><option value="#ffffff">White with soft shadow</option><option value="#000000">Black</option></select></div>
+<div><label for="fmt">Save as</label><select id="fmt"><option value="image/jpeg|0.92">JPG, high quality</option><option value="image/png|1">PNG</option><option value="image/webp|0.9">WebP</option></select></div>
+</div>
+<div id="previewWrap" hidden><p class="note">Preview of the first photo:</p><canvas id="preview" style="max-width:100%;border:1px solid var(--line);border-radius:8px"></canvas></div>
+<p><button id="run" class="btn" disabled>Watermark photos</button> <button id="zip" class="btn secondary" disabled>Download all as ZIP (Pro)</button></p>
+<p id="status" class="note" aria-live="polite"></p>
+<div id="grid" class="grid"></div>
+</div>
+<p class="note">Free: up to 10 photos per batch, downloaded one by one. <a href="/pricing">Pro</a> unlocks unlimited batches and ZIP download on every ShopPhoto Kit tool. Already bought? <a href="/activate">Activate your key</a>.</p>
+<h2>Should you watermark marketplace photos?</h2>
+<p>A small watermark can discourage copycats from reusing your photos, and a tiled watermark is useful for proofs and previews you send to customers. But marketplace rules differ, so check before you add one to listing photos:</p>
+<ul>
+<li><strong>Amazon:</strong> the main image must not contain text, logos or watermarks. Extra images have more freedom, but keep them clean.</li>
+<li><strong>eBay:</strong> its picture policy doesn't allow borders, text or artwork added to listing photos, so leave watermarks off eBay listings.</li>
+<li><strong>Etsy and your own Shopify store:</strong> a subtle watermark is common. Keep it small and away from the product so it doesn't hurt the thumbnail.</li>
+</ul>
+<h2>Tips for a watermark that protects without distracting</h2>
+<ul>
+<li>Use a corner position and medium opacity for listing photos; use tiled for previews of digital products and proofs.</li>
+<li>Use the same text on every photo, such as your shop name or website.</li>
+<li>Resize first, then watermark, so the watermark is the same size on every photo. <a href="/">Resize a batch here</a>.</li>
+</ul>
+<h2>Official sources</h2>
+<ul>
+<li><a href="https://sellercentral.amazon.com/gp/help/external/G1881" rel="nofollow">Amazon Seller Central: Product image requirements</a></li>
+<li><a href="https://www.ebay.com/help/policies/listing-policies/picture-policy?id=4370" rel="nofollow">eBay: Picture policy</a></li>
+</ul>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+var FREE_LIMIT=10;function isPro(){try{return localStorage.getItem('spk_pro')==='1'}catch(e){return false}}
+function $(i){return document.getElementById(i)}
+var files=[],outputs=[],logoImg=null,drop=$('drop'),input=$('file');
+drop.onclick=function(){input.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' ')input.click()};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over')};drop.ondragleave=function(){drop.classList.remove('over')};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');add(e.dataTransfer.files)};input.onchange=function(){add(input.files)};
+$('kind').onchange=function(){var t=$('kind').value==='text';$('textBox').hidden=!t;$('logoBox').hidden=t;preview()};
+['wtext','pos','size','op','col'].forEach(function(id){$(id).addEventListener('input',preview);$(id).addEventListener('change',preview)});
+$('logo').onchange=function(){var f=$('logo').files[0];if(!f)return;load(f).then(function(i){logoImg=i;preview()})};
+function load(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){res(i);URL.revokeObjectURL(u)};i.onerror=function(){rej(new Error('Could not read '+f.name));URL.revokeObjectURL(u)};i.src=u})}
+function add(list){files=[].slice.call(list).filter(function(f){return f.type.indexOf('image/')===0});outputs=[];$('grid').innerHTML='';$('zip').disabled=true;
+ var m=files.length+' photo(s) selected.';if(!isPro()&&files.length>FREE_LIMIT)m+=' The free version processes the first '+FREE_LIMIT+'. <a href="/pricing">Go Pro</a> for unlimited.';$('status').innerHTML=m;$('run').disabled=!files.length;preview()}
+function stamp(ctx,W,H){
+ var pos=$('pos').value,k=+$('size').value,op=+$('op').value,base=Math.min(W,H);
+ ctx.save();ctx.globalAlpha=op;
+ var mw,mh,draw;
+ if($('kind').value==='logo'){
+  if(!logoImg){ctx.restore();return}
+  mh=base*k*1.6;mw=mh*logoImg.width/logoImg.height;if(mw>W*0.6){mw=W*0.6;mh=mw*logoImg.height/logoImg.width}
+  draw=function(x,y){ctx.drawImage(logoImg,x,y,mw,mh)};
+ }else{
+  var t=$('wtext').value.trim();if(!t){ctx.restore();return}
+  var fs=Math.max(10,base*k);ctx.font='600 '+fs+'px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';ctx.textBaseline='top';
+  mw=ctx.measureText(t).width;mh=fs*1.2;var white=$('col').value==='#ffffff';
+  draw=function(x,y){ctx.fillStyle=$('col').value;if(white){ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=fs*0.15}ctx.fillText(t,x,y)};
+ }
+ var m=base*0.03;
+ if(pos==='tile'){
+  ctx.translate(W/2,H/2);ctx.rotate(-Math.PI/6);var sx=mw+base*0.12,sy=mh+base*0.14,R=Math.hypot(W,H);
+  for(var y=-R;y<R;y+=sy)for(var x=-R+((Math.round(y/sy)%2)*sx/2);x<R;x+=sx)draw(x,y);
+ }else{
+  var x=pos==='c'?(W-mw)/2:(pos.charAt(1)==='l'?m:W-mw-m),y=pos==='c'?(H-mh)/2:(pos.charAt(0)==='t'?m:H-mh-m);draw(x,y);
+ }
+ ctx.restore();
+}
+async function render(file,type){var img=await load(file),c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;var x=c.getContext('2d');
+ if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(img,0,0);stamp(x,c.width,c.height);return c}
+var pv=0;async function preview(){if(!files.length)return;var my=++pv,c=await render(files[0],'image/png');if(my!==pv)return;var p=$('preview'),r=Math.min(1,900/c.width);p.width=c.width*r;p.height=c.height*r;p.getContext('2d').drawImage(c,0,0,p.width,p.height);$('previewWrap').hidden=false}
+$('run').onclick=async function(){
+ if($('kind').value==='logo'&&!logoImg){$('status').textContent='Choose a logo file first.';return}
+ var f=$('fmt').value.split('|'),type=f[0],q=+f[1],ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[type],batch=isPro()?files:files.slice(0,FREE_LIMIT);
+ $('run').disabled=true;outputs=[];$('grid').innerHTML='';
+ for(var i=0;i<batch.length;i++){$('status').textContent='Watermarking '+(i+1)+' of '+batch.length+'…';
+  try{var c=await render(batch[i],type),b=await new Promise(function(r){c.toBlob(r,type,q)}),name=batch[i].name.replace(/\.[^.]+$/,'')+'-watermarked.'+ext;
+   outputs.push({name:name,blob:b});var u=URL.createObjectURL(b),d=document.createElement('div');d.className='thumb';d.innerHTML='<img src="'+u+'" alt=""><a href="'+u+'" download="'+name+'">Download</a><br>'+name;$('grid').appendChild(d)}
+  catch(e){$('status').textContent=e.message}}
+ $('status').innerHTML='Done: '+outputs.length+' photo(s) watermarked.'+(isPro()?'':' Download each one below, or <a href="/pricing">go Pro</a> to get them all as one ZIP.');
+ $('run').disabled=false;$('zip').disabled=!outputs.length};
+$('zip').onclick=async function(){if(!isPro()){location.href='/pricing';return}var z=new JSZip();outputs.forEach(function(o){z.file(o.name,o.blob)});var b=await z.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='shopphoto-kit-watermarked.zip';a.click()};
+})();
+</script>
+"""
+guides["watermark-product-photos"]=("Batch Watermark Product Photos Free (Text or Logo)", "Free batch watermark tool for Etsy and Shopify sellers: add your shop name or logo to many product photos at once, in a corner or tiled. Runs in your browser.", "legal", WATERMARK)
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:
