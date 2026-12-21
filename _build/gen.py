@@ -12,7 +12,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/style.css"></head>
 <body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
 <main class="{cls}">"""
-FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
+FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
 """
 pages = {
 "activate": ("Activate Pro", "Activate your ShopPhoto Kit Pro license key.", "legal", f"""
@@ -768,6 +768,66 @@ Highlights: <code>Fast charging, foldable plug, works with MacBook, iPhone, Sams
 </ul>
 """
 guides["amazon-title-75-characters"]=("Amazon 75-Character Title Limit (2026): How to Rewrite Your Titles", "Amazon now limits product titles to 75 characters. What changed on July 27, 2026, what to keep in the title, what moves to Item Highlights, and three rewrites.", "legal", AMZT)
+CHECKER = r"""
+<h1>Product photo checker</h1>
+<p class="lead">Drop in a batch of listing photos and check every one against Etsy, Amazon, eBay and Shopify image rules in seconds: pixel size, shape and file size. Photos stay on your device.</p>
+<div class="card">
+<div id="drop" class="drop" tabindex="0">Drop product photos here or click to choose (any number)</div>
+<input id="file" type="file" accept="image/*" multiple hidden>
+<div class="controls"><div><label for="mk">Check against</label><select id="mk"><option value="etsy">Etsy</option><option value="amazon">Amazon</option><option value="ebay">eBay</option><option value="shopify">Shopify</option></select></div></div>
+<p id="sum" class="note" aria-live="polite"></p>
+<div class="tablewrap"><table id="res"></table></div>
+<p id="fix" hidden></p>
+</div>
+<h2>What each marketplace checks</h2>
+<div class="tablewrap"><table>
+<tr><th>Marketplace</th><th>Checked here</th></tr>
+<tr><td><a href="/etsy-image-size">Etsy</a></td><td>At least 2,000 px on both sides recommended; under 635 px may rank lower; files over 1 MB may fail to upload on slow connections; first photo landscape or square</td></tr>
+<tr><td><a href="/amazon-image-requirements">Amazon</a></td><td>500 px minimum on the longest side; over 1,000 px enables zoom; 10,000 px maximum</td></tr>
+<tr><td><a href="/ebay-photo-size">eBay</a></td><td>500 px minimum on the longest side; about 1,600 px recommended; 12 MB maximum</td></tr>
+<tr><td><a href="/shopify-image-size">Shopify</a></td><td>5,000 × 5,000 px (25 MP) and 20 MB maximum; mixed shapes make product grids uneven</td></tr>
+</table></div>
+<p class="note">This checker looks at size, shape and file size only. It can't check content rules such as Amazon's pure white main-image background, so review those yourself. Rules last checked December 2026; see each guide for official sources.</p>
+<h2>Fixing what it finds</h2>
+<ul>
+<li><strong>Too small or the wrong shape:</strong> <a href="/">resize the batch</a> with a marketplace preset. Use <em>Fit</em> to keep the whole product.</li>
+<li><strong>File too large:</strong> <a href="/compress-photos-for-etsy">compress the batch</a> under 1 MB or any target.</li>
+<li><strong>Mixed shapes in one listing:</strong> resize everything to one preset so your gallery looks consistent.</li>
+</ul>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var R={
+ etsy:function(w,h,b){var o=[],m=Math.min(w,h);if(m<635)o.push(['bad','Under 635 px: may rank lower in search']);else if(m<2000)o.push(['warn','Under 2,000 px: Etsy recommends at least 2,000 on both sides']);if(b>1e6)o.push(['warn','Over 1 MB: may not finish uploading on slow connections']);if(h>w)o.push(['warn','Portrait: avoid as the first photo']);return o},
+ amazon:function(w,h,b){var o=[],M=Math.max(w,h);if(M<500)o.push(['bad','Under 500 px on the longest side: Amazon rejects it']);else if(M<=1000)o.push(['warn','1,000 px or less: shoppers can\'t zoom']);if(M>10000)o.push(['bad','Over 10,000 px: too large']);return o},
+ ebay:function(w,h,b){var o=[],M=Math.max(w,h);if(M<500)o.push(['bad','Under 500 px on the longest side: below eBay\'s minimum']);else if(M<1600)o.push(['warn','Under 1,600 px: eBay recommends about 1,600']);if(b>12e6)o.push(['bad','Over 12 MB: too large for eBay']);return o},
+ shopify:function(w,h,b){var o=[];if(w>5000||h>5000||w*h>25e6)o.push(['bad','Over 5,000 × 5,000 px (25 MP): too large']);if(b>20e6)o.push(['bad','Over 20 MB: too large']);if(Math.max(w,h)<800)o.push(['warn','Under 800 px: looks soft when zoomed']);return o}
+};
+var items=[],drop=$('drop'),input=$('file');
+drop.onclick=function(){input.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' ')input.click()};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over')};drop.ondragleave=function(){drop.classList.remove('over')};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');add(e.dataTransfer.files)};input.onchange=function(){add(input.files)};$('mk').onchange=show;
+function dims(f){return new Promise(function(res){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){res({w:i.naturalWidth,h:i.naturalHeight});URL.revokeObjectURL(u)};i.onerror=function(){res(null);URL.revokeObjectURL(u)};i.src=u})}
+async function add(list){var fs=[].slice.call(list).filter(function(f){return f.type.indexOf('image/')===0});items=[];$('sum').textContent='Reading '+fs.length+' photo(s)…';
+ for(var i=0;i<fs.length;i++){var d=await dims(fs[i]);items.push({n:fs[i].name,b:fs[i].size,d:d})}show()}
+function kb(n){return n>=1e6?(n/1e6).toFixed(1)+' MB':Math.round(n/1e3)+' KB'}
+function ratio(w,h){var r=w/h;return Math.abs(r-1)<.02?'square':Math.abs(r-4/3)<.02?'4:3':Math.abs(r-3/4)<.02?'3:4':r>1?'landscape':'portrait'}
+function esc(x){return x.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(){if(!items.length)return;var mk=$('mk').value,bad=0,warn=0,shapes={},size=false,big=false;
+ var h='<tr><th>Photo</th><th>Pixels</th><th>Shape</th><th>File</th><th>Result</th></tr>';
+ items.forEach(function(it){if(!it.d){h+='<tr><td>'+esc(it.n)+'</td><td colspan="4">Could not read this file</td></tr>';bad++;return}
+  var o=R[mk](it.d.w,it.d.h,it.b),sh=ratio(it.d.w,it.d.h);shapes[sh]=1;
+  var worst=o.some(function(x){return x[0]==='bad'})?'bad':o.length?'warn':'ok';if(worst==='bad')bad++;else if(worst==='warn')warn++;
+  o.forEach(function(x){if(/MB/.test(x[1]))big=true;else size=true});
+  h+='<tr><td>'+esc(it.n)+'</td><td>'+it.d.w+' × '+it.d.h+'</td><td>'+sh+'</td><td>'+kb(it.b)+'</td><td style="color:'+(worst==='ok'?'var(--accent)':worst==='warn'?'var(--warn)':'#b42318')+'">'+(o.length?o.map(function(x){return esc(x[1])}).join('<br>'):'✓ Meets the rules')+'</td></tr>'});
+ $('res').innerHTML=h;var mixed=Object.keys(shapes).length>1;
+ $('sum').textContent=items.length+' photo(s) checked for '+$('mk').options[$('mk').selectedIndex].text+': '+(items.length-bad-warn)+' fine, '+warn+' with warnings, '+bad+' failing.'+(mixed?' Your photos have mixed shapes ('+Object.keys(shapes).join(', ')+').':'');
+ var f=[];if(size||mixed)f.push('<a class="btn" href="/?preset='+mk+'">Resize all for '+$('mk').options[$('mk').selectedIndex].text+'</a>');if(big)f.push('<a class="btn secondary" href="/compress-photos-for-etsy">Compress the large ones</a>');
+ $('fix').innerHTML=f.join(' ');$('fix').hidden=!f.length}
+})();
+</script>
+"""
+guides["product-photo-checker"]=("Product Photo Checker for Etsy, Amazon, eBay and Shopify", "Free batch checker: drop in your listing photos and see which ones are too small, too large or the wrong shape for Etsy, Amazon, eBay or Shopify.", "legal", CHECKER)
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:
