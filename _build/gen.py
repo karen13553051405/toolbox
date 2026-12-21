@@ -12,7 +12,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/style.css"></head>
 <body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
 <main class="{cls}">"""
-FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
+FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
 """
 pages = {
 "activate": ("Activate Pro", "Activate your ShopPhoto Kit Pro license key.", "legal", f"""
@@ -607,7 +607,7 @@ TITLES = r"""
 <h2>Title limits by marketplace</h2>
 <div class="tablewrap"><table>
 <tr><th>Marketplace</th><th>Limit</th><th>What to know</th></tr>
-<tr><td>Amazon</td><td>75 characters</td><td>Since July 27, 2026, titles in all non-media categories are limited to 75 characters including spaces, down from 200. Extra details go in the new Item Highlights field (125 characters). Titles that break the rules may be rewritten by Amazon or suppressed from search. Avoid special characters such as ~ ! * $ ? _ { } # &lt; &gt; | ; ^ and emoji.</td></tr>
+<tr><td>Amazon</td><td>75 characters</td><td>Since July 27, 2026, titles in all non-media categories are limited to 75 characters including spaces, down from 200. Extra details go in the new Item Highlights field (125 characters). Titles that break the rules may be rewritten by Amazon or suppressed from search. Avoid special characters such as ~ ! * $ ? _ { } # &lt; &gt; | ; ^ and emoji. <a href="/amazon-title-75-characters">How to rewrite titles for the 75-character limit</a>.</td></tr>
 <tr><td>eBay</td><td>80 characters</td><td>Spaces count. eBay recommends using as much of the 80 as you can, with brand, model, colour and size. Some categories allow fewer.</td></tr>
 <tr><td>Etsy</td><td>140 characters</td><td>Spaces and punctuation count. Search results and phones show only the start, so put the most important words in the first 40 or so characters.</td></tr>
 <tr><td>Google Shopping</td><td>150 characters</td><td>Merchant Center product titles can be up to 150 characters. Only the first part shows in most ad formats.</td></tr>
@@ -715,6 +715,59 @@ document.getElementById('copy').onclick=function(){var t=valid.join(', ');functi
 </script>
 """
 guides["etsy-tag-checker"]=("Etsy Tag Checker: 13 Tags, 20 Characters, Allowed Characters", "Free Etsy tag checker: paste your tags to find ones over 20 characters, characters Etsy rejects, duplicates and empty slots, then copy a clean set of 13.", "legal", TAGS)
+AMZT = f"""
+<h1>Amazon's 75-character title limit: how to rewrite your titles</h1>
+<div class="card"><strong>Quick answer:</strong> since <strong>July 27, 2026</strong>, Amazon product titles in all non-media categories must be <strong>75 characters or fewer, including spaces</strong>, down from 200 in most categories. Details that no longer fit go in a new <strong>Item Highlights</strong> field of up to <strong>125 characters</strong>, which is also searchable. <a href="/listing-title-checker">Check your titles now</a>.</div>
+{CHECKED}
+<h2>What changed</h2>
+<div class="tablewrap"><table>
+<tr><th></th><th>Before</th><th>Since July 27, 2026</th></tr>
+<tr><td>Title length</td><td>Up to 200 characters in most categories (125 in some apparel)</td><td>Up to 75 characters, including spaces</td></tr>
+<tr><td>Where extra details go</td><td>Crammed into the title</td><td>Item Highlights, up to 125 characters</td></tr>
+<tr><td>Which products</td><td colspan="2">All product types except media (books, music, video and DVD)</td></tr>
+<tr><td>What Amazon does with long titles</td><td colspan="2">Amazon suggests AI-written replacements. Sellers can review them under Manage All Inventory, then Edit, then View enhancements. Brand owners get a review period before changes are applied.</td></tr>
+</table></div>
+<p>Amazon's reason is mobile shopping: phones show only the first part of a title, so a short, clear title is more likely to be read in full. Amazon has said Item Highlights are a search input like the title, so moving words there should not cost you search visibility.</p>
+<h2>What stays in the title, and what moves</h2>
+<div class="tablewrap"><table>
+<tr><th>Keep in the title (75)</th><th>Move to Item Highlights (125)</th></tr>
+<tr><td>Brand</td><td>Materials</td></tr>
+<tr><td>Product type</td><td>Secondary features</td></tr>
+<tr><td>The one attribute that sets it apart</td><td>Recommended uses and occasions</td></tr>
+<tr><td>Colour, size or pack count that defines the variation</td><td>Compatibility details</td></tr>
+<tr><td>Model number if buyers search for it</td><td>Other supporting attributes</td></tr>
+</table></div>
+<p>Leave out of both: promotional phrases such as "best seller" or "free shipping", subjective claims, decorative symbols and repeated keywords. Write highlights as short comma-separated phrases, not sentences.</p>
+<h2>Three rewrites</h2>
+<p><strong>Kitchen</strong><br>
+Before (128): <em>Acme Stainless Steel Insulated Water Bottle 32 oz, Leak Proof Lid, Keeps Drinks Cold 24 Hours, Hot 12 Hours, BPA Free, Navy Blue</em><br>
+Title (45): <code>Acme Insulated Water Bottle, 32 oz, Navy Blue</code><br>
+Highlights: <code>Stainless steel, leak-proof lid, cold 24 hours, hot 12 hours, BPA-free</code></p>
+<p><strong>Handmade</strong><br>
+Before (99): <em>Personalized Leather Dog Collar with Engraved Brass Name Plate, Handmade Gift for Dog Lovers, Brown</em><br>
+Title (53): <code>Oakpaw Personalized Leather Dog Collar, Brown, Medium</code><br>
+Highlights: <code>Engraved brass name plate, full-grain leather, handmade, gift for dog lovers</code></p>
+<p><strong>Electronics</strong><br>
+Before (118): <em>Voltix 65W USB C Charger, GaN Fast Charging Wall Plug with 3 Ports for MacBook, iPhone 16, Samsung Galaxy, iPad, White</em><br>
+Title (43): <code>Voltix 65W USB-C GaN Charger, 3-Port, White</code><br>
+Highlights: <code>Fast charging, foldable plug, works with MacBook, iPhone, Samsung Galaxy, iPad</code></p>
+<p class="note">Brands in these examples are made up. Paste your own titles into the <a href="/listing-title-checker">title length checker</a> to see which ones are over 75, and which use characters Amazon rejects, such as ! * $ ? _ {{ }} # and emoji.</p>
+<h2>A quick process for a whole catalogue</h2>
+<ol>
+<li>Export your listings and paste all the titles into the <a href="/listing-title-checker">checker</a>, one per line. Download the CSV.</li>
+<li>Sort by length and start with the longest titles. They are the most likely to be rewritten by Amazon.</li>
+<li>For each, write brand + product type + key attribute + variation in 75 characters, then move the rest to Item Highlights.</li>
+<li>Review Amazon's suggested titles under View enhancements before accepting them, so the AI doesn't drop something that matters.</li>
+<li>Check your other channels too: eBay allows 80 characters and Etsy 140, so a 75-character Amazon title is a good core for all three.</li>
+</ol>
+<p>While you're updating listings, make sure the photos meet the rules as well: <a href="/amazon-image-requirements">Amazon image requirements</a>, or <a href="/?preset=amazon">resize a batch for Amazon</a>.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://sellercentral.amazon.com/gp/help/external/GYTR6SYGFA5E3EQC" rel="nofollow">Amazon Seller Central: Product title requirements and guidelines</a></li>
+<li><a href="https://sellercentral.amazon.com/seller-forums/discussions/t/145b6d0f-999c-4555-896c-c694bda2e470" rel="nofollow">Amazon Seller Forums: Updates to improve your product titles begin on July 27</a></li>
+</ul>
+"""
+guides["amazon-title-75-characters"]=("Amazon 75-Character Title Limit (2026): How to Rewrite Your Titles", "Amazon now limits product titles to 75 characters. What changed on July 27, 2026, what to keep in the title, what moves to Item Highlights, and three rewrites.", "legal", AMZT)
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:
