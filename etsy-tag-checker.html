@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etsy Tag Checker: 13 Tags, 20 Characters, Allowed Characters – ShopPhoto Kit</title><meta name="description" content="Free Etsy tag checker: paste your tags to find ones over 20 characters, characters Etsy rejects, duplicates and empty slots, then copy a clean set of 13.">
+<link rel="canonical" href="https://shopphotokit.net/etsy-tag-checker">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ShopPhoto Kit">
+<meta property="og:title" content="Etsy Tag Checker: 13 Tags, 20 Characters, Allowed Characters – ShopPhoto Kit"><meta property="og:description" content="Free Etsy tag checker: paste your tags to find ones over 20 characters, characters Etsy rejects, duplicates and empty slots, then copy a clean set of 13.">
+<meta property="og:url" content="https://shopphotokit.net/etsy-tag-checker"><meta property="og:image" content="https://shopphotokit.net/og.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css"></head>
+<body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
+<main class="legal">
+<h1>Etsy tag checker</h1>
+<p class="lead">Paste your Etsy tags, separated by commas or one per line. See at once which ones are too long, use characters Etsy rejects, or repeat each other, and copy a clean set of 13 back into your listing. Nothing you type leaves your browser.</p>
+<div class="card">
+<label for="tags">Your tags</label>
+<textarea id="tags" rows="5" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit">personalized dog collar, leather dog collar, engraved name plate, dog lover gift, custom pet collar, handmade collar, brass name tag, dog collar with name, puppy collar, gift for dog owner, dog</textarea>
+<p class="note" id="sum"></p>
+<div class="tablewrap"><table id="res"></table></div>
+<p><button id="copy" class="btn" type="button">Copy valid tags</button> <span class="note" id="copied"></span></p>
+</div>
+<h2>Etsy's tag rules</h2>
+<ul>
+<li>Up to <strong>13 tags</strong> per listing.</li>
+<li>Each tag can be up to <strong>20 characters</strong>, spaces included.</li>
+<li>Only letters, numbers and spaces. An apostrophe (') or hyphen (-) is allowed inside a word, but a tag can't start with one. Accented letters such as é and ü are allowed.</li>
+</ul>
+<h2>How to get more out of your 13 tags</h2>
+<ul>
+<li><strong>Use all 13.</strong> Every empty slot is a search you can't be matched to.</li>
+<li><strong>Use phrases, not single words.</strong> Etsy recommends multi-word phrases: "leather dog collar" can match more specific searches than "collar".</li>
+<li><strong>Make each tag different.</strong> Thirteen variations of the same phrase add little. Cover the item, material, style, occasion and who it's for.</li>
+<li><strong>Match your title.</strong> Put your two or three strongest phrases in both your title and your tags. <a href="/listing-title-checker">Check your title length here</a>.</li>
+</ul>
+<p>Good tags bring shoppers to your listing; good photos make them click. <a href="/etsy-thumbnail-crop">Preview your Etsy thumbnail</a> or <a href="/?preset=etsy">resize a batch for Etsy</a>.</p>
+<h2>Official sources</h2>
+<ul>
+<li><a href="https://help.etsy.com/hc/articles/360000336307" rel="nofollow">Etsy Help: How to use tags to get found in search</a></li>
+<li><a href="https://www.etsy.com/seller-handbook/article/keywords-101-everything-you-need-to-know/382774281517" rel="nofollow">Etsy Seller Handbook: Keywords 101</a></li>
+</ul>
+<p class="note">Rules last checked December 2026.</p>
+<script>
+(function(){
+var ok=/^[A-Za-z0-9À-ÖØ-öø-ÿŒœ][A-Za-z0-9À-ÖØ-öø-ÿŒœ '’\-]*$/;
+function esc(x){return x.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var valid=[];
+function run(){
+ var raw=document.getElementById('tags').value.split(/[,\n]+/).map(function(t){return t.trim().replace(/\s+/g,' ')}).filter(Boolean);
+ var seen={},h='<tr><th>#</th><th>Tag</th><th>Chars</th><th>Status</th></tr>';valid=[];
+ raw.forEach(function(t,i){var n=[...t].length,low=t.toLowerCase(),st=[];
+  if(n>20)st.push('too long by '+(n-20));
+  if(!ok.test(t))st.push(/^['’\-]/.test(t)?"can't start with ' or -":'has characters Etsy rejects');
+  if(seen[low])st.push('duplicate of #'+seen[low]);
+  var good=!st.length;if(good&&valid.length>=13)st.push('over the 13-tag limit');
+  if(!st.length){valid.push(t);seen[low]=i+1;if(t.indexOf(' ')<0)st.push('ok · single word, a phrase may match more searches')}
+  else if(!seen[low])seen[low]=i+1;
+  var isOk=!st.length||/^ok/.test(st[0]);
+  h+='<tr><td>'+(i+1)+'</td><td>'+esc(t)+'</td><td>'+n+'/20</td><td style="color:'+(isOk?'var(--accent)':'#b42318')+'">'+(st.length?esc(st.join('; ')):'✓ ok')+'</td></tr>'});
+ document.getElementById('res').innerHTML=raw.length?h:'';
+ var left=13-valid.length;
+ document.getElementById('sum').textContent=raw.length?valid.length+' of 13 tag slots filled with valid tags.'+(left>0?' You have '+left+' slot'+(left>1?'s':'')+' left.':''):'';
+}
+document.getElementById('tags').addEventListener('input',run);run();
+document.getElementById('copy').onclick=function(){var t=valid.join(', ');function done(){document.getElementById('copied').textContent='Copied '+valid.length+' tag(s).'}
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt('Copy your tags:',t)});else prompt('Copy your tags:',t)};
+})();
+</script>
+</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
