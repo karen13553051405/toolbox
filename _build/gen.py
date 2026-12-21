@@ -12,7 +12,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/style.css"></head>
 <body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
 <main class="{cls}">"""
-FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
+FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
 """
 pages = {
 "activate": ("Activate Pro", "Activate your ShopPhoto Kit Pro license key.", "legal", f"""
@@ -143,7 +143,7 @@ guides = {
 <li>Save JPGs at high quality. Etsy compresses on upload, so starting sharp matters.</li>
 </ul>
 <h2>FAQ</h2>
-<p><strong>Is 4:3 or square better for Etsy?</strong> Both work. Square is simplest because it crops cleanly everywhere. Landscape 4:3 gives a wider view in the listing itself.</p>
+<p><strong>Is 4:3 or square better for Etsy?</strong> Etsy allows either for the first photo, but its help page leans towards landscape and asks for enough border that the photo can be cropped to square, portrait and landscape thumbnails without cutting the product. A landscape 4:3 photo with the product centred is the safest choice. You can check any photo with our <a href="/etsy-thumbnail-crop">Etsy thumbnail crop preview</a>.</p>
 <p><strong>Can I use a portrait photo?</strong> Yes, but not as the first photo, because thumbnails may cut off the top and bottom.</p>
 <h2>Official sources</h2>
 <ul><li><a href="https://help.etsy.com/hc/articles/115015663347" rel="nofollow">Etsy Help: Requirements and best practices for images</a></li></ul>
@@ -366,6 +366,65 @@ calc();
 </script>
 """
 guides["etsy-fee-calculator"]=("Etsy Fee Calculator (2026): See What You Keep per Sale", "Free Etsy fee calculator for US, UK, Canada, Australia and EU shops: listing, transaction, payment processing and Offsite Ads fees, profit and break-even price.", "legal", CALC)
+THUMB = r"""
+<h1>Etsy thumbnail crop preview</h1>
+<p class="lead">Drop in your first listing photo and see how it looks when it is cropped to the thumbnail shapes Etsy uses. If the product gets cut off in any of them, add more space around it before you upload. Your photo stays in your browser.</p>
+<div class="card">
+<label for="tf" class="drop" id="tdrop">Drop your first listing photo here or click to choose</label>
+<input id="tf" type="file" accept="image/*" style="display:none">
+<p class="note" id="tinfo"></p>
+<div class="thumbs" id="tgrid"></div>
+<p class="note">The dashed box shows a safe zone that sits inside every crop above. Keep the whole product inside it.</p>
+</div>
+<h2>Why Etsy thumbnails get cropped</h2>
+<p>Etsy uses your first photo as the thumbnail in search results, category pages, your shop page and the apps. It does not show that thumbnail at one fixed shape: sellers see square, landscape and portrait crops in different places. Etsy does not publish the exact ratios, so the shapes in this preview (square 1:1, landscape 4:3 and 5:4, portrait 3:4) are the common ones sellers report, not official numbers.</p>
+<h2>What Etsy recommends</h2>
+<ul>
+<li>Photos at least 2,000 px wide and tall. A first photo under 635 px may show lower in search.</li>
+<li>The first photo should be landscape or square, and it sets the shape of the photos that follow.</li>
+<li>Leave enough border that the photo can be cropped to square, portrait and landscape thumbnails without losing part of the product.</li>
+<li>After uploading, use the thumbnail adjustment tool in the listing editor to check and fine-tune the crop.</li>
+</ul>
+<h2>How to fix a photo that gets cut off</h2>
+<ol>
+<li>Reshoot with the camera a little further back, or</li>
+<li>Add space around the existing photo: open the <a href="/?preset=etsy">resizer with the Etsy preset</a>, choose <em>Landscape 4:3</em> and <em>Fit</em>, and pick a background that matches your photo. The product ends up centred with room on every side.</li>
+<li>Run the result through this preview again.</li>
+</ol>
+<h2>Official source</h2>
+<ul><li><a href="https://help.etsy.com/hc/articles/115015663347" rel="nofollow">Etsy Help: Requirements and best practices for images</a></li></ul>
+<style>.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:28px;text-align:center;cursor:pointer}.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:14px}.thumbs figure{margin:0}.thumbs canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#f4f4f4}.thumbs figcaption{font-size:13px;color:var(--muted);margin-top:4px}</style>
+<script>
+(function(){
+var shapes=[['Square 1:1',1,1],['Landscape 4:3',4,3],['Landscape 5:4',5,4],['Portrait 3:4',3,4]];
+var inp=document.getElementById('tf'),drop=document.getElementById('tdrop');
+function load(file){if(!file||!/^image\//.test(file.type))return;var u=URL.createObjectURL(file),img=new Image();img.onload=function(){draw(img);URL.revokeObjectURL(u)};img.src=u}
+inp.addEventListener('change',function(){load(inp.files[0])});
+drop.addEventListener('dragover',function(e){e.preventDefault()});
+drop.addEventListener('drop',function(e){e.preventDefault();load(e.dataTransfer.files[0])});
+function crop(W,H,a,b){var r=a/b;return W/H>r?{w:H*r,h:H}:{w:W,h:W/r}}
+function draw(img){
+ var W=img.naturalWidth,H=img.naturalHeight,g=document.getElementById('tgrid');g.innerHTML='';
+ var msg=W+' × '+H+' px. ';
+ if(Math.min(W,H)<635)msg+='This is under 635 px on one side, so Etsy may show it lower in search. ';
+ else if(Math.min(W,H)<2000)msg+='Etsy recommends at least 2,000 px on both sides. ';
+ if(H>W)msg+='This photo is portrait. Etsy recommends a landscape or square first photo.';
+ document.getElementById('tinfo').textContent=msg;
+ // safe zone = intersection of all centred crops
+ var sw=W,sh=H;shapes.forEach(function(s){var c=crop(W,H,s[1],s[2]);sw=Math.min(sw,c.w);sh=Math.min(sh,c.h)});
+ shapes.forEach(function(s){
+  var c=crop(W,H,s[1],s[2]),x=(W-c.w)/2,y=(H-c.h)/2,cw=300,ch=Math.round(cw*c.h/c.w);
+  var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;var k=cv.getContext('2d');
+  k.drawImage(img,x,y,c.w,c.h,0,0,cw,ch);
+  var sc=cw/c.w;k.setLineDash([6,4]);k.lineWidth=2;k.strokeStyle='rgba(220,38,38,.9)';
+  k.strokeRect((W-sw)/2*sc-x*sc+1,(H-sh)/2*sc-y*sc+1,sw*sc-2,sh*sc-2);
+  var f=document.createElement('figure');f.appendChild(cv);var cap=document.createElement('figcaption');cap.textContent=s[0];f.appendChild(cap);g.appendChild(f);
+ });
+}
+})();
+</script>
+"""
+guides["etsy-thumbnail-crop"]=("Etsy Thumbnail Crop Preview: See How Your First Photo Gets Cropped", "Free tool: upload your first Etsy listing photo and preview the square, landscape and portrait thumbnail crops, with a safe zone so your product never gets cut off.", "legal", THUMB)
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:
