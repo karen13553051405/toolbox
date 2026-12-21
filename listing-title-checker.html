@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listing Title Length Checker: Amazon 75, eBay 80, Etsy 140 – ShopPhoto Kit</title><meta name="description" content="Free title length checker for Amazon (75 characters since July 2026), eBay (80), Etsy (140), Google Shopping and Shopify. Check one title or a whole list at once.">
+<link rel="canonical" href="https://shopphotokit.net/listing-title-checker">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ShopPhoto Kit">
+<meta property="og:title" content="Listing Title Length Checker: Amazon 75, eBay 80, Etsy 140 – ShopPhoto Kit"><meta property="og:description" content="Free title length checker for Amazon (75 characters since July 2026), eBay (80), Etsy (140), Google Shopping and Shopify. Check one title or a whole list at once.">
+<meta property="og:url" content="https://shopphotokit.net/listing-title-checker"><meta property="og:image" content="https://shopphotokit.net/og.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css"></head>
+<body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
+<main class="legal">
+<h1>Listing title length checker</h1>
+<p class="lead">Paste one title, or a whole list with one title per line, and see at once whether each fits Etsy, eBay, Amazon, Google Shopping and Shopify. It also flags characters Amazon rejects, repeated words and stray spaces. Nothing you type leaves your browser.</p>
+<div class="card">
+<label for="titles">Titles (one per line)</label>
+<textarea id="titles" rows="6" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit" placeholder="Personalized Leather Dog Collar, Engraved Brass Name Plate, Handmade Gift for Dog Lovers">Personalized Leather Dog Collar, Engraved Brass Name Plate, Handmade Gift for Dog Lovers</textarea>
+<p class="note" id="sum"></p>
+<div class="tablewrap"><table id="res"></table></div>
+<p><button id="csv" class="btn secondary" type="button">Download results as CSV</button></p>
+</div>
+<h2>Title limits by marketplace</h2>
+<div class="tablewrap"><table>
+<tr><th>Marketplace</th><th>Limit</th><th>What to know</th></tr>
+<tr><td>Amazon</td><td>75 characters</td><td>Since July 27, 2026, titles in all non-media categories are limited to 75 characters including spaces, down from 200. Extra details go in the new Item Highlights field (125 characters). Titles that break the rules may be rewritten by Amazon or suppressed from search. Avoid special characters such as ~ ! * $ ? _ { } # &lt; &gt; | ; ^ and emoji.</td></tr>
+<tr><td>eBay</td><td>80 characters</td><td>Spaces count. eBay recommends using as much of the 80 as you can, with brand, model, colour and size. Some categories allow fewer.</td></tr>
+<tr><td>Etsy</td><td>140 characters</td><td>Spaces and punctuation count. Search results and phones show only the start, so put the most important words in the first 40 or so characters.</td></tr>
+<tr><td>Google Shopping</td><td>150 characters</td><td>Merchant Center product titles can be up to 150 characters. Only the first part shows in most ad formats.</td></tr>
+<tr><td>Shopify</td><td>255 characters</td><td>The product title field allows 255 characters, but Google usually shows only about 60 characters of your page title in search results.</td></tr>
+</table></div>
+<h2>Writing one title that works everywhere</h2>
+<ol>
+<li>Write the Amazon version first: brand, product type and the one or two details that matter most, in 75 characters.</li>
+<li>Extend it for eBay to about 80 characters with model, size or colour.</li>
+<li>Extend it again for Etsy with the materials, style or occasion buyers search for, keeping the core words at the start.</li>
+<li>Say each word once. Repeating keywords doesn't help on any of these marketplaces, and Amazon may flag it.</li>
+</ol>
+<p>Listing photos matter as much as titles. <a href="/marketplace-image-sizes">See every marketplace's photo size</a> or <a href="/">resize a batch for free</a>.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://sellercentral.amazon.com/gp/help/external/GYTR6SYGFA5E3EQC" rel="nofollow">Amazon Seller Central: Product title requirements and guidelines</a></li>
+<li><a href="https://www.ebay.com/sellercenter/listings/create-listings" rel="nofollow">eBay Seller Center: Create great listings</a></li>
+<li><a href="https://developer.ebay.com/api-docs/user-guides/static/trading-user-guide/listing-title.html" rel="nofollow">eBay developer docs: listing title (80 characters)</a></li>
+</ul>
+<p class="note">Limits last checked December 2026. Marketplaces change these rules, and some categories have stricter limits, so check your category before a bulk edit.</p>
+<script>
+(function(){
+var L=[['Amazon',75],['eBay',80],['Etsy',140],['Google Shopping',150],['Shopify',255]];
+var bad=/[~!*$?_{}#<>|;^¬¦]/g, emoji=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u, stop={a:1,an:1,and:1,the:1,for:1,of:1,with:1,in:1,to:1,on:1,by:1,or:1,'&':1};
+function len(t){return [...t].length}
+function issues(t){var o=[];if(/^\s|\s$/.test(t))o.push('leading/trailing space');if(/\s{2,}/.test(t))o.push('double space');
+ var b=t.match(bad);if(b)o.push('Amazon disallows: '+[...new Set(b)].join(' '));if(emoji.test(t))o.push('emoji');
+ var c={};t.toLowerCase().split(/[^a-z0-9']+/).forEach(function(w){if(w&&!stop[w])c[w]=(c[w]||0)+1});var r=Object.keys(c).filter(function(w){return c[w]>2});if(r.length)o.push('repeated: '+r.join(', '));
+ var caps=t.split(/\s+/).filter(function(w){return w.length>3&&w===w.toUpperCase()&&/[A-Z]/.test(w)});if(caps.length>2)o.push('many ALL-CAPS words');return o}
+function esc(x){return x.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var rows=[];
+function run(){
+ var lines=document.getElementById('titles').value.split('\n').filter(function(l){return l.trim()});
+ rows=lines.map(function(t){var n=len(t);return{t:t,n:n,fit:L.map(function(x){return n<=x[1]}),iss:issues(t)}});
+ var h='<tr><th>Title</th><th>Chars</th>'+L.map(function(x){return '<th>'+x[0]+' ('+x[1]+')</th>'}).join('')+'<th>Notes</th></tr>';
+ rows.forEach(function(r){h+='<tr><td>'+esc(r.t)+'</td><td>'+r.n+'</td>'+r.fit.map(function(f,i){return '<td style="color:'+(f?'var(--accent)':'#b42318')+'">'+(f?'✓ fits':'✗ '+(r.n-L[i][1])+' over')+'</td>'}).join('')+'<td>'+(r.iss.length?esc(r.iss.join('; ')):'–')+'</td></tr>'});
+ document.getElementById('res').innerHTML=h;
+ var amz=rows.filter(function(r){return r.n>75}).length;
+ document.getElementById('sum').textContent=rows.length?rows.length+' title(s) checked. '+(amz?amz+' too long for Amazon’s 75-character limit.':'All fit Amazon’s 75-character limit.'):'';
+}
+document.getElementById('titles').addEventListener('input',run);run();
+document.getElementById('csv').onclick=function(){var q=function(v){return '"'+String(v).replace(/"/g,'""')+'"'};
+ var out=[['Title','Characters'].concat(L.map(function(x){return x[0]+' ('+x[1]+')'})).concat(['Notes']).map(q).join(',')];
+ rows.forEach(function(r){out.push([r.t,r.n].concat(r.fit.map(function(f){return f?'fits':'too long'})).concat([r.iss.join('; ')]).map(q).join(','))});
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out.join('\r\n')],{type:'text/csv'}));a.download='title-check.csv';a.click()};
+})();
+</script>
+</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/listing-title-checker">Title checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
