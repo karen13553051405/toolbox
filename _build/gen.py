@@ -12,7 +12,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/style.css"></head>
 <body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
 <main class="{cls}">"""
-FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
+FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a> <a href="/heic-to-jpg">HEIC to JPG</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
 """
 pages = {
 "activate": ("Activate Pro", "Activate your ShopPhoto Kit Pro license key.", "legal", f"""
@@ -58,7 +58,7 @@ document.getElementById('go').onclick = async () => {{
   <ul><li>Up to 10 photos per batch</li><li>All marketplace presets and custom sizes</li><li>JPG, PNG and WebP output</li><li>Download photos one by one</li></ul>
   <a class="btn secondary" href="/">Start resizing</a></div>
  <div class="card"><h3>Pro (lifetime)</h3><div class="price">$19 <span class="note">one-time</span></div>
-  <ul><li>Unlimited photos per batch</li><li>Download everything as one ZIP</li><li>Works on every ShopPhoto Kit tool: the resizer, compressor, watermark tool, white background tool, photo renamer and every tool we add later</li><li>Email support</li></ul>
+  <ul><li>Unlimited photos per batch</li><li>Download everything as one ZIP</li><li>Works on every ShopPhoto Kit tool: the resizer, compressor, watermark tool, white background tool, photo renamer, HEIC converter and every tool we add later</li><li>Email support</li></ul>
   <a class="btn" id="buy" href="https://www.creem.io/product/prod_6rYt5t8qH9je714pVt8z6k">Buy Pro – $19</a>
   <p class="note">Payments are processed securely by our reseller Creem, which handles checkout, invoices and sales tax. After purchase your license key is shown on the confirmation page and sent by email. <a href="/activate">Enter it here</a> to unlock Pro.</p></div>
 </div>
@@ -469,7 +469,7 @@ drop.onclick=function(){input.click()};drop.onkeydown=function(e){if(e.key==='En
 drop.ondragover=function(e){e.preventDefault();drop.classList.add('over')};drop.ondragleave=function(){drop.classList.remove('over')};
 drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');add(e.dataTransfer.files)};input.onchange=function(){add(input.files)};
 function add(list){files=[].slice.call(list).filter(function(f){return f.type.indexOf('image/')===0});outputs=[];$('grid').innerHTML='';$('zip').disabled=true;
- var m=files.length+' photo(s) selected.';if(!isPro()&&files.length>FREE_LIMIT)m+=' The free version processes the first '+FREE_LIMIT+'. <a href="/pricing">Go Pro</a> for unlimited.';$('status').innerHTML=m;$('run').disabled=!files.length}
+ var m=files.length+' photo(s) selected.';if([].some.call(list,function(f){return /\.(heic|heif)$/i.test(f.name)||/hei[cf]/i.test(f.type)}))m+=' Have iPhone HEIC photos? Most browsers except Safari can\'t open them: <a href="/heic-to-jpg">convert them to JPG first</a>.';if(!isPro()&&files.length>FREE_LIMIT)m+=' The free version processes the first '+FREE_LIMIT+'. <a href="/pricing">Go Pro</a> for unlimited.';$('status').innerHTML=m;$('run').disabled=!files.length}
 function load(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){res(i);URL.revokeObjectURL(u)};i.onerror=function(){rej(new Error('Could not read '+f.name));URL.revokeObjectURL(u)};i.src=u})}
 function enc(img,w,h,bg,q){var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);x.imageSmoothingQuality='high';x.drawImage(img,0,0,w,h);return new Promise(function(r){c.toBlob(r,'image/jpeg',q)})}
 async function squeeze(img,limit,maxSide,bg){
@@ -554,7 +554,7 @@ $('kind').onchange=function(){var t=$('kind').value==='text';$('textBox').hidden
 $('logo').onchange=function(){var f=$('logo').files[0];if(!f)return;load(f).then(function(i){logoImg=i;preview()})};
 function load(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){res(i);URL.revokeObjectURL(u)};i.onerror=function(){rej(new Error('Could not read '+f.name));URL.revokeObjectURL(u)};i.src=u})}
 function add(list){files=[].slice.call(list).filter(function(f){return f.type.indexOf('image/')===0});outputs=[];$('grid').innerHTML='';$('zip').disabled=true;
- var m=files.length+' photo(s) selected.';if(!isPro()&&files.length>FREE_LIMIT)m+=' The free version processes the first '+FREE_LIMIT+'. <a href="/pricing">Go Pro</a> for unlimited.';$('status').innerHTML=m;$('run').disabled=!files.length;preview()}
+ var m=files.length+' photo(s) selected.';if([].some.call(list,function(f){return /\.(heic|heif)$/i.test(f.name)||/hei[cf]/i.test(f.type)}))m+=' Have iPhone HEIC photos? Most browsers except Safari can\'t open them: <a href="/heic-to-jpg">convert them to JPG first</a>.';if(!isPro()&&files.length>FREE_LIMIT)m+=' The free version processes the first '+FREE_LIMIT+'. <a href="/pricing">Go Pro</a> for unlimited.';$('status').innerHTML=m;$('run').disabled=!files.length;preview()}
 function stamp(ctx,W,H){
  var pos=$('pos').value,k=+$('size').value,op=+$('op').value,base=Math.min(W,H);
  ctx.save();ctx.globalAlpha=op;
@@ -652,7 +652,7 @@ drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');add(e.d
 ['size','fill','trim','clean','bg'].forEach(function(id){$(id).addEventListener('change',preview)});
 function load(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){res(i);URL.revokeObjectURL(u)};i.onerror=function(){rej(new Error('Could not read '+f.name));URL.revokeObjectURL(u)};i.src=u})}
 function add(list){files=[].slice.call(list).filter(function(f){return f.type.indexOf('image/')===0});outputs=[];$('grid').innerHTML='';$('zip').disabled=true;
- var m=files.length+' photo(s) selected.';if(!isPro()&&files.length>FREE_LIMIT)m+=' The free version processes the first '+FREE_LIMIT+'. <a href="/pricing">Go Pro</a> for unlimited.';$('status').innerHTML=m;$('run').disabled=!files.length;preview()}
+ var m=files.length+' photo(s) selected.';if([].some.call(list,function(f){return /\.(heic|heif)$/i.test(f.name)||/hei[cf]/i.test(f.type)}))m+=' Have iPhone HEIC photos? Most browsers except Safari can\'t open them: <a href="/heic-to-jpg">convert them to JPG first</a>.';if(!isPro()&&files.length>FREE_LIMIT)m+=' The free version processes the first '+FREE_LIMIT+'. <a href="/pricing">Go Pro</a> for unlimited.';$('status').innerHTML=m;$('run').disabled=!files.length;preview()}
 async function render(file){
  var img=await load(file),w=img.naturalWidth,h=img.naturalHeight,r=Math.min(1,MAXSIDE/Math.max(w,h));w=Math.max(1,Math.round(w*r));h=Math.max(1,Math.round(h*r));
  var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
@@ -670,7 +670,7 @@ async function render(file){
  var dw=Math.round(bw*sc),dh=Math.round(bh*sc),o=document.createElement('canvas');o.width=o.height=S;var ox=o.getContext('2d');
  ox.fillStyle=$('bg').value;ox.fillRect(0,0,S,S);ox.imageSmoothingQuality='high';ox.drawImage(c,bx,by,bw,bh,Math.round((S-dw)/2),Math.round((S-dh)/2),dw,dh);
  return {c:o,fill:Math.round(Math.max(dw,dh)/S*100),up:sc>2}}
-var pv=0;async function preview(){if(!files.length)return;var my=++pv;try{var R=await render(files[0])}catch(e){$('status').textContent=e.message;return}if(my!==pv)return;
+var pv=0;async function preview(){if(!files.length)return;var my=++pv;try{var R=await render(files[0])}catch(e){$('status').textContent=e.message+'. ';if(/\.(heic|heif)$/i.test(files[0].name))$('status').insertAdjacentHTML('beforeend','Most browsers except Safari can\'t open HEIC: <a href="/heic-to-jpg">convert it to JPG first</a>.');return}if(my!==pv)return;
  var p=$('preview'),k=Math.min(1,420/R.c.width);p.width=R.c.width*k;p.height=R.c.height*k;p.getContext('2d').drawImage(R.c,0,0,p.width,p.height);
  $('pinfo').textContent='Product spans '+R.fill+'% of the canvas on its longest side.'+(R.up?' The product was enlarged a lot to fill the frame; start from a larger photo if it looks soft.':'');$('previewWrap').hidden=false}
 $('run').onclick=async function(){
@@ -1218,6 +1218,107 @@ calc();
 </script>
 """
 guides["shopify-fee-calculator"]=("Shopify Fee Calculator (2026): Fees, Profit and Best Plan", "Free Shopify fee calculator for US stores: 2026 card rates by plan, Amex and international cards, third-party transaction fees, profit per order, break-even price and the cheapest plan for your volume.", "legal", SHOPFEE)
+HEIC = r"""
+<h1>Convert HEIC to JPG in bulk (free)</h1>
+<p class="lead">Turn a batch of iPhone HEIC photos, or WebP, AVIF and PNG files, into standard JPGs that every marketplace, computer and photo editor can open. Everything runs in your browser; your photos are never uploaded.</p>
+<div class="card">
+<div id="drop" class="drop" tabindex="0">Drop HEIC, WebP, AVIF or PNG photos here or click to choose</div>
+<input id="file" type="file" accept="image/*,.heic,.heif,.avif" multiple hidden>
+<div class="controls">
+<div><label for="fmt">Convert to</label><select id="fmt"><option value="image/jpeg|0.92" selected>JPG, high quality (92)</option><option value="image/jpeg|0.85">JPG, smaller files (85)</option><option value="image/jpeg|1">JPG, maximum quality (100)</option><option value="image/png|1">PNG (lossless, larger)</option></select></div>
+<div><label for="max">Size</label><select id="max"><option value="0" selected>Keep original size</option><option value="4000">Longest side up to 4000 px</option><option value="3000">Longest side up to 3000 px</option><option value="2000">Longest side up to 2000 px</option></select></div>
+<div><label for="bg">Transparent areas</label><select id="bg"><option value="#ffffff" selected>Fill with white</option><option value="keep">Keep transparent (PNG only)</option></select></div>
+</div>
+<p><button id="run" class="btn" disabled>Convert photos</button> <button id="zip" class="btn secondary" disabled>Download all as ZIP (Pro)</button></p>
+<p id="status" class="note" aria-live="polite"></p>
+<div id="grid" class="grid"></div>
+</div>
+<p class="note">Free: up to 10 photos per batch, downloaded one by one. <a href="/pricing">Pro</a> unlocks unlimited batches and ZIP download on every ShopPhoto Kit tool. Already bought? <a href="/activate">Activate your key</a>.</p>
+<h2>Do you need to convert HEIC for your marketplace?</h2>
+<p>Not always. Etsy, eBay and Shopify now accept HEIC uploads. Amazon does not, and neither do many other sites, desktop apps and print or wholesale partners. Here is what each platform's help pages list:</p>
+<div class="tablewrap"><table>
+<tr><th>Platform</th><th>Accepted photo files</th><th>HEIC?</th><th>WebP / AVIF?</th></tr>
+<tr><td><a href="/amazon-image-requirements">Amazon</a></td><td>JPEG, TIFF, PNG, non-animated GIF</td><td>No</td><td>No</td></tr>
+<tr><td><a href="/etsy-image-size">Etsy</a></td><td>.jpg, .gif, .png, .svg, .heic (no animated GIFs or transparent PNGs)</td><td>Yes</td><td>Not listed</td></tr>
+<tr><td><a href="/ebay-photo-size">eBay</a></td><td>JPEG, PNG, GIF, TIFF, BMP, WEBP, HEIC, AVIF; 12 MB per photo</td><td>Yes</td><td>Yes</td></tr>
+<tr><td><a href="/shopify-image-size">Shopify</a></td><td>PNG or JPEG recommended; TIFF, BMP, GIF, SVG, HEIC and WebP also accepted</td><td>Yes</td><td>WebP yes, AVIF not listed</td></tr>
+</table></div>
+<p>Even where HEIC is accepted, converting first is often simpler: you can edit, resize, watermark and check the files with any tool, and you send the same JPG to every channel. JPG is also the safest choice for wholesale line sheets, print-on-demand mockups and email.</p>
+<h2>What the converter does</h2>
+<ul>
+<li><strong>Reads</strong> HEIC and HEIF photos from iPhone and iPad, plus WebP, AVIF, PNG and JPG. Browsers other than Safari can't open HEIC by themselves, so the tool decodes it on your device with the open-source libheif library (about 3 MB, loaded only when you add a HEIC file).</li>
+<li><strong>Keeps the original size</strong> by default, or shrinks the longest side to 4000, 3000 or 2000 px. It never enlarges a photo.</li>
+<li><strong>Fills transparency with white</strong>, because JPG has no transparency and Etsy doesn't support transparent PNGs. Choose PNG and <em>Keep transparent</em> if you need the cut-out.</li>
+<li><strong>Drops photo metadata.</strong> The new files don't carry the original EXIF data, which on phone photos can include the GPS location where the photo was taken.</li>
+<li><strong>Keeps the file name</strong> and changes the extension: <code>IMG_4821.HEIC</code> becomes <code>IMG_4821.jpg</code>. Give them better names afterwards with the <a href="/rename-product-photos">batch photo renamer</a>.</li>
+</ul>
+<h2>Stop your iPhone saving HEIC</h2>
+<p>Apple's instructions: open Settings, tap Camera, tap Formats, then tap <strong>Most Compatible</strong>. New photos are then saved as JPEG. Photos you already took stay HEIC, so convert those here. The trade-off is file size: Apple notes that HEIF saves space compared with JPEG.</p>
+<h2>Next steps</h2>
+<ul>
+<li><a href="/">Resize the batch</a> to Etsy, Amazon, eBay or Shopify sizes.</li>
+<li><a href="/square-white-background">Put products on a square white background</a> for Amazon main images.</li>
+<li><a href="/compress-photos-for-etsy">Compress the JPGs under 1 MB</a> so they upload quickly.</li>
+<li><a href="/product-photo-checker">Check the batch</a> against each marketplace's size and file rules.</li>
+</ul>
+<h2>Official sources</h2>
+<ul>
+<li><a href="https://sellercentral.amazon.com/gp/help/external/G1881" rel="nofollow">Amazon Seller Central: Product image requirements</a></li>
+<li><a href="https://help.etsy.com/hc/articles/115015663347" rel="nofollow">Etsy Help: Requirements and best practices for images</a></li>
+<li><a href="https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148" rel="nofollow">eBay Help: Adding pictures to your listings</a></li>
+<li><a href="https://help.shopify.com/en/manual/products/product-media/product-media-types" rel="nofollow">Shopify Help Center: Product media types</a></li>
+<li><a href="https://support.apple.com/116944" rel="nofollow">Apple Support: Using HEIF or HEVC media on Apple devices</a></li>
+</ul>
+<p class="note">Formats last checked December 2026. HEIC decoding uses <a href="https://github.com/hoppergee/heic-to" rel="nofollow">heic-to</a> and <a href="https://github.com/strukturag/libheif" rel="nofollow">libheif</a> (LGPL-3.0), served unmodified; see <a href="/vendor/LICENSES.txt">licenses</a>.</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+var FREE_LIMIT=10;function isPro(){try{return localStorage.getItem('spk_pro')==='1'}catch(e){return false}}
+function $(i){return document.getElementById(i)}
+var files=[],outputs=[],drop=$('drop'),input=$('file'),lib=null;
+drop.onclick=function(){input.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' ')input.click()};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over')};drop.ondragleave=function(){drop.classList.remove('over')};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');add(e.dataTransfer.files)};input.onchange=function(){add(input.files)};
+function isHeic(f){return /\.(heic|heif)$/i.test(f.name)||/heic|heif/i.test(f.type)}
+function isImg(f){return f.type.indexOf('image/')===0||/\.(heic|heif|avif|webp|png|jpe?g)$/i.test(f.name)}
+function kb(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function add(list){files=[].slice.call(list).filter(isImg);clear();
+ var h=files.filter(isHeic).length,m=files.length+' photo(s) selected'+(h?', '+h+' HEIC':'')+'.';
+ if(!isPro()&&files.length>FREE_LIMIT)m+=' The free version converts the first '+FREE_LIMIT+'. <a href="/pricing">Go Pro</a> for unlimited.';
+ $('status').innerHTML=m;$('run').disabled=!files.length}
+function clear(){outputs.forEach(function(o){URL.revokeObjectURL(o.url)});outputs=[];$('grid').innerHTML='';$('zip').disabled=true}
+function img(b){return new Promise(function(res,rej){var u=URL.createObjectURL(b),i=new Image();i.onload=function(){res(i)};i.onerror=function(){URL.revokeObjectURL(u);rej(new Error('bad'))};i.src=u})}
+function loadLib(){if(lib)return lib;lib=new Promise(function(res,rej){var s=document.createElement('script');s.src='/vendor/heic-to-1.6.7.js';s.onload=function(){res(window.HeicTo)};s.onerror=function(){lib=null;rej(new Error('Could not load the HEIC decoder. Check your connection and try again.'))};document.head.appendChild(s)});return lib}
+async function decode(f){
+ try{var i=await img(f);return {s:i,w:i.naturalWidth,h:i.naturalHeight,done:function(){URL.revokeObjectURL(i.src)}}}catch(e){if(!isHeic(f))throw new Error(f.name+': this browser cannot read this file type.')}
+ var H=await loadLib(),b;
+ try{b=await H({blob:f,type:'bitmap'})}catch(e){throw new Error(f.name+': not a readable HEIC photo.')}
+ return {s:b,w:b.width,h:b.height,done:function(){b.close&&b.close()}}}
+$('run').onclick=async function(){
+ var fm=$('fmt').value.split('|'),type=fm[0],q=+fm[1],ext=type==='image/png'?'png':'jpg',max=+$('max').value,keep=$('bg').value==='keep'&&type==='image/png';
+ var batch=isPro()?files:files.slice(0,FREE_LIMIT),errs=[],used={};
+ $('run').disabled=true;clear();
+ for(var k=0;k<batch.length;k++){var f=batch[k];
+  $('status').textContent='Converting '+(k+1)+' of '+batch.length+(isHeic(f)?' (HEIC can take a few seconds per photo)':'')+'…';
+  try{var D=await decode(f),w=D.w,h=D.h,s=max?Math.min(1,max/Math.max(w,h)):1;
+   var W=Math.max(1,Math.round(w*s)),H=Math.max(1,Math.round(h*s)),c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+   if(!keep){x.fillStyle='#ffffff';x.fillRect(0,0,W,H)}x.imageSmoothingQuality='high';x.drawImage(D.s,0,0,W,H);D.done();
+   var b=await new Promise(function(r){c.toBlob(r,type,q)});if(!b)throw new Error(f.name+': the browser ran out of memory. Try a smaller size.');
+   var base=f.name.replace(/\.[^.]+$/,'')||'photo',name=base+'.'+ext,n=2;while(used[name.toLowerCase()]){name=base+'-'+n+'.'+ext;n++}used[name.toLowerCase()]=1;
+   var u=URL.createObjectURL(b);outputs.push({name:name,blob:b,url:u});
+   var d=document.createElement('div');d.className='thumb';d.innerHTML='<img src="'+u+'" alt=""><a href="'+u+'" download="'+esc(name)+'">Download</a><br>'+esc(name)+'<br><span class="note">'+W+' × '+H+' · '+kb(f.size)+' → '+kb(b.size)+'</span>';$('grid').appendChild(d)}
+  catch(e){errs.push(e.message)}
+  await new Promise(function(r){setTimeout(r,0)})}
+ var m='Done: converted '+outputs.length+' of '+batch.length+' photo(s).';
+ if(errs.length)m+=' <span class="warn">'+errs.map(esc).join(' ')+'</span>';
+ if(outputs.length&&!isPro())m+=' Download each one below, or <a href="/pricing">go Pro</a> to get them all as one ZIP.';
+ $('status').innerHTML=m;$('run').disabled=false;$('zip').disabled=!outputs.length};
+$('zip').onclick=async function(){if(!isPro()){location.href='/pricing';return}var z=new JSZip();outputs.forEach(function(o){z.file(o.name,o.blob)});var b=await z.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='shopphoto-kit-converted.zip';a.click()};
+})();
+</script>
+"""
+guides["heic-to-jpg"]=("Convert HEIC to JPG in Bulk (Free, No Upload)", "Free batch HEIC to JPG converter for sellers: turn iPhone HEIC, WebP and AVIF photos into JPGs for Amazon, Etsy, eBay and Shopify. Runs in your browser; photos are never uploaded.", "legal", HEIC)
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:

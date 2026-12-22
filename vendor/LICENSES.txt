@@ -1,0 +1,14 @@
+Third-party code served from /vendor/
+
+heic-to-1.6.7.js — heic-to 1.6.7 (IIFE build), https://github.com/hoppergee/heic-to
+  License: GNU Lesser General Public License v3.0 (LGPL-3.0)
+  Bundles libheif 1.23 compiled to WebAssembly/JavaScript,
+  Copyright (c) struktur AG, https://github.com/strukturag/libheif
+  License: LGPL-3.0
+
+  The file is distributed unmodified, exactly as published on npm
+  (npm install heic-to@1.6.7, file dist/iife/heic-to.js). Source code:
+  https://github.com/hoppergee/heic-to and https://github.com/strukturag/libheif
+  The full LGPL-3.0 text: https://www.gnu.org/licenses/lgpl-3.0.txt
+  You may replace this file with your own build of these libraries; the page
+  loads it from /vendor/heic-to-1.6.7.js.

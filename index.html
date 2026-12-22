@@ -29,7 +29,7 @@
   <div class="card">
     <div id="drop" class="drop" tabindex="0">
       <strong>Drop photos here</strong> or click to choose (JPG, PNG, WebP)
-      <input id="file" type="file" accept="image/*" multiple hidden>
+      <input id="file" type="file" accept="image/*,.heic,.heif" multiple hidden>
     </div>
 
     <div class="controls">
@@ -92,6 +92,7 @@
     <a class="card" href="/square-white-background" style="text-decoration:none;color:inherit"><strong>Square white background</strong><p class="note">Center products on a pure white square canvas, filling 85% of the frame for Amazon main images.</p></a>
     <a class="card" href="/compress-photos-for-etsy" style="text-decoration:none;color:inherit"><strong>Photo compressor</strong><p class="note">Shrink a batch of listing photos under 1 MB, or any size you choose, while keeping them sharp.</p></a>
     <a class="card" href="/watermark-product-photos" style="text-decoration:none;color:inherit"><strong>Batch watermark</strong><p class="note">Add your shop name or logo to many photos at once, in a corner or tiled.</p></a>
+    <a class="card" href="/heic-to-jpg" style="text-decoration:none;color:inherit"><strong>HEIC to JPG</strong><p class="note">Convert iPhone HEIC, WebP and AVIF photos to JPG in bulk; Amazon doesn't accept HEIC.</p></a>
     <a class="card" href="/rename-product-photos" style="text-decoration:none;color:inherit"><strong>Batch photo renamer</strong><p class="note">Give a whole shoot descriptive SEO file names like blue-ceramic-mug-front.jpg, plus alt text.</p></a>
     <a class="card" href="/etsy-thumbnail-crop" style="text-decoration:none;color:inherit"><strong>Etsy thumbnail preview</strong><p class="note">See how your first photo gets cropped to square, landscape and portrait thumbnails.</p></a>
     <a class="card" href="/listing-title-checker" style="text-decoration:none;color:inherit"><strong>Title length checker</strong><p class="note">Check titles against Amazon's new 75-character limit, eBay's 80 and Etsy's 140.</p></a>
@@ -124,7 +125,7 @@
 </main>
 <footer class="site">
   <div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div>
-  <div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a></div>
+  <div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a> <a href="/heic-to-jpg">HEIC to JPG</a></div>
   <div>© 2026 ShopPhoto Kit</div>
 </footer>
 
@@ -149,6 +150,7 @@ function addFiles(list) {
   files = [...list].filter(f => f.type.startsWith('image/'));
   outputs = []; $('grid').innerHTML = ''; $('zip').disabled = true;
   let msg = files.length + ' photo(s) selected.';
+  if ([...list].some(f => /\.(heic|heif)$/i.test(f.name) || /hei[cf]/i.test(f.type))) msg += ' Have iPhone HEIC photos? Most browsers except Safari can\'t open them: <a href="/heic-to-jpg">convert them to JPG first</a>.';
   if (!isPro() && files.length > FREE_LIMIT) msg += ` The free version processes the first ${FREE_LIMIT}. <a href="/pricing">Go Pro</a> for unlimited.`;
   $('status').innerHTML = msg;
   $('run').disabled = files.length === 0;
