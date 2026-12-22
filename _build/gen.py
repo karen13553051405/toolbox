@@ -12,7 +12,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/style.css"></head>
 <body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
 <main class="{cls}">"""
-FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
+FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
 """
 pages = {
 "activate": ("Activate Pro", "Activate your ShopPhoto Kit Pro license key.", "legal", f"""
@@ -58,7 +58,7 @@ document.getElementById('go').onclick = async () => {{
   <ul><li>Up to 10 photos per batch</li><li>All marketplace presets and custom sizes</li><li>JPG, PNG and WebP output</li><li>Download photos one by one</li></ul>
   <a class="btn secondary" href="/">Start resizing</a></div>
  <div class="card"><h3>Pro (lifetime)</h3><div class="price">$19 <span class="note">one-time</span></div>
-  <ul><li>Unlimited photos per batch</li><li>Download everything as one ZIP</li><li>Works on every ShopPhoto Kit tool: the resizer, compressor, watermark tool, white background tool and every tool we add later</li><li>Email support</li></ul>
+  <ul><li>Unlimited photos per batch</li><li>Download everything as one ZIP</li><li>Works on every ShopPhoto Kit tool: the resizer, compressor, watermark tool, white background tool, photo renamer and every tool we add later</li><li>Email support</li></ul>
   <a class="btn" id="buy" href="https://www.creem.io/product/prod_6rYt5t8qH9je714pVt8z6k">Buy Pro – $19</a>
   <p class="note">Payments are processed securely by our reseller Creem, which handles checkout, invoices and sales tax. After purchase your license key is shown on the confirmation page and sent by email. <a href="/activate">Enter it here</a> to unlock Pro.</p></div>
 </div>
@@ -1020,6 +1020,102 @@ calc();
 </script>
 """
 guides["ebay-fee-calculator"]=("eBay Fee Calculator (2026): Fees, Profit and Break-Even Price", "Free eBay fee calculator for US sellers: 2026 final value fees by category, sales tax, per-order and ad fees, your profit and break-even price.", "legal", EBAYFEE)
+RENAME = r"""
+<h1>Batch rename product photos with SEO file names</h1>
+<p class="lead">Turn camera names like <code>IMG_4821.JPG</code> into short, descriptive names like <code>blue-ceramic-coffee-mug-front.jpg</code> for a whole batch at once, and get matching alt text. The photos themselves are not re-saved, so there is no quality loss. Everything runs in your browser; your photos are never uploaded.</p>
+<div class="card">
+<div id="drop" class="drop" tabindex="0">Drop product photos here or click to choose (any image type)</div>
+<input id="file" type="file" accept="image/*" multiple hidden>
+<div class="controls">
+<div style="grid-column:1/-1"><label for="kw">Describe the product (these words become the file name)</label><input id="kw" type="text" placeholder="e.g. blue ceramic coffee mug" maxlength="120"></div>
+<div><label for="views">Photo labels, in order (optional, one per line)</label><textarea id="views" rows="4" placeholder="front&#10;back&#10;detail&#10;in use" style="width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit"></textarea></div>
+<div><label for="order">Photo order</label><select id="order"><option value="name" selected>Sort by original file name</option><option value="pick">Order I selected them in</option></select>
+<label for="num" style="margin-top:10px">Numbering</label><select id="num"><option value="auto" selected>Number photos without a label</option><option value="always">Always add a number</option><option value="never">Never (labels must be unique)</option></select></div>
+<div><label for="start">Start numbering at</label><input id="start" type="number" min="0" value="1">
+<label for="prefix" style="margin-top:10px">Shop or brand prefix (optional)</label><input id="prefix" type="text" placeholder="e.g. clayhouse" maxlength="40"></div>
+</div>
+<p><button id="run" class="btn" disabled>Rename photos</button> <button id="zip" class="btn secondary" disabled>Download all as ZIP (Pro)</button> <button id="csv" class="btn secondary" disabled>Download CSV of names and alt text</button></p>
+<p id="status" class="note" aria-live="polite"></p>
+<div class="tablewrap"><table id="tbl" hidden><thead><tr><th>Original</th><th>New file name</th><th>Suggested alt text</th><th></th></tr></thead><tbody></tbody></table></div>
+</div>
+<p class="note">Free: up to 10 photos per batch, downloaded one by one. <a href="/pricing">Pro</a> unlocks unlimited batches and ZIP download on every ShopPhoto Kit tool. Already bought? <a href="/activate">Activate your key</a>.</p>
+<h2>How the names are built</h2>
+<ul>
+<li>Words are lower-cased and joined with hyphens: <code>Blue Ceramic Coffee Mug</code> becomes <code>blue-ceramic-coffee-mug</code>.</li>
+<li>Accents are simplified (<code>café</code> → <code>cafe</code>), punctuation is dropped, and letters from other alphabets are kept.</li>
+<li>Each photo gets its label (<code>-front</code>, <code>-back</code>) or a number (<code>-1</code>, <code>-2</code>), so no two files share a name.</li>
+<li>The extension is kept and tidied: <code>.JPG</code> and <code>.jpeg</code> become <code>.jpg</code>. The image data is copied byte for byte.</li>
+</ul>
+<h2>Do file names help SEO?</h2>
+<p>A little, and mainly on your own site. Google's image guidelines say a file name "can give Google very light clues about the subject matter of the image" and recommend names that are "short, but descriptive", such as <code>my-new-black-kitten.jpg</code> instead of <code>IMG00023.JPG</code>. The same guidelines call alt text "the most important attribute" for describing an image, which is why this tool also suggests alt text you can paste into Shopify, WooCommerce or your website builder.</p>
+<ul>
+<li><strong>Your own store (Shopify, WooCommerce, Squarespace, Wix):</strong> worth doing. Product images can show up in Google Images, and descriptive names plus good alt text help.</li>
+<li><strong>Etsy, Amazon and eBay:</strong> the marketplace stores its own copy of your photo, and shoppers don't see your file name. Renaming there is mostly about keeping your own files organised, so you can find the right photo next time.</li>
+</ul>
+<h2>Tips for good names and alt text</h2>
+<ul>
+<li>Use the words a shopper would search for: material, colour, product type. <code>handmade-oak-cutting-board</code> beats <code>product-final-v2</code>.</li>
+<li>Keep it short. Three to six words is plenty; don't repeat keywords to stuff the name.</li>
+<li>Describe what's in each photo in the alt text, for example "Oak cutting board shown from the side with juice groove". Edit the suggestions in the CSV before you paste them.</li>
+<li>Next steps: <a href="/">resize the batch</a> for your marketplace, or <a href="/compress-photos-for-etsy">compress the files</a>. Note that those tools add the size to the file name, so rename last.</li>
+</ul>
+<h2>Official sources</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/appearance/google-images" rel="nofollow">Google Search Central: Google image SEO best practices</a></li>
+<li><a href="https://help.shopify.com/en/manual/products/product-media/add-alt-text" rel="nofollow">Shopify Help Center: Adding alt text to media</a></li>
+</ul>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+var FREE_LIMIT=10;function isPro(){try{return localStorage.getItem('spk_pro')==='1'}catch(e){return false}}
+function $(i){return document.getElementById(i)}
+var picked=[],rows=[],drop=$('drop'),input=$('file');
+drop.onclick=function(){input.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' ')input.click()};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over')};drop.ondragleave=function(){drop.classList.remove('over')};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');add(e.dataTransfer.files)};input.onchange=function(){add(input.files)};
+function add(list){picked=[].slice.call(list).filter(function(f){return f.type.indexOf('image/')===0||/\.(heic|heif|avif|tiff?)$/i.test(f.name)});clear();
+ var m=picked.length+' photo(s) selected.';if(!isPro()&&picked.length>FREE_LIMIT)m+=' The free version renames the first '+FREE_LIMIT+'. <a href="/pricing">Go Pro</a> for unlimited.';$('status').innerHTML=m;$('run').disabled=!picked.length}
+function clear(){rows.forEach(function(r){if(r.url)URL.revokeObjectURL(r.url)});rows=[];$('tbl').hidden=true;$('tbl').tBodies[0].innerHTML='';$('zip').disabled=true;$('csv').disabled=true}
+function slug(s){return (s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['\u2019]/g,'').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'')}
+function ext(n){var m=/\.([^.]+)$/.exec(n);if(!m)return '';var e=m[1].toLowerCase();return '.'+(e==='jpeg'||e==='jpe'?'jpg':e==='tif'?'tiff':e)}
+function nat(a,b){return a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'})}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+$('run').onclick=function(){
+ var kwRaw=$('kw').value.trim(),base=slug(kwRaw);
+ if(!base){$('status').textContent='Type a few words describing the product first.';$('kw').focus();return}
+ var pre=slug($('prefix').value),mode=$('num').value,n0=parseInt($('start').value,10);if(isNaN(n0)||n0<0)n0=1;
+ var labelsRaw=$('views').value.split(/\r?\n/).map(function(s){return s.trim()}).filter(Boolean);
+ var list=picked.slice();if($('order').value==='name')list.sort(nat);
+ var batch=isPro()?list:list.slice(0,FREE_LIMIT);clear();
+ var used={},stem=(pre?pre+'-':'')+base,dup=0;
+ batch.forEach(function(f,i){
+  var lr=labelsRaw[i]||'',lab=slug(lr),parts=[stem];
+  if(lab)parts.push(lab);
+  if(mode==='always'||(mode==='auto'&&!lab))parts.push(String(n0+i));
+  var name=parts.join('-'),e=ext(f.name),k=name+e,c=2;
+  if(used[k])dup++;while(used[k]){name=parts.join('-')+'-'+c;k=name+e;c++}
+  used[k]=1;
+  var alt=cap(kwRaw.replace(/\s+/g,' '))+(lr?', '+lr:'');
+  rows.push({file:f,name:k,alt:alt,orig:f.name});
+ });
+ var tb=$('tbl').tBodies[0],long=0;
+ rows.forEach(function(r){r.url=URL.createObjectURL(r.file);if(r.name.length>80)long++;
+  var tr=document.createElement('tr');tr.innerHTML='<td>'+esc(r.orig)+'</td><td><strong>'+esc(r.name)+'</strong></td><td>'+esc(r.alt)+'</td><td><a href="'+r.url+'" download="'+esc(r.name)+'">Download</a></td>';tb.appendChild(tr)});
+ $('tbl').hidden=false;$('zip').disabled=!rows.length;$('csv').disabled=!rows.length;
+ var m='Renamed '+rows.length+' photo(s).';
+ if(dup)m+=' '+dup+' name(s) would have clashed, so a number was added.';
+ if(long)m+=' <span class="warn">Some names are over 80 characters; consider fewer words.</span>';
+ if(!isPro())m+=' Download each one below, or <a href="/pricing">go Pro</a> to get them all as one ZIP.';
+ $('status').innerHTML=m};
+function csvCell(s){return '"'+String(s).replace(/"/g,'""')+'"'}
+$('csv').onclick=function(){var t='original_name,new_name,alt_text\r\n'+rows.map(function(r){return [r.orig,r.name,r.alt].map(csvCell).join(',')}).join('\r\n')+'\r\n',
+ a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='photo-names-and-alt-text.csv';a.click()};
+$('zip').onclick=async function(){if(!isPro()){location.href='/pricing';return}var z=new JSZip();rows.forEach(function(r){z.file(r.name,r.file)});var b=await z.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(slug($('kw').value)||'renamed-photos')+'.zip';a.click()};
+})();
+</script>
+"""
+guides["rename-product-photos"]=("Batch Rename Product Photos with SEO File Names (Free)", "Free batch renamer for product photos: turn IMG_4821.JPG into descriptive SEO file names like blue-ceramic-mug-front.jpg, with alt text suggestions. No quality loss, runs in your browser.", "legal", RENAME)
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:
