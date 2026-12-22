@@ -12,7 +12,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/style.css"></head>
 <body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
 <main class="{cls}">"""
-FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
+FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
 """
 pages = {
 "activate": ("Activate Pro", "Activate your ShopPhoto Kit Pro license key.", "legal", f"""
@@ -919,6 +919,106 @@ function show(){if(!items.length)return;var mk=$('mk').value,bad=0,warn=0,shapes
 </script>
 """
 guides["product-photo-checker"]=("Product Photo Checker for Etsy, Amazon, eBay and Shopify", "Free batch checker: drop in your listing photos and see which ones are too small, too large or the wrong shape for Etsy, Amazon, eBay or Shopify.", "legal", CHECKER)
+EBAYFEE = r"""
+<h1>eBay fee calculator</h1>
+<p class="lead">See what eBay.com takes from a sale, what you keep, and the lowest price that still breaks even. It includes the sales tax that eBay counts in its fee and the price steps in handbags, jewelry, watches and sneakers. Nothing you type leaves your browser.</p>
+<div class="card">
+<div class="controls">
+<div><label for="cat">Category</label><select id="cat">
+<option value="most">Most categories (13.6%)</option>
+<option value="media">Books, movies, TV, music except vinyl (15.3%)</option>
+<option value="coll">Coins, comics, trading cards (13.25%)</option>
+<option value="bull">Bullion</option>
+<option value="bags">Women's bags &amp; handbags</option>
+<option value="jewel">Jewelry (not watches)</option>
+<option value="watch">Watches, parts &amp; accessories</option>
+<option value="shoes">Athletic shoes, men's and women's</option>
+<option value="guitar">Guitars &amp; basses</option>
+<option value="heavy">Heavy equipment, printing presses, food trucks</option></select></div>
+<div><label for="price">Item price ($)</label><input id="price" type="number" min="0" step="0.01" value="50"></div>
+<div><label for="ship">Shipping the buyer pays ($)</label><input id="ship" type="number" min="0" step="0.01" value="8"></div>
+<div><label for="tax">Buyer's sales tax (%)</label><input id="tax" type="number" min="0" step="0.1" value="7"></div>
+<div><label for="cost">What the item cost you ($)</label><input id="cost" type="number" min="0" step="0.01" value="15"></div>
+<div><label for="shipcost">What shipping costs you ($)</label><input id="shipcost" type="number" min="0" step="0.01" value="7"></div>
+<div><label for="ad">Promoted Listings ad rate (%), if sold through an ad</label><input id="ad" type="number" min="0" step="0.1" value="0"></div>
+<div><label for="ins">Insertion fee</label><select id="ins"><option value="0">Within my 250 free listings</option><option value="0.35">Over the free allowance ($0.35)</option></select></div>
+<div><label for="intl">Buyer location</label><select id="intl"><option value="0">United States, or eBay International Shipping</option><option value="0.0165">Outside the US, I ship it myself (1.65%)</option></select></div>
+<div><label for="std">Seller level</label><select id="std"><option value="0">Above Standard or Top Rated</option><option value="0.06">Below Standard (+6%)</option></select></div>
+</div>
+</div>
+<h2>Result</h2>
+<div class="tablewrap"><table id="out"></table></div>
+<p class="note" id="hint"></p>
+<h2>eBay's final value fee by category</h2>
+<p>For US sellers without a Store. The percentage applies to the <strong>total sale amount</strong>: item price, handling, shipping the buyer pays and sales tax.</p>
+<div class="tablewrap"><table>
+<tr><th>Category</th><th>Rate</th><th>Above the step</th><th>The lower rate applies to</th></tr>
+<tr><td>Most categories</td><td>13.6%</td><td>2.35% over $7,500</td><td>Only the part above</td></tr>
+<tr><td>Books, movies, TV, music except vinyl</td><td>15.3%</td><td>2.35% over $7,500</td><td>Only the part above</td></tr>
+<tr><td>Coins, comics, trading cards</td><td>13.25%</td><td>2.35% over $7,500</td><td>Only the part above</td></tr>
+<tr><td>Guitars &amp; basses</td><td>6.7%</td><td>2.35% over $7,500</td><td>Only the part above</td></tr>
+<tr><td>Watches, parts &amp; accessories</td><td>15% to $1,000</td><td>6.5% to $7,500, then 3%</td><td>Only the part above</td></tr>
+<tr><td>Heavy equipment</td><td>3%</td><td>0.5% over $15,000</td><td>Only the part above</td></tr>
+<tr><td>Women's bags &amp; handbags</td><td>15%</td><td>9% over $2,000</td><td><strong>The whole sale</strong></td></tr>
+<tr><td>Jewelry (not watches)</td><td>15%</td><td>9% over $5,000</td><td><strong>The whole sale</strong></td></tr>
+<tr><td>Bullion</td><td>13.6%</td><td>7% over $7,500</td><td><strong>The whole sale</strong></td></tr>
+<tr><td>Athletic shoes</td><td>13.6%</td><td>8% from $150</td><td><strong>The whole sale</strong>, and no per-order fee</td></tr>
+</table></div>
+<p>Add a per-order fee of $0.30 for orders of $10 or less, or $0.40 above $10.</p>
+<h2>Three things sellers miss</h2>
+<ul>
+<li><strong>You pay the fee on sales tax too.</strong> eBay collects the tax and you never receive it, but it is part of the total sale amount. On a $50 item with $8 shipping and 7% tax, that adds about $0.55 to the fee.</li>
+<li><strong>In four categories, a slightly higher price can cost far less in fees.</strong> A handbag sale totalling $2,000 pays $300 (15%). At $2,001 the 9% rate covers the whole sale, and the fee drops to about $180. The same happens with jewelry at $5,000, bullion at $7,500 and athletic shoes at $150.</li>
+<li><strong>Promoted Listings are charged on the total as well.</strong> A general campaign's ad rate applies to price, shipping and tax, and only when the item sells within 30 days of a click on the ad.</li>
+</ul>
+<h2>What this calculator leaves out</h2>
+<p>It covers one item sold on eBay.com by a US seller without a Store. Basic and higher Store plans have lower rates in many categories. It doesn't include priority (pay-per-click) ads, optional listing upgrades, currency conversion or the surcharge for a very high "item not as described" rate. Insertion fees also differ in a few categories: heavy equipment is $20, while guitars and athletic shoes starting at $150 have none.</p>
+<p>Selling on Etsy too? Use the <a href="/etsy-fee-calculator">Etsy fee calculator</a>. Getting photos ready? <a href="/ebay-photo-size">See eBay's photo rules</a> or <a href="/?preset=ebay">resize a batch for eBay</a>.</p>
+<h2>Official sources</h2>
+<ul>
+<li><a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822" rel="nofollow">eBay Help: Selling fees</a></li>
+<li><a href="https://www.ebay.com/help/selling/ebay-advertising/promoted-listings/general-campaign-strategy?id=4164" rel="nofollow">eBay Help: General campaign strategy</a></li>
+</ul>
+<p class="note">Rates last checked December 2026. eBay changes them from time to time, so confirm on the pages above before you set prices.</p>
+<script>
+(function(){
+// steps: [upTo, rate] charged on each part; whole: [limit, rate below, rate above] charged on everything
+var C={
+ most:{steps:[[7500,.136],[Infinity,.0235]]},media:{steps:[[7500,.153],[Infinity,.0235]]},coll:{steps:[[7500,.1325],[Infinity,.0235]]},
+ guitar:{steps:[[7500,.067],[Infinity,.0235]],noIns:true},watch:{steps:[[1000,.15],[7500,.065],[Infinity,.03]]},heavy:{steps:[[15000,.03],[Infinity,.005]],ins:20},
+ bags:{whole:[2000,.15,.09]},jewel:{whole:[5000,.15,.09]},bull:{whole:[7500,.136,.07]},shoes:{shoes:true}};
+function $(i){return document.getElementById(i)}
+function v(i){var x=parseFloat($(i).value);return isNaN(x)||x<0?0:x}
+function r2(x){return Math.round((x+1e-9)*100)/100}
+function fees(price){
+ var c=C[$('cat').value],sub=price+v('ship'),tax=r2(sub*v('tax')/100),T=r2(sub+tax),fvf=0,per=T<=0?0:T<=10?.30:.40;
+ if(c.steps){var from=0;c.steps.forEach(function(s){if(T>from)fvf+=(Math.min(T,s[0])-from)*s[1];from=s[0]})}
+ else if(c.whole)fvf=T*(T>c.whole[0]?c.whole[2]:c.whole[1]);
+ else{if(T>=150){fvf=T*.08;per=0}else fvf=T*.136}
+ var ins=c.ins!==undefined?c.ins:(c.noIns||(c.shoes&&price>=150))?0:+$('ins').value;
+ var o={T:T,tax:tax,sub:sub,fvf:r2(fvf),per:per,ins:ins,ad:r2(T*v('ad')/100),intl:r2(T*+$('intl').value),std:r2(T*+$('std').value)};
+ o.total=r2(o.fvf+o.per+o.ins+o.ad+o.intl+o.std);o.profit=r2(sub-o.total-v('cost')-v('shipcost'));return o}
+function m(x){return (x<0?'−':'')+'$'+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function calc(){
+ var f=fees(v('price')),rows=[['Buyer pays, including tax',m(f.T)],['Sales tax (goes to the state, not to you)',m(-f.tax)],
+ ['Final value fee'+(f.T?' ('+(f.fvf/f.T*100).toFixed(2).replace(/\.?0+$/,'')+'% of the total)':''),m(-f.fvf)],['Per-order fee',m(-f.per)]];
+ if(f.ins)rows.push(['Insertion fee',m(-f.ins)]);if(f.ad)rows.push(['Promoted Listings ad fee',m(-f.ad)]);
+ if(f.intl)rows.push(['International fee (1.65%)',m(-f.intl)]);if(f.std)rows.push(['Below Standard surcharge (6%)',m(-f.std)]);
+ rows.push(['<strong>Total eBay fees</strong>','<strong>'+m(-f.total)+'</strong>'],['Fees as % of item + shipping',f.sub?(f.total/f.sub*100).toFixed(1)+'%':'–'],
+ ['Your costs (item + shipping)',m(-(v('cost')+v('shipcost')))],['<strong>Profit per sale</strong>','<strong>'+m(f.profit)+'</strong>'],['Profit margin',f.sub?(f.profit/f.sub*100).toFixed(1)+'%':'–']);
+ $('out').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td style="text-align:right">'+r[1]+'</td></tr>'}).join('');
+ var lo=0,hi=1e6,txt='';
+ if(fees(0).profit>=0)txt='Your costs are already covered by the shipping charge.';
+ else if(fees(hi).profit<0)txt='At these rates, no price breaks even.';
+ else{for(var i=0;i<60;i++){var mid=(lo+hi)/2;if(fees(mid).profit>=0)hi=mid;else lo=mid}txt='Break-even item price at this shipping charge: about '+m(Math.ceil(hi*100-1e-6)/100)+'.'}
+ $('hint').textContent=txt;
+}
+['cat','price','ship','tax','cost','shipcost','ad','ins','intl','std'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+calc();
+})();
+</script>
+"""
+guides["ebay-fee-calculator"]=("eBay Fee Calculator (2026): Fees, Profit and Break-Even Price", "Free eBay fee calculator for US sellers: 2026 final value fees by category, sales tax, per-order and ad fees, your profit and break-even price.", "legal", EBAYFEE)
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:
