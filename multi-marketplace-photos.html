@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resize Photos for Etsy, Amazon, Shopify and eBay at Once – ShopPhoto Kit</title><meta name="description" content="Free tool for multi-channel sellers: drop in one batch of product photos and get a correctly sized set for Etsy, Amazon, Shopify, eBay and Instagram.">
+<link rel="canonical" href="https://shopphotokit.net/multi-marketplace-photos">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ShopPhoto Kit">
+<meta property="og:title" content="Resize Photos for Etsy, Amazon, Shopify and eBay at Once – ShopPhoto Kit"><meta property="og:description" content="Free tool for multi-channel sellers: drop in one batch of product photos and get a correctly sized set for Etsy, Amazon, Shopify, eBay and Instagram.">
+<meta property="og:url" content="https://shopphotokit.net/multi-marketplace-photos"><meta property="og:image" content="https://shopphotokit.net/og.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css"></head>
+<body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
+<main class="legal">
+<h1>Resize one batch of photos for every marketplace</h1>
+<p class="lead">Sell the same product on Etsy, Amazon, Shopify and eBay? Drop your photos in once and get a correctly sized set for each, sorted into folders. iPhone HEIC photos work too. Everything runs in your browser; your photos are never uploaded.</p>
+<div class="card">
+<div id="drop" class="drop" tabindex="0" role="button">Drop product photos here or click to choose (JPG, PNG, WebP, HEIC)</div>
+<input id="file" type="file" accept="image/*,.heic,.heif" multiple hidden>
+<fieldset style="border:0;padding:0;margin:18px 0 0"><legend class="note" style="padding:0">Make a set for</legend>
+<div class="mk" id="mk">
+<label><input type="checkbox" value="etsy" checked> <span><strong>Etsy</strong><br>2000×2000, under 1 MB</span></label>
+<label><input type="checkbox" value="amazon" checked> <span><strong>Amazon</strong><br>2000×2000, white edges</span></label>
+<label><input type="checkbox" value="shopify" checked> <span><strong>Shopify</strong><br>2048×2048</span></label>
+<label><input type="checkbox" value="ebay" checked> <span><strong>eBay</strong><br>1600 px long side, no added edges</span></label>
+<label><input type="checkbox" value="instagram"> <span><strong>Instagram</strong><br>1080×1350 portrait</span></label>
+</div></fieldset>
+<div class="controls">
+<div><label for="mode">Photos that aren't square</label><select id="mode"><option value="pad">Keep the whole photo, fill the edges</option><option value="cover">Fill the frame, crop the edges</option></select></div>
+<div><label for="shape">Etsy shape</label><select id="shape"><option value="sq">Square 2000×2000</option><option value="land">Landscape 4:3, 2668×2000</option></select></div>
+<div><label for="bg">Edge color (Amazon is always white)</label><select id="bg"><option value="#ffffff">White</option><option value="#f5f5f5">Light grey</option><option value="#000000">Black</option></select></div>
+<div><label for="base">Product name for the files (optional)</label><input id="base" type="text" maxlength="60" placeholder="e.g. blue ceramic mug"></div>
+</div>
+<p><button id="run" class="btn" disabled>Make all sets</button> <button id="zip" class="btn secondary" disabled>Download all folders as ZIP (Pro)</button></p>
+<p id="status" class="note" aria-live="polite"></p>
+<p id="warns" class="note warn"></p>
+<div id="res"></div>
+</div>
+<p class="note">Free: up to 10 photos per batch for every marketplace, downloaded one by one. <a href="/pricing">Pro</a> is a one-time $19 for unlimited photos and one ZIP with a folder per marketplace, on this and every other ShopPhoto Kit tool. Already bought? <a href="/activate">Activate your key</a>.</p>
+<h2>What you get</h2>
+<div class="tablewrap"><table>
+<tr><th>Folder</th><th>Size</th><th>Why</th></tr>
+<tr><td><a href="/etsy-image-size">etsy</a></td><td>2000×2000 or 2668×2000 JPG, under 1 MB</td><td>Etsy recommends at least 2,000 px on both sides, and warns that files over 1 MB may not finish uploading on slow connections.</td></tr>
+<tr><td><a href="/amazon-image-requirements">amazon</a></td><td>2000×2000 JPG, white edges</td><td>Large enough for zoom, which needs more than 1,000 px. Added edges are pure white to match the main-image rule.</td></tr>
+<tr><td><a href="/shopify-image-size">shopify</a></td><td>2048×2048 JPG</td><td>The common choice for sharp zoom, and equal shapes keep your product grid even.</td></tr>
+<tr><td><a href="/ebay-photo-size">ebay</a></td><td>1600 px on the longest side, original shape</td><td>eBay recommends about 1,600 px and doesn't allow borders, so no edges are added.</td></tr>
+<tr><td>instagram</td><td>1080×1350 JPG</td><td>A portrait post that takes up more of the feed than a square.</td></tr>
+</table></div>
+<h2>What it doesn't do</h2>
+<ul>
+<li><strong>It doesn't remove backgrounds.</strong> Amazon's main image needs a pure white background behind the product, not only at the edges. If yours is slightly grey, run it through the <a href="/square-white-background">white background tool</a>.</li>
+<li><strong>It can't add detail to small photos.</strong> A 900 px photo will reach 2,000 px but look soft. The tool names the photos this affects so you can reshoot or leave them out.</li>
+</ul>
+<h2>Listing the same product in several places</h2>
+<ol>
+<li>Pick your best photos and put the main one first, so the numbers in the file names match your listing order.</li>
+<li>Type a product name such as <em>blue ceramic mug</em>. Files come out as <code>blue-ceramic-mug-01.jpg</code> in each folder.</li>
+<li>Upload each folder to its marketplace.</li>
+<li>Check the text too: <a href="/listing-title-checker">see if your title fits</a> Amazon's 75 characters, eBay's 80 and Etsy's 140.</li>
+</ol>
+<p class="note">Size rules last checked December 2026. Each guide linked above lists the official sources. HEIC decoding uses heic-to and libheif (LGPL-3.0); see <a href="/vendor/LICENSES.txt">licenses</a>.</p>
+<style>.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:6px}.mk label{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--fg);cursor:pointer;margin:0;line-height:1.4}.mk input{margin-top:3px}.mk label:has(input:checked){border-color:var(--accent);background:#f0f7f4}.row{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 0;font-size:14px}.row img{width:72px;height:72px;object-fit:contain;background:#f3f3ef;border-radius:6px}.row .n{word-break:break-all}.row a{margin-right:14px;white-space:nowrap}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+var FREE_LIMIT=10;function isPro(){try{return localStorage.getItem('spk_pro')==='1'}catch(e){return false}}
+function $(i){return document.getElementById(i)}
+var files=[],outputs=[],urls=[],lib=null,busy=false,drop=$('drop'),input=$('file');
+var LABEL={etsy:'Etsy',amazon:'Amazon',shopify:'Shopify',ebay:'eBay',instagram:'Instagram'};
+drop.onclick=function(){input.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over')};drop.ondragleave=function(){drop.classList.remove('over')};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');add(e.dataTransfer.files)};input.onchange=function(){add(input.files);input.value=''};
+$('mk').onchange=ready;
+function isHeic(f){return /\.(heic|heif)$/i.test(f.name)||/heic|heif/i.test(f.type)}
+function sets(){return [].map.call(document.querySelectorAll('#mk input:checked'),function(x){return x.value})}
+function ready(){$('run').disabled=busy||!files.length||!sets().length}
+function clear(){urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[];outputs=[];$('res').innerHTML='';$('warns').textContent='';$('zip').disabled=true}
+function add(list){if(busy)return;files=[].slice.call(list).filter(function(f){return f.type.indexOf('image/')===0||isHeic(f)});clear();
+ var m=files.length+' photo(s) selected.';if(!isPro()&&files.length>FREE_LIMIT)m+=' The free version processes the first '+FREE_LIMIT+'. <a href="/pricing">Go Pro</a> for unlimited.';$('status').innerHTML=m;ready()}
+function loadLib(){if(lib)return lib;lib=new Promise(function(res,rej){var t=document.createElement('script');t.src='/vendor/heic-to-1.6.7.js';t.onload=function(){res(window.HeicTo)};t.onerror=function(){lib=null;rej(new Error('Could not load the HEIC decoder. Check your connection and try again.'))};document.head.appendChild(t)});return lib}
+function img(b){return new Promise(function(res,rej){var u=URL.createObjectURL(b),i=new Image();i.onload=function(){res({s:i,w:i.naturalWidth,h:i.naturalHeight,done:function(){URL.revokeObjectURL(u)}})};i.onerror=function(){URL.revokeObjectURL(u);rej(new Error('unreadable'))};i.src=u})}
+async function open(f){try{return await img(f)}catch(e){if(!isHeic(f))throw new Error('this file could not be opened')}
+ var H=await loadLib(),b;try{b=await H({blob:f,type:'bitmap'})}catch(e){throw new Error('this HEIC file could not be decoded')}
+ return {s:b,w:b.width,h:b.height,done:function(){if(b.close)b.close()}}}
+function spec(k,w,h){
+ if(k==='etsy')return $('shape').value==='land'?{W:2668,H:2000,max:1e6}:{W:2000,H:2000,max:1e6};
+ if(k==='amazon')return {W:2000,H:2000,bg:'#ffffff'};
+ if(k==='shopify')return {W:2048,H:2048};
+ if(k==='instagram')return {W:1080,H:1350};
+ var r=1600/Math.max(w,h);return {W:Math.max(1,Math.round(w*r)),H:Math.max(1,Math.round(h*r)),exact:true}}
+function blob(c,q){return new Promise(function(r){c.toBlob(r,'image/jpeg',q)})}
+async function make(p,k,mode,bg){
+ var t=spec(k,p.w,p.h),c=document.createElement('canvas');c.width=t.W;c.height=t.H;var x=c.getContext('2d');
+ x.fillStyle=t.bg||bg;x.fillRect(0,0,t.W,t.H);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ var r=mode==='cover'?Math.max(t.W/p.w,t.H/p.h):Math.min(t.W/p.w,t.H/p.h),w=t.exact?t.W:p.w*r,h=t.exact?t.H:p.h*r;
+ x.drawImage(p.s,(t.W-w)/2,(t.H-h)/2,w,h);
+ var q=.9,b=await blob(c,q);while(t.max&&b.size>t.max&&q>.5){q-=.08;b=await blob(c,q)}
+ var o={k:k,W:t.W,H:t.H,b:b,up:r>1.05,big:!!t.max&&b.size>t.max};c.width=c.height=0;return o}
+function slug(t){return t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'')}
+function kb(n){return n>=1e6?(n/1e6).toFixed(2)+' MB':Math.round(n/1e3)+' KB'}
+$('run').onclick=async function(){
+ var ks=sets(),mode=$('mode').value,bg=$('bg').value,batch=isPro()?files:files.slice(0,FREE_LIMIT),base=slug($('base').value),used={},soft=[],bad=[],over=[],ok=0,pad=Math.max(2,String(batch.length).length);
+ clear();busy=true;ready();
+ for(var n=0;n<batch.length;n++){
+  var f=batch[n];$('status').textContent='Working on photo '+(n+1)+' of '+batch.length+(isHeic(f)?' (HEIC can take a few seconds)':'')+'…';
+  var p=null;try{p=await open(f);
+   var name=base?base+'-'+String(n+1).padStart(pad,'0'):(slug(f.name.replace(/\.[^.]+$/,''))||'photo'),u=name,z=2;while(used[u])u=name+'-'+z++;used[u]=1;
+   var row=document.createElement('div');row.className='row';var im=document.createElement('img');im.alt='';row.appendChild(im);
+   var d=document.createElement('div'),t=document.createElement('div');t.className='n';t.textContent=f.name;d.appendChild(t);row.appendChild(d);
+   var up=false;
+   for(var j=0;j<ks.length;j++){var o=await make(p,ks[j],mode,bg);up=up||o.up;if(o.big)over.push(f.name);
+    outputs.push({path:ks[j]+'/'+u+'.jpg',blob:o.b});var l=URL.createObjectURL(o.b);urls.push(l);if(!j)im.src=l;
+    var a=document.createElement('a');a.href=l;a.download=u+'-'+ks[j]+'.jpg';a.textContent=LABEL[ks[j]];a.title=o.W+'×'+o.H+', '+kb(o.b.size);a.setAttribute('aria-label','Download '+f.name+' for '+LABEL[ks[j]]);d.appendChild(a)}
+   if(up)soft.push(f.name);$('res').appendChild(row);ok++;
+  }catch(e){bad.push(f.name+' ('+e.message+')')}finally{if(p)p.done()}
+ }
+ busy=false;ready();$('zip').disabled=!outputs.length;
+ $('status').innerHTML='Done: '+ok+' photo(s) × '+ks.length+' marketplace(s) = '+outputs.length+' files.'+(!outputs.length?'':isPro()?' Download them all as one ZIP, or pick single files below.':' Download each one below, or <a href="/pricing">go Pro</a> to get every folder in one ZIP.');
+ var w=[];if(bad.length)w.push('Skipped: '+bad.join('; ')+'.');if(soft.length)w.push('Enlarged for at least one marketplace, so check sharpness: '+soft.join(', ')+'.');if(over.length)w.push('Still over 1 MB for Etsy: '+over.join(', ')+'.');
+ $('warns').textContent=w.join(' ')};
+$('zip').onclick=async function(){if(!isPro()){location.href='/pricing';return}
+ var z=new JSZip();outputs.forEach(function(o){z.file(o.path,o.blob)});$('status').textContent='Building the ZIP…';
+ var b=await z.generateAsync({type:'blob',compression:'STORE'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(slug($('base').value)||'shopphoto-kit')+'-all-marketplaces.zip';a.click();$('status').textContent='ZIP ready: '+outputs.length+' files, '+kb(b.size)+'.'};
+})();
+</script>
+</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/multi-marketplace-photos">All marketplaces at once</a> <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a> <a href="/heic-to-jpg">HEIC to JPG</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
