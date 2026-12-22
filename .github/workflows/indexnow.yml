@@ -1,0 +1,39 @@
+name: IndexNow
+# Tells Bing and other IndexNow search engines which pages changed after each push.
+on:
+  push:
+    branches: [main]
+    paths: ['*.html']
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Submit changed pages
+        env:
+          BEFORE: ${{ github.event.before }}
+          KEY: 942fc9f721d8992cc8fb956e8a9448ed
+        run: |
+          git cat-file -e "$BEFORE" 2>/dev/null || BEFORE=HEAD~1
+          python3 - "$BEFORE" <<'PY' > body.json
+          import json, os, re, subprocess, sys
+          def show(rev, f):
+              r = subprocess.run(["git", "show", f"{rev}:{f}"], capture_output=True, text=True)
+              # ignore header/footer so a new footer link doesn't resubmit every page
+              return re.sub(r"<footer.*?</footer>|<header.*?</header>", "", r.stdout, flags=re.S) if r.returncode == 0 else None
+          names = subprocess.check_output(["git", "diff", "--name-only", "--diff-filter=AM", sys.argv[1], "HEAD", "--", "*.html"], text=True).split()
+          pages = [f for f in names if "/" not in f and show(sys.argv[1], f) != show("HEAD", f)]
+          host = "shopphotokit.net"
+          urls = [f"https://{host}/" + ("" if f == "index.html" else f[:-5]) for f in pages]
+          json.dump({"host": host, "key": os.environ["KEY"], "keyLocation": f"https://{host}/{os.environ['KEY']}.txt", "urlList": urls}, sys.stdout)
+          PY
+          cat body.json
+          if grep -q '"urlList": \[\]' body.json; then echo "No page content changed"; exit 0; fi
+          sleep 120   # give Cloudflare Pages time to deploy
+          code=$(curl -s -o resp.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data @body.json)
+          echo "HTTP $code"; cat resp.txt
+          [ "$code" = 200 ] || [ "$code" = 202 ]

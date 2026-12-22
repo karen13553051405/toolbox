@@ -233,6 +233,7 @@ guides = {
 <li>Show scale with a ruler or coin in one of the extra photos.</li>
 <li>Use soft, even light to avoid glare and harsh shadows.</li>
 </ul>
+<p>Pricing the item next? The <a href="/ebay-fee-calculator">eBay fee calculator</a> shows what eBay takes in your category and your break-even price.</p>
 <h2>Official sources</h2>
 <ul>
 <li><a href="https://www.ebay.com/help/policies/listing-policies/picture-policy?id=4370" rel="nofollow">eBay: Picture policy</a></li>
@@ -1023,9 +1024,19 @@ pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:
         f.write(HEAD.format(title=title, desc=desc, cls=cls, slug=slug) + body + FOOT)
-import datetime
-today=datetime.date.today().isoformat()
-urls=["https://shopphotokit.net/"]+[f"https://shopphotokit.net/{k}" for k in pages]
-open(os.path.join(root,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)+"</urlset>\n")
+import datetime, re, subprocess
+# lastmod: keep the committed date unless the page itself changed (header/footer edits don't count).
+# Works in shallow clones, where git history isn't available.
+def _core(t): return re.sub(r"<footer.*?</footer>|<header.*?</header>", "", t, flags=re.S)
+def _head(f):
+    r=subprocess.run(["git","-C",root,"show","HEAD:"+f],capture_output=True,text=True)
+    return r.stdout if r.returncode==0 else None
+_old=dict(re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", open(os.path.join(root,"sitemap.xml")).read()))
+def lastmod(u,f):
+    h=_head(f)
+    if h is not None and u in _old and _core(h)==_core(open(os.path.join(root,f)).read()): return _old[u]
+    return datetime.date.today().isoformat()
+files=[("https://shopphotokit.net/","index.html")]+[(f"https://shopphotokit.net/{k}",k+".html") for k in pages]
+open(os.path.join(root,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{u}</loc><lastmod>{lastmod(u,f)}</lastmod></url>\n" for u,f in files)+"</urlset>\n")
 open(os.path.join(root,"robots.txt"),"w").write("User-agent: *\nAllow: /\n\nSitemap: https://shopphotokit.net/sitemap.xml\n")
 print("ok")
