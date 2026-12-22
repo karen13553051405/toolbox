@@ -12,7 +12,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/style.css"></head>
 <body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
 <main class="{cls}">"""
-FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
+FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
 """
 pages = {
 "activate": ("Activate Pro", "Activate your ShopPhoto Kit Pro license key.", "legal", f"""
@@ -206,6 +206,7 @@ guides = {
 <li>Use JPG for photos, which gives much smaller files than PNG.</li>
 <li>Check your theme's documentation. A few themes recommend a different ratio, such as portrait for fashion.</li>
 </ul>
+<p>Setting prices next? The <a href="/shopify-fee-calculator">Shopify fee calculator</a> shows card fees by plan, your profit per order and which plan is cheapest at your volume.</p>
 <h2>Official sources</h2>
 <ul><li><a href="https://help.shopify.com/en/manual/online-store/images/theme-images" rel="nofollow">Shopify Help Center: Theme images (size and file limits)</a></li></ul>
 """),
@@ -1116,6 +1117,107 @@ $('zip').onclick=async function(){if(!isPro()){location.href='/pricing';return}v
 </script>
 """
 guides["rename-product-photos"]=("Batch Rename Product Photos with SEO File Names (Free)", "Free batch renamer for product photos: turn IMG_4821.JPG into descriptive SEO file names like blue-ceramic-mug-front.jpg, with alt text suggestions. No quality loss, runs in your browser.", "legal", RENAME)
+SHOPFEE = r"""
+<h1>Shopify fee calculator</h1>
+<p class="lead">See what Shopify takes from each order, what you keep after your plan and costs, the price you need to break even, and which plan is cheapest at your sales volume. Rates are for US stores. Nothing you type leaves your browser.</p>
+<div class="card">
+<div class="controls">
+<div><label for="plan">Shopify plan</label><select id="plan">
+<option value="basic">Basic</option><option value="grow">Grow</option><option value="adv">Advanced</option><option value="plus">Plus</option></select></div>
+<div><label for="bill">Billing</label><select id="bill"><option value="y">Yearly (cheaper per month)</option><option value="m">Monthly</option></select></div>
+<div><label for="pay">How the customer pays</label><select id="pay">
+<option value="std">Shopify Payments: US consumer card (Visa, Mastercard, Discover)</option>
+<option value="prem">Shopify Payments: Amex or business card (premium rate)</option>
+<option value="intl">Shopify Payments: card issued outside the US (+1%)</option>
+<option value="third">Another payment provider instead of Shopify Payments</option></select></div>
+<div id="tpwrap" hidden><label for="tpp">That provider's fee (% + $)</label><span style="display:flex;gap:6px"><input id="tpp" type="number" min="0" step="0.01" value="2.9" aria-label="Provider percent"><input id="tpf" type="number" min="0" step="0.01" value="0.30" aria-label="Provider fixed fee"></span></div>
+<div><label for="fx">Customer pays in another currency</label><select id="fx"><option value="0">No, in US dollars</option><option value="0.015">Yes (Shopify's 1.5% conversion fee)</option></select></div>
+<div><label for="price">Item price after discounts ($)</label><input id="price" type="number" min="0" step="0.01" value="40"></div>
+<div><label for="ship">Shipping the customer pays ($)</label><input id="ship" type="number" min="0" step="0.01" value="6"></div>
+<div><label for="tax">Sales tax charged (%)</label><input id="tax" type="number" min="0" step="0.1" value="0"></div>
+<div><label for="cost">What the item cost you ($)</label><input id="cost" type="number" min="0" step="0.01" value="12"></div>
+<div><label for="shipcost">What shipping costs you ($)</label><input id="shipcost" type="number" min="0" step="0.01" value="6"></div>
+<div><label for="orders">Orders per month</label><input id="orders" type="number" min="1" step="1" value="50"></div>
+<div><label for="apps">Paid apps and other monthly costs ($)</label><input id="apps" type="number" min="0" step="1" value="0"></div>
+</div>
+</div>
+<h2>Per order</h2>
+<div class="tablewrap"><table id="out"></table></div>
+<p class="note" id="hint"></p>
+<h2>Which plan is cheapest for you?</h2>
+<p class="note" id="cmpnote"></p>
+<div class="tablewrap"><table id="cmp"></table></div>
+<h2>Shopify's US rates</h2>
+<div class="tablewrap"><table>
+<tr><th>Plan</th><th>Per month, billed yearly</th><th>Per month, billed monthly</th><th>Online card rate</th><th>Amex / business cards</th><th>Fee if you use another provider</th></tr>
+<tr><td>Basic</td><td>$29</td><td>$39</td><td>2.9% + 30¢</td><td>3.5% + 30¢</td><td>2%</td></tr>
+<tr><td>Grow</td><td>$79</td><td>$105</td><td>2.7% + 30¢</td><td>3.3% + 30¢</td><td>1%</td></tr>
+<tr><td>Advanced</td><td>$299</td><td>$399</td><td>2.5% + 30¢</td><td>3.1% + 30¢</td><td>0.6%</td></tr>
+<tr><td>Plus</td><td colspan="2">From $2,300</td><td>2.25% + 30¢</td><td>2.95% + 30¢</td><td>0.2%</td></tr>
+</table></div>
+<p>Cards issued outside the US add 1%. If the customer pays in a currency other than US dollars, Shopify Payments adds a 1.5% currency conversion fee.</p>
+<h2>Things that change the numbers</h2>
+<ul>
+<li><strong>Fees are charged on the whole order.</strong> The card rate applies to everything the customer pays, including shipping and sales tax. Shopify's transaction fee for outside providers uses the same total: products minus discounts, plus tax, plus shipping.</li>
+<li><strong>"Premium" cards cost more.</strong> Shopify charges a higher rate for all domestic American Express cards and for commercial, corporate and business cards such as Visa Business. If many of your buyers are businesses, expect your average rate to sit between the two columns.</li>
+<li><strong>Using another provider costs twice.</strong> You pay that provider's own fee and Shopify's transaction fee on top. With Shopify Payments as your only card provider, there is no transaction fee, and PayPal Express Checkout is exempt too.</li>
+<li><strong>Upgrading pays for itself only at higher volume.</strong> Grow saves 0.2% on card sales but costs $50 more a month on yearly billing, so it starts to pay off around $25,000 a month in standard card sales (about $33,000 on monthly billing). Advanced needs far more. The table above runs this for your own numbers.</li>
+</ul>
+<h2>What this calculator leaves out</h2>
+<p>In-person (POS) payments, which have lower rates; Shop Pay Installments; manually keyed card payments, which cost more; Shopify Tax fees once a store passes its free sales allowance; chargebacks, refunds and duties; and shipping label discounts. Rates differ outside the United States. Plus pricing depends on your contract.</p>
+<p>Selling on marketplaces too? Try the <a href="/etsy-fee-calculator">Etsy fee calculator</a> or the <a href="/ebay-fee-calculator">eBay fee calculator</a>. Getting photos ready for your store? <a href="/shopify-image-size">See Shopify's image sizes</a> or <a href="/?preset=shopify">resize a batch for Shopify</a>.</p>
+<h2>Official sources</h2>
+<ul>
+<li><a href="https://www.shopify.com/pricing" rel="nofollow">Shopify pricing (plans, card rates, transaction fees)</a></li>
+<li><a href="https://help.shopify.com/en/manual/payments/shopify-payments/transactions/credit-card-rates" rel="nofollow">Shopify Help Center: Shopify Payments rates by card type</a></li>
+<li><a href="https://help.shopify.com/en/manual/your-account/manage-billing/billing-charges/types-of-charges/third-party-charges/third-party-transaction-fees" rel="nofollow">Shopify Help Center: Third-party transaction fees</a></li>
+<li><a href="https://help.shopify.com/en/manual/international/pricing/fees" rel="nofollow">Shopify Help Center: Currency conversion fees</a></li>
+</ul>
+<p class="note">Rates last checked December 2026. Shopify changes them from time to time, so confirm on the pages above, or under Settings &gt; Payments in your admin, before you set prices.</p>
+<script>
+(function(){
+var P={basic:{n:'Basic',y:29,m:39,std:.029,prem:.035,tp:.02},grow:{n:'Grow',y:79,m:105,std:.027,prem:.033,tp:.01},
+ adv:{n:'Advanced',y:299,m:399,std:.025,prem:.031,tp:.006},plus:{n:'Plus',y:2300,m:2300,std:.0225,prem:.0295,tp:.002}};
+function $(i){return document.getElementById(i)}
+function v(i){var x=parseFloat($(i).value);return isNaN(x)||x<0?0:x}
+function r2(x){return Math.round((x+1e-9)*100)/100}
+function m(x){return (x<0?'−':'')+'$'+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fees(price,key){
+ var p=P[key],pay=$('pay').value,sub=price+v('ship'),tax=r2(sub*v('tax')/100),T=r2(sub+tax),o={T:T,tax:tax,sub:sub,proc:0,tpf:0,fx:0};
+ if(T>0){
+  if(pay==='third'){o.proc=r2(T*v('tpp')/100+v('tpf'));o.tpf=r2(T*p.tp)}
+  else{o.proc=r2(T*(pay==='prem'?p.prem:p.std+(pay==='intl'?.01:0))+.30);o.fx=r2(T*+$('fx').value)}
+ }
+ var ord=Math.max(1,Math.round(v('orders')));o.monthly=(($('bill').value==='y'?p.y:p.m)+v('apps'));o.share=r2(o.monthly/ord);
+ o.fees=r2(o.proc+o.tpf+o.fx);o.profit=r2(sub-o.fees-o.share-v('cost')-v('shipcost'));o.ord=ord;return o}
+function calc(){
+ var key=$('plan').value,pay=$('pay').value;$('tpwrap').hidden=pay!=='third';$('fx').disabled=pay==='third';
+ var f=fees(v('price'),key),rows=[['Customer pays, including tax',m(f.T)]];
+ if(f.tax)rows.push(['Sales tax (you pass it to the state)',m(-f.tax)]);
+ rows.push([pay==='third'?'Payment provider fee':'Shopify Payments card fee',m(-f.proc)]);
+ if(pay==='third')rows.push(['Shopify transaction fee ('+(P[key].tp*100)+'%)',m(-f.tpf)]);
+ if(f.fx)rows.push(['Currency conversion (1.5%)',m(-f.fx)]);
+ rows.push(['<strong>Fees on this order</strong>','<strong>'+m(-f.fees)+'</strong>'],['Fees as % of item + shipping',f.sub?(f.fees/f.sub*100).toFixed(1)+'%':'–'],
+ ['Plan'+(v('apps')?' and apps':'')+' spread over '+f.ord+' orders',m(-f.share)],['Your costs (item + shipping)',m(-(v('cost')+v('shipcost')))],
+ ['<strong>Profit per order</strong>','<strong>'+m(f.profit)+'</strong>'],['Profit margin',f.sub?(f.profit/f.sub*100).toFixed(1)+'%':'–'],
+ ['Profit per month ('+f.ord+' orders)',m(r2(f.profit*f.ord))]);
+ $('out').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td style="text-align:right">'+r[1]+'</td></tr>'}).join('');
+ var lo=0,hi=1e6,txt;
+ if(fees(0,key).profit>=0)txt='Your costs are already covered by the shipping charge.';
+ else if(fees(hi,key).profit<0)txt='At these rates, no price breaks even.';
+ else{for(var i=0;i<60;i++){var mid=(lo+hi)/2;if(fees(mid,key).profit>=0)hi=mid;else lo=mid}txt='Break-even item price at '+f.ord+' orders a month: about '+m(Math.ceil(hi*100-1e-6)/100)+'.'}
+ $('hint').textContent=txt;
+ var best=null,cr=['basic','grow','adv','plus'].map(function(k){var g=fees(v('price'),k),c=r2(g.monthly-v('apps')+g.fees*g.ord);if(best===null||c<best)best=c;return [k,g,c]});
+ $('cmp').innerHTML='<tr><th>Plan</th><th>Plan fee</th><th>Order fees</th><th>Total per month</th></tr>'+cr.map(function(r){var g=r[1],b=r[2]===best;
+  return '<tr><td>'+(b?'<strong>':'')+P[r[0]].n+(r[0]==='plus'?' (from)':'')+(b?'</strong> (cheapest)':'')+'</td><td>'+m(g.monthly-v('apps'))+'</td><td>'+m(r2(g.fees*g.ord))+'</td><td>'+(b?'<strong>':'')+m(r[2])+(b?'</strong>':'')+'</td></tr>'}).join('');
+ $('cmpnote').textContent=f.ord+' orders of '+m(f.T)+' = '+m(r2(f.T*f.ord))+' in sales a month, paid as chosen above, with '+($('bill').value==='y'?'yearly':'monthly')+' billing. Plans also differ in features such as staff accounts and reports.';
+}
+['plan','bill','pay','tpp','tpf','fx','price','ship','tax','cost','shipcost','orders','apps'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+calc();
+})();
+</script>
+"""
+guides["shopify-fee-calculator"]=("Shopify Fee Calculator (2026): Fees, Profit and Best Plan", "Free Shopify fee calculator for US stores: 2026 card rates by plan, Amex and international cards, third-party transaction fees, profit per order, break-even price and the cheapest plan for your volume.", "legal", SHOPFEE)
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:
