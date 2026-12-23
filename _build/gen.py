@@ -12,7 +12,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/style.css"></head>
 <body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
 <main class="{cls}">"""
-FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/multi-marketplace-photos">All marketplaces at once</a> <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a> <a href="/heic-to-jpg">HEIC to JPG</a> <a href="/product-photo-collage">Collage maker</a> <a href="/etsy-banner-size">Etsy banner maker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
+FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/multi-marketplace-photos">All marketplaces at once</a> <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a> <a href="/heic-to-jpg">HEIC to JPG</a> <a href="/product-photo-collage">Collage maker</a> <a href="/etsy-banner-size">Etsy banner maker</a> <a href="/amazon-white-background-checker">White background checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
 """
 pages = {
 "activate": ("Activate Pro", "Activate your ShopPhoto Kit Pro license key.", "legal", f"""
@@ -165,7 +165,7 @@ guides = {
 <h2>Main image rules</h2>
 <p>The main image is the one shown in search results, so Amazon is strict about it:</p>
 <ul>
-<li>Pure white background (RGB 255, 255, 255).</li>
+<li>Pure white background (RGB 255, 255, 255). <a href="/amazon-white-background-checker">Check whether yours is</a>.</li>
 <li>The actual product, not an illustration or placeholder.</li>
 <li>The product should fill most of the frame. Sellers commonly aim for about 85%.</li>
 <li>No added text, logos, badges, borders or watermarks.</li>
@@ -885,7 +885,7 @@ CHECKER = r"""
 <tr><td><a href="/ebay-photo-size">eBay</a></td><td>500 px minimum on the longest side; about 1,600 px recommended; 12 MB maximum</td></tr>
 <tr><td><a href="/shopify-image-size">Shopify</a></td><td>5,000 × 5,000 px (25 MP) and 20 MB maximum; mixed shapes make product grids uneven</td></tr>
 </table></div>
-<p class="note">This checker looks at size, shape and file size only. It can't check content rules such as Amazon's pure white main-image background, so review those yourself. Rules last checked December 2026; see each guide for official sources.</p>
+<p class="note">This checker looks at size, shape and file size only. For Amazon's pure white main-image background, use the <a href="/amazon-white-background-checker">white background checker</a>; other content rules are for you to review. Rules last checked December 2026; see each guide for official sources.</p>
 <h2>Fixing what it finds</h2>
 <ul>
 <li><strong>Too small or the wrong shape:</strong> <a href="/">resize the batch</a> with a marketplace preset. Use <em>Fit</em> to keep the whole product.</li>
@@ -1635,6 +1635,124 @@ draw();
 </script>
 """
 guides["etsy-banner-size"]=("Etsy Banner Size & Shop Icon Maker (2026)", "Etsy shop banner size is 1600×400 (minimum 1200×300); mini banner 1600×213, shop icon 500×500. Free maker: crop, add your shop name and download a JPG under 1 MB. No upload.", "legal", BANNER)
+WBCHECK = r"""
+<h1>Amazon white background checker</h1>
+<p class="lead">Is your main image background really pure white (RGB 255, 255, 255)? Drop in your photos to see every off-white pixel highlighted, how much of the frame the product fills, and whether it touches the edge. Free, any number of photos, and nothing is uploaded.</p>
+<div class="card">
+<div id="drop" class="drop" tabindex="0" role="button">Drop main images here or click to choose (JPG, PNG, WebP)</div>
+<input id="file" type="file" accept="image/*,.heic,.heif" multiple hidden>
+<div class="controls">
+<div><label for="tol">Count as background if lighter than</label><select id="tol"><option value="235">RGB 235 (recommended)</option><option value="245">RGB 245 (strict: light shadows count as product)</option><option value="220">RGB 220 (loose: grey shadows count as background)</option></select></div>
+</div>
+<p id="sum" class="note" aria-live="polite"></p>
+<div id="res"></div>
+<p id="fix" hidden></p>
+<p><button id="csv" class="btn secondary" hidden>Download results (CSV)</button></p>
+</div>
+<p class="note">Pink in the preview marks background pixels that are not exactly 255, 255, 255. The dashed box is the product's outline as detected here. Results are a guide: Amazon doesn't publish how strictly it measures, so a photo that passes here can still be flagged, and the other main-image rules (no text, logos, props or watermarks) are for you to check.</p>
+<h2>What it checks</h2>
+<div class="tablewrap"><table>
+<tr><th>Check</th><th>Passes when</th><th>Why</th></tr>
+<tr><td>Pure white background</td><td>At least 99.9% of the background is exactly 255, 255, 255</td><td>Amazon requires a pure white background on the main image. A backdrop that looks white to you is often 240–250 grey, which shows as a grey box on Amazon's white page.</td></tr>
+<tr><td>Product fills the frame</td><td>The product's longer side covers 85% or more of the image</td><td>Amazon asks for the product to fill most of the frame; sellers commonly aim for about 85%. Small products in big white space look tiny in search results.</td></tr>
+<tr><td>Whole product in frame</td><td>The product doesn't touch any edge</td><td>The main image should show the entire product. A product touching the edge is usually cut off (or the backdrop isn't white at that edge).</td></tr>
+<tr><td>Transparency</td><td>No transparent pixels</td><td>A transparent PNG has no white background of its own.</td></tr>
+<tr><td>Size and format</td><td>Longest side over 1,000 px (and 10,000 px at most); JPEG, PNG, GIF or TIFF</td><td>Over 1,000 px enables zoom; Amazon doesn't accept HEIC, WebP or AVIF files.</td></tr>
+</table></div>
+<h2>Fixing what it finds</h2>
+<ul>
+<li><strong>Off-white background, too much empty space or a transparent PNG:</strong> the <a href="/square-white-background">square white background tool</a> washes a near-white backdrop to pure white, trims the borders and centers the product at 85% of a square. It doesn't cut out busy or coloured backgrounds; those need a background remover or a reshoot on white.</li>
+<li><strong>Product touching the edge:</strong> reshoot with more space around the product, or pad it with the <a href="/?preset=amazon">Amazon resizer</a> using <em>Fit</em> and a white background.</li>
+<li><strong>Wrong format or too small:</strong> convert HEIC with <a href="/heic-to-jpg">HEIC to JPG</a>; resize with the <a href="/?preset=amazon">Amazon preset</a> (2000 × 2000).</li>
+</ul>
+<h2>How it works</h2>
+<p>Starting from the four edges, the checker follows every connected pixel lighter than the threshold you pick; that is treated as the background, and everything else as the product (including its shadow, if the shadow is darker than the threshold). A band of about 16 px (more on very large photos) right around the product is left out of the pure-white count, because the soft edge of any photo and JPEG compression always leave a few light-grey pixels there. Very large photos are analysed at up to 16 megapixels. Everything runs in your browser.</p>
+<p class="note">Rules last checked December 2026 against Amazon Seller Central's <a href="https://sellercentral.amazon.com/gp/help/external/G1881" rel="nofollow">product image requirements</a>. Full summary: <a href="/amazon-image-requirements">Amazon image requirements guide</a>.</p>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var items=[],busy=false,drop=$('drop'),input=$('file'),MAXPX=16e6;
+drop.onclick=function(){input.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over')};drop.ondragleave=function(){drop.classList.remove('over')};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');add(e.dataTransfer.files)};input.onchange=function(){add(input.files);input.value=''};
+$('tol').onchange=function(){rerun()};
+function isHeic(f){return /\.(heic|heif)$/i.test(f.name)||/heic|heif/i.test(f.type)}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function img(b){return new Promise(function(res,rej){var u=URL.createObjectURL(b),i=new Image();i.onload=function(){res({s:i,w:i.naturalWidth,h:i.naturalHeight,u:u})};i.onerror=function(){URL.revokeObjectURL(u);rej(new Error('unreadable'))};i.src=u})}
+function tick(){return new Promise(function(r){setTimeout(r,0)})}
+function fmtOf(f){var n=f.name.toLowerCase(),t=f.type;if(isHeic(f))return 'HEIC';if(/jpe?g$/.test(n)||t==='image/jpeg')return 'JPEG';if(/png$/.test(n)||t==='image/png')return 'PNG';if(/gif$/.test(n)||t==='image/gif')return 'GIF';if(/tiff?$/.test(n)||t==='image/tiff')return 'TIFF';if(/webp$/.test(n)||t==='image/webp')return 'WebP';if(/avif$/.test(n)||t==='image/avif')return 'AVIF';return (t.split('/')[1]||'?').toUpperCase()}
+async function add(list){if(busy)return;busy=true;var fs=[].slice.call(list).filter(function(f){return f.type.indexOf('image/')===0||isHeic(f)});
+ for(var i=0;i<fs.length;i++){var f=fs[i],it={n:f.name,fmt:fmtOf(f),b:f.size};$('sum').textContent='Checking '+(i+1)+' of '+fs.length+': '+f.name+'…';await tick();
+  if(it.fmt==='HEIC'){it.err='HEIC: Amazon doesn\'t accept HEIC files. Convert it to JPG first.';items.push(it);continue}
+  try{it.p=await img(f);it.r=analyse(it.p)}catch(e){it.err='Could not be opened as an image.'}
+  items.push(it)}
+ busy=false;show()}
+async function rerun(){if(busy||!items.length)return;busy=true;$('sum').textContent='Re-checking…';await tick();items.forEach(function(it){if(it.p)it.r=analyse(it.p)});busy=false;show()}
+function analyse(p){
+ var k=Math.min(1,Math.sqrt(MAXPX/(p.w*p.h))),w=Math.max(1,Math.round(p.w*k)),h=Math.max(1,Math.round(p.h*k)),c=document.createElement('canvas');c.width=w;c.height=h;
+ var x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(p.s,0,0,w,h);
+ var d=x.getImageData(0,0,w,h).data;c.width=c.height=0;
+ var T=+$('tol').value,n=w*h,bg=new Uint8Array(n),q=new Int32Array(n),qh=0,qt=0,trans=0,i,j;
+ function near(o){var a=o*4;return d[a+3]===255&&d[a]>=T&&d[a+1]>=T&&d[a+2]>=T}
+ for(i=0;i<n;i++)if(d[i*4+3]<255)trans++;
+ var border=0,borderNear=0;
+ function seed(o){border++;if(near(o)){borderNear++;if(!bg[o]){bg[o]=1;q[qt++]=o}}}
+ for(i=0;i<w;i++){seed(i);if(h>1)seed((h-1)*w+i)}for(j=1;j<h-1;j++){seed(j*w);if(w>1)seed(j*w+w-1)}
+ while(qh<qt){var o=q[qh++],px=o%w,py=(o-px)/w;
+  if(px>0&&!bg[o-1]&&near(o-1)){bg[o-1]=1;q[qt++]=o-1}if(px<w-1&&!bg[o+1]&&near(o+1)){bg[o+1]=1;q[qt++]=o+1}
+  if(py>0&&!bg[o-w]&&near(o-w)){bg[o-w]=1;q[qt++]=o-w}if(py<h-1&&!bg[o+w]&&near(o+w)){bg[o+w]=1;q[qt++]=o+w}}
+ var minx=w,miny=h,maxx=-1,maxy=-1;for(j=0;j<h;j++)for(i=0;i<w;i++)if(!bg[j*w+i]){if(i<minx)minx=i;if(i>maxx)maxx=i;if(j<miny)miny=j;if(j>maxy)maxy=j}
+ // band around the product left out of the pure-white count
+ var R=Math.max(16,Math.round(Math.max(w,h)/125)),hz=new Uint8Array(n),band=new Uint8Array(n);
+ for(j=0;j<h;j++){var last=-1e9,row=j*w;for(i=0;i<w;i++){if(!bg[row+i])last=i;if(i-last<=R)hz[row+i]=1}last=1e9;for(i=w-1;i>=0;i--){if(!bg[row+i])last=i;if(last-i<=R)hz[row+i]=1}}
+ for(i=0;i<w;i++){var lst=-1e9;for(j=0;j<h;j++){if(hz[j*w+i])lst=j;if(j-lst<=R)band[j*w+i]=1}lst=1e9;for(j=h-1;j>=0;j--){if(hz[j*w+i])lst=j;if(lst-j<=R)band[j*w+i]=1}}
+ hz=null;
+ var core=0,pure=0,darkest=255,tw=Math.max(1,Math.round(w*Math.min(1,520/Math.max(w,h)))),th=Math.max(1,Math.round(h*Math.min(1,520/Math.max(w,h)))),mark=new Uint8Array(tw*th),sx=tw/w,sy=th/h;
+ for(o=0;o<n;o++){if(!bg[o]||band[o])continue;core++;var a=o*4;if(d[a]===255&&d[a+1]===255&&d[a+2]===255)pure++;else{var m=Math.min(d[a],d[a+1],d[a+2]);if(m<darkest)darkest=m;var ox=o%w;mark[Math.floor((o-ox)/w*sy)*tw+Math.floor(ox*sx)]=1}}
+ for(o=0;o<n;o++)if(d[o*4+3]<255){var tx=o%w;mark[Math.floor((o-tx)/w*sy)*tw+Math.floor(tx*sx)]=2}
+ var prod=maxx>=0,fw=prod?(maxx-minx+1)/w:0,fh=prod?(maxy-miny+1)/h:0;
+ return {w:w,h:h,k:k,tw:tw,th:th,mark:mark,trans:trans,n:n,borderShare:borderNear/border,core:core,pure:pure,darkest:darkest,prod:prod,box:prod?[minx,miny,maxx,maxy]:null,fill:Math.max(fw,fh),fw:fw,fh:fh,
+  touch:prod&&(minx===0||miny===0||maxx===w-1||maxy===h-1)}}
+function verdict(it){var r=it.r,o=[],P=it.p;
+ if(it.fmt!=='JPEG'&&it.fmt!=='PNG'&&it.fmt!=='GIF'&&it.fmt!=='TIFF')o.push(['bad',it.fmt+': Amazon accepts JPEG, PNG, GIF (not animated) or TIFF']);
+ var M=Math.max(P.w,P.h);if(M<500)o.push(['bad','Longest side under 500 px: Amazon rejects it']);else if(M<=1000)o.push(['warn','Longest side '+M+' px: over 1,000 px enables zoom']);if(M>10000)o.push(['bad','Over 10,000 px: too large']);
+ if(r.trans>r.n*.001)o.push(['bad','Transparent background ('+Math.round(r.trans/r.n*100)+'% of pixels): fill it with white']);
+ if(!r.prod){o.push(['bad','No product found: the whole image is light background']);return o}
+ if(r.borderShare<.5){o.push(['bad','Background isn\'t white: only '+Math.round(r.borderShare*100)+'% of the image edge is near white']);return o}
+ var pct=r.core?r.pure/r.core*100:0,ps=r.pure===r.core?'100':pct>=99.95?pct.toFixed(2):pct>=99?pct.toFixed(1):Math.floor(pct);
+ if(!r.core)o.push(['warn','Almost no background left to measure']);
+ else if(pct>=99.9)o.push(['ok','Background '+ps+'% pure white']);
+ else if(pct>=98)o.push(['warn','Background '+ps+'% pure white: a few off-white pixels (darkest RGB '+r.darkest+')']);
+ else o.push(['bad','Background only '+ps+'% pure white (darkest RGB '+r.darkest+'): not pure white']);
+ var f=Math.round(r.fill*100);if(f>=85)o.push(['ok','Product fills '+f+'% of the frame']);else o.push(['warn','Product fills '+f+'% of the frame: aim for 85%+']);
+ if(r.touch)o.push(['warn','Product touches the edge: make sure none of it is cut off']);
+ if(r.borderShare<.98&&!r.touch)o.push(['warn','Part of the image edge isn\'t near white']);
+ return o}
+function preview(it){var r=it.r,c=document.createElement('canvas');c.width=r.tw;c.height=r.th;c.style.cssText='width:100%;max-width:'+r.tw+'px;height:auto;border:1px solid var(--line);border-radius:8px;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px';
+ var x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(it.p.s,0,0,r.tw,r.th);var id=x.getImageData(0,0,r.tw,r.th),dd=id.data;
+ for(var i=0;i<r.mark.length;i++){if(r.mark[i]===1){dd[i*4]=255;dd[i*4+1]=0;dd[i*4+2]=170;dd[i*4+3]=255}else if(r.mark[i]===2){dd[i*4]=255;dd[i*4+1]=150;dd[i*4+2]=210;dd[i*4+3]=255}}
+ x.putImageData(id,0,0);if(r.box){var s=r.tw/r.w;x.setLineDash([5,4]);x.lineWidth=1.5;x.strokeStyle='#1f6f5c';x.strokeRect(r.box[0]*s+.5,r.box[1]*s+.5,(r.box[2]-r.box[0]+1)*s-1,(r.box[3]-r.box[1]+1)*s-1)}
+ return c}
+var rows=[];
+function show(){var res=$('res');res.innerHTML='';rows=[];var pass=0,fail=0,needBg=false,needFmt=false,needSize=false;
+ items.forEach(function(it){var box=document.createElement('div');box.className='card';box.style.margin='12px 0';var hd='<strong>'+esc(it.n)+'</strong>';
+  if(it.err){box.innerHTML=hd+'<p class="warn" style="color:#b42318">'+esc(it.err)+'</p>';if(it.fmt==='HEIC')needFmt=true;fail++;rows.push([it.n,'','','','','','',it.err]);res.appendChild(box);return}
+  var o=verdict(it),worst=o.some(function(v){return v[0]==='bad'})?'bad':o.some(function(v){return v[0]==='warn'})?'warn':'ok';if(worst==='ok')pass++;else fail++;
+  o.forEach(function(v){if(/background|Transparent|fills/.test(v[1])&&v[0]!=='ok')needBg=true;if(/Amazon accepts/.test(v[1]))needFmt=true;if(/px/.test(v[1])&&v[0]!=='ok')needSize=true});
+  var r=it.r,head=hd+' <span class="note">'+it.p.w+' × '+it.p.h+' · '+it.fmt+(r.k<1?' · analysed at '+r.w+' × '+r.h:'')+'</span>';
+  box.innerHTML=head+'<p style="font-weight:600;color:'+(worst==='ok'?'var(--accent)':worst==='warn'?'var(--warn)':'#b42318')+'">'+(worst==='ok'?'✓ Looks good for an Amazon main image':worst==='warn'?'Check the warnings below':'Needs fixing')+'</p><ul>'+o.map(function(v){return '<li style="color:'+(v[0]==='ok'?'var(--accent)':v[0]==='warn'?'var(--warn)':'#b42318')+'">'+esc(v[1])+'</li>'}).join('')+'</ul>';
+  box.appendChild(preview(it));res.appendChild(box);
+  rows.push([it.n,it.p.w+'x'+it.p.h,it.fmt,r.core?(r.pure/r.core*100).toFixed(2):'',r.prod&&r.borderShare>=.5?r.darkest:'',r.prod&&r.borderShare>=.5?Math.round(r.fill*100):'',r.prod&&r.borderShare>=.5?(r.touch?'yes':'no'):'',o.filter(function(v){return v[0]!=='ok'}).map(function(v){return v[1]}).join('; ')||'OK'])});
+ $('sum').textContent=items.length+' photo(s) checked: '+pass+' look good, '+fail+' need a look.';
+ var f=[];if(needBg)f.push('<a class="btn" href="/square-white-background">Make the background pure white</a>');if(needFmt)f.push('<a class="btn secondary" href="/heic-to-jpg">Convert to JPG</a>');if(needSize)f.push('<a class="btn secondary" href="/?preset=amazon">Resize for Amazon</a>');
+ $('fix').innerHTML=f.join(' ');$('fix').hidden=!f.length;$('csv').hidden=!rows.length}
+$('csv').onclick=function(){var h=[['file','pixels','format','background_pure_white_percent','darkest_background_rgb','product_fill_percent','touches_edge','issues']].concat(rows);
+ var s=h.map(function(r){return r.map(function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='white-background-check.csv';a.click()};
+})();
+</script>
+"""
+guides["amazon-white-background-checker"]=("Amazon White Background Checker (RGB 255 Test)", "Free checker: is your Amazon main image background pure white (255, 255, 255)? See off-white pixels highlighted, how much of the frame the product fills and if it touches the edge. No upload.", "legal", WBCHECK)
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:
