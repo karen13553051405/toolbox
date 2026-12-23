@@ -12,7 +12,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/style.css"></head>
 <body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
 <main class="{cls}">"""
-FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/multi-marketplace-photos">All marketplaces at once</a> <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a> <a href="/heic-to-jpg">HEIC to JPG</a> <a href="/product-photo-collage">Collage maker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
+FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/multi-marketplace-photos">All marketplaces at once</a> <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a> <a href="/heic-to-jpg">HEIC to JPG</a> <a href="/product-photo-collage">Collage maker</a> <a href="/etsy-banner-size">Etsy banner maker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
 """
 pages = {
 "activate": ("Activate Pro", "Activate your ShopPhoto Kit Pro license key.", "legal", f"""
@@ -145,6 +145,7 @@ guides = {
 <h2>FAQ</h2>
 <p><strong>Is 4:3 or square better for Etsy?</strong> Etsy allows either for the first photo, but its help page leans towards landscape and asks for enough border that the photo can be cropped to square, portrait and landscape thumbnails without cutting the product. A landscape 4:3 photo with the product centred is the safest choice. You can check any photo with our <a href="/etsy-thumbnail-crop">Etsy thumbnail crop preview</a>.</p>
 <p><strong>Can I use a portrait photo?</strong> Yes, but not as the first photo, because thumbnails may cut off the top and bottom.</p>
+<p><strong>What size is an Etsy shop banner?</strong> Etsy recommends 1600 × 400 px for the big banner (minimum 1200 × 300) and 500 × 500 px for the shop icon. <a href="/etsy-banner-size">Make your banner and icon here</a>.</p>
 <h2>Official sources</h2>
 <ul><li><a href="https://help.etsy.com/hc/articles/115015663347" rel="nofollow">Etsy Help: Requirements and best practices for images</a></li></ul>
 """),
@@ -1532,6 +1533,108 @@ $('dl').onclick=async function(){if(items.length<2)return;var d=dims(),c=documen
 </script>
 """
 guides["product-photo-collage"]=("Product Photo Collage Maker (Free, No Upload)", "Free collage maker for sellers: put 2 to 9 product photos in one grid sized for Etsy, Shopify, eBay or Instagram, with the rules on where collages are allowed. Runs in your browser.", "legal", COLLAGE)
+BANNER = r"""
+<h1>Etsy banner size and shop icon maker</h1>
+<p class="lead">Crop any photo or design to Etsy's shop banner, mini banner, shop icon, profile photo or receipt banner size, add your shop name if you like, and download a JPG under 1 MB. Free, no sign-up, and your image never leaves your browser.</p>
+<h2>Etsy shop image sizes (2026)</h2>
+<div class="tablewrap"><table>
+<tr><th>Image</th><th>Etsy's minimum</th><th>Etsy's recommended size</th><th>This tool makes</th></tr>
+<tr><td>Big shop banner</td><td>1200 × 300 px</td><td>1600 × 400 px</td><td>1600 × 400</td></tr>
+<tr><td>Mini shop banner</td><td>1200 × 160 px</td><td>1600 × 213 px</td><td>1600 × 213</td></tr>
+<tr><td>Shop icon (logo)</td><td>–</td><td>500 × 500 px</td><td>500 × 500</td></tr>
+<tr><td>Profile photo</td><td>–</td><td>400 × 400 px</td><td>400 × 400</td></tr>
+<tr><td>Order receipt banner</td><td>760 × 100 px</td><td>–</td><td>1520 × 200 (twice the minimum, same shape)</td></tr>
+<tr><td>Carousel banner (Etsy Plus only)</td><td>–</td><td>1200 × 300 px</td><td>1200 × 300</td></tr>
+</table></div>
+<p class="note">All Etsy shop images must be .jpg, .gif, .png, .svg or .heic. Etsy doesn't support transparent PNGs or animated GIFs, and says images over 1 MB may not finish uploading. This tool always fills transparent areas and keeps JPGs under 1 MB.</p>
+<div class="card">
+<div id="drop" class="drop" tabindex="0" role="button">Drop an image here or click to choose (JPG, PNG, WebP, HEIC)</div>
+<input id="file" type="file" accept="image/*,.heic,.heif" hidden>
+<div class="controls">
+<div><label for="kind">Make</label><select id="kind">
+<option value="big">Big shop banner, 1600×400</option><option value="mini">Mini shop banner, 1600×213</option><option value="icon">Shop icon, 500×500</option><option value="profile">Profile photo, 400×400</option><option value="receipt">Order receipt banner, 1520×200</option><option value="carousel">Carousel banner (Etsy Plus), 1200×300</option></select></div>
+<div><label for="mode">Image</label><select id="mode"><option value="cover">Fill and crop (drag to move)</option><option value="contain">Fit whole image on a background</option></select></div>
+<div><label for="zoom">Zoom</label><input id="zoom" type="range" min="1" max="4" step="0.01" value="1" style="width:100%"></div>
+<div><label for="bg">Background</label><input id="bg" type="color" value="#ffffff" style="width:100%;height:40px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
+<div><label for="name">Shop name (optional)</label><input id="name" type="text" maxlength="60" placeholder="e.g. Willow &amp; Thread"></div>
+<div><label for="tag">Tagline (optional)</label><input id="tag" type="text" maxlength="90" placeholder="e.g. Hand-dyed yarn from Vermont"></div>
+<div><label for="tc">Text color</label><input id="tc" type="color" value="#1d1d1b" style="width:100%;height:40px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>
+<div><label for="font">Font</label><select id="font"><option value="Georgia, 'Times New Roman', serif">Serif</option><option value="'Helvetica Neue', Arial, sans-serif">Sans serif</option></select></div>
+<div><label for="tpos">Text position</label><select id="tpos"><option value="c">Center</option><option value="l">Left</option></select></div>
+<div><label for="fmt">Format</label><select id="fmt"><option value="jpg">JPG, under 1 MB</option><option value="png">PNG (no transparency)</option></select></div>
+</div>
+<p><label style="display:inline;font-weight:normal"><input id="guide" type="checkbox" checked> Show a center guide (preview only)</label></p>
+<canvas id="pv" width="800" height="200" style="width:100%;height:auto;display:none;border:1px solid var(--line);border-radius:8px;background:#fff;touch-action:none;cursor:grab" aria-label="Banner preview: drag to move the image"></canvas>
+<p><button id="dl" class="btn" disabled>Download</button></p>
+<p id="status" class="note" aria-live="polite"></p>
+<p id="warns" class="note warn"></p>
+</div>
+<p class="note">Free with no limits and no watermark. Selling the same products on several marketplaces? <a href="/multi-marketplace-photos">Make every marketplace's photo set at once</a>.</p>
+<h2>How to make an Etsy banner</h2>
+<ol>
+<li>Pick a wide photo: your workspace, a flat lay of products, or a texture such as fabric or wood. A big banner is four times wider than it is tall, so portrait photos lose most of their height.</li>
+<li>Choose <em>Big shop banner</em> (or <em>Mini</em> for a slimmer strip), then drag the preview and use the zoom slider to frame it.</li>
+<li>Add your shop name and a short tagline if the banner should say who you are. Keep it short; the banner is often seen small on phones.</li>
+<li>Download and upload it in Etsy under <em>Shop Manager → Settings → Info &amp; Appearance</em>.</li>
+</ol>
+<h2>Tips</h2>
+<ul>
+<li>The dashed center guide covers the middle 75% of a banner. Etsy doesn't publish a safe zone, so keeping text and key products inside it is simply a cautious margin for different screen widths.</li>
+<li>For the shop icon, a simple logo or a single product on a plain background reads best at small sizes. Keep it centered with some space around it.</li>
+<li>Your profile photo is the shop owner's picture on the About section; a friendly photo of you (or your hands at work) builds trust.</li>
+<li>If the warning says your image was enlarged, the result may look soft. Use a larger original if you have one.</li>
+</ul>
+<p class="note">Sizes last checked December 2026 against Etsy's help article <a href="https://help.etsy.com/hc/en-us/articles/115015663347-Requirements-and-Best-Practices-for-Images-in-Your-Etsy-Shop" rel="nofollow">Requirements and Best Practices for Images in Your Etsy Shop</a> and <a href="https://help.etsy.com/hc/en-us/articles/115015663247-How-to-Customize-Your-Shop-s-Appearance" rel="nofollow">How to Customize Your Shop's Appearance</a>. For listing photos, see the <a href="/etsy-image-size">Etsy listing photo size guide</a>. HEIC decoding uses heic-to and libheif (LGPL-3.0); see <a href="/vendor/LICENSES.txt">licenses</a>.</p>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var K={big:[1600,400,1200,300,'etsy-big-banner'],mini:[1600,213,1200,160,'etsy-mini-banner'],icon:[500,500,0,0,'etsy-shop-icon'],profile:[400,400,0,0,'etsy-profile-photo'],receipt:[1520,200,760,100,'etsy-receipt-banner'],carousel:[1200,300,0,0,'etsy-carousel-banner']};
+var P=null,cx=0,cy=0,lib=null,pv=$('pv'),drop=$('drop'),input=$('file');
+drop.onclick=function(){input.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over')};drop.ondragleave=function(){drop.classList.remove('over')};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])};input.onchange=function(){if(input.files[0])load(input.files[0]);input.value=''};
+['kind','mode','bg','tc','font','tpos','guide'].forEach(function(k){$(k).onchange=draw});['zoom','name','tag','bg','tc'].forEach(function(k){$(k).oninput=draw});
+function isHeic(f){return /\.(heic|heif)$/i.test(f.name)||/heic|heif/i.test(f.type)}
+function loadLib(){if(lib)return lib;lib=new Promise(function(res,rej){var t=document.createElement('script');t.src='/vendor/heic-to-1.6.7.js';t.onload=function(){res(window.HeicTo)};t.onerror=function(){lib=null;rej(new Error('Could not load the HEIC decoder'))};document.head.appendChild(t)});return lib}
+function img(b){return new Promise(function(res,rej){var u=URL.createObjectURL(b),i=new Image();i.onload=function(){res({s:i,w:i.naturalWidth,h:i.naturalHeight,u:u})};i.onerror=function(){URL.revokeObjectURL(u);rej(new Error('unreadable'))};i.src=u})}
+async function open(f){try{return await img(f)}catch(e){if(!isHeic(f))throw new Error('This file could not be opened as an image.')}
+ var H=await loadLib(),b;try{b=await H({blob:f,type:'image/jpeg',quality:.95})}catch(e){throw new Error('This HEIC file could not be decoded.')}return img(b)}
+async function load(f){$('warns').textContent='';$('status').textContent='Opening '+f.name+'…';
+ try{var p=await open(f)}catch(e){$('status').textContent='';$('warns').textContent=e.message;return}
+ if(P)URL.revokeObjectURL(P.u);P=p;P.name=f.name;cx=p.w/2;cy=p.h/2;$('zoom').value=1;$('dl').disabled=false;draw()}
+function dims(){return K[$('kind').value]}
+function geo(W,H){var z=parseFloat($('zoom').value),cover=$('mode').value==='cover',s=(cover?Math.max(W/P.w,H/P.h):Math.min(W/P.w,H/P.h))*z,vw=W/s,vh=H/s;
+ if(vw>=P.w)cx=P.w/2;else cx=Math.min(Math.max(cx,vw/2),P.w-vw/2);if(vh>=P.h)cy=P.h/2;else cy=Math.min(Math.max(cy,vh/2),P.h-vh/2);return s}
+function fitText(x,t,font,px,maxW){var s=px;x.font='600 '+s+'px '+font;while(s>8&&x.measureText(t).width>maxW){s-=1;x.font='600 '+s+'px '+font}return s}
+function render(c,W,H,preview){var x=c.getContext('2d'),s=geo(W,H);x.fillStyle=$('bg').value;x.fillRect(0,0,W,H);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ x.drawImage(P.s,W/2-cx*s,H/2-cy*s,P.w*s,P.h*s);
+ var n=$('name').value.trim(),t=$('tag').value.trim(),font=$('font').value,left=$('tpos').value==='l',pad=W*.06,maxW=W-2*pad,sq=W===H;
+ if(n||t){var ns=n?fitText(x,n,font,H*(sq?.14:(t?.30:.38)),maxW):0,ts=t?fitText(x,t,font,H*(sq?.07:.14),maxW):0,gap=n&&t?H*.05:0,tot=ns+gap+ts,y=(H-tot)/2;
+  x.fillStyle=$('tc').value;x.textAlign=left?'left':'center';x.textBaseline='top';var tx=left?pad:W/2;
+  if(n){x.font='600 '+ns+'px '+font;x.fillText(n,tx,y)}if(t){x.font='400 '+ts+'px '+font;x.fillText(t,tx,y+ns+gap)}}
+ if(preview&&$('guide').checked){x.save();x.setLineDash([6,5]);x.lineWidth=1.5;x.strokeStyle='rgba(31,111,92,.9)';
+  if(sq){x.beginPath();x.arc(W/2,H/2,W*.45,0,Math.PI*2);x.stroke()}else x.strokeRect(W*.125,1,W*.75,H-2);x.restore()}
+ return s}
+function draw(){var d=dims();$('zoom').disabled=!P;if(!P){pv.style.display='none';return}
+ var k=Math.min(800/d[0],500/d[1]);pv.width=Math.round(d[0]*k);pv.height=Math.round(d[1]*k);pv.style.display='block';pv.style.maxWidth=pv.width+'px';
+ render(pv,pv.width,pv.height,true);var s=geo(d[0],d[1]),w=[];
+ if(s>1.05)w.push('Your image is enlarged '+s.toFixed(1)+'× to fill '+d[0]+'×'+d[1]+', so it may look soft. A larger original will be sharper.');
+ if($('mode').value==='cover'&&$('zoom').value==1&&P.w/P.h<d[0]/d[1]*.5)w.push('This photo is far less wide than a banner, so much of its height is cropped. Drag to choose the part to keep.');
+ $('warns').textContent=w.join(' ');$('status').textContent=P.name+': '+P.w+'×'+P.h+' → '+d[0]+'×'+d[1]+'.'+($('mode').value==='cover'?' Drag the preview to move the image.':'')}
+var drag=null;
+pv.onpointerdown=function(e){if(!P||$('mode').value!=='cover')return;drag={x:e.clientX,y:e.clientY,cx:cx,cy:cy};pv.setPointerCapture(e.pointerId);pv.style.cursor='grabbing'};
+pv.onpointermove=function(e){if(!drag)return;var d=dims(),s=geo(d[0],d[1]),r=d[0]/pv.getBoundingClientRect().width;cx=drag.cx-(e.clientX-drag.x)*r/s;cy=drag.cy-(e.clientY-drag.y)*r/s;draw()};
+pv.onpointerup=pv.onpointercancel=function(){drag=null;pv.style.cursor='grab'};
+function blob(c,t,q){return new Promise(function(r){c.toBlob(r,t,q)})}
+$('dl').onclick=async function(){if(!P)return;var d=dims(),c=document.createElement('canvas');c.width=d[0];c.height=d[1];render(c,d[0],d[1],false);var png=$('fmt').value==='png',b,q=.92;
+ if(png)b=await blob(c,'image/png');else{b=await blob(c,'image/jpeg',q);while(b.size>1e6&&q>.5){q-=.07;b=await blob(c,'image/jpeg',q)}}
+ c.width=c.height=0;var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=d[4]+'-'+d[0]+'x'+d[1]+(png?'.png':'.jpg');a.click();
+ var sz=b.size>=1e6?(b.size/1e6).toFixed(2)+' MB':Math.round(b.size/1e3)+' KB';$('status').textContent='Downloaded '+a.download+' ('+sz+').'+(png&&b.size>1e6?' Over 1 MB: Etsy says large files may not finish uploading, so the JPG option is safer.':'')};
+draw();
+})();
+</script>
+"""
+guides["etsy-banner-size"]=("Etsy Banner Size & Shop Icon Maker (2026)", "Etsy shop banner size is 1600×400 (minimum 1200×300); mini banner 1600×213, shop icon 500×500. Free maker: crop, add your shop name and download a JPG under 1 MB. No upload.", "legal", BANNER)
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:
