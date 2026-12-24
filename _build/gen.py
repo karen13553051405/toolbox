@@ -8,11 +8,11 @@ HEAD = """<!doctype html>
 <meta property="og:type" content="website"><meta property="og:site_name" content="ShopPhoto Kit">
 <meta property="og:title" content="{title} – ShopPhoto Kit"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://shopphotokit.net/{slug}"><meta property="og:image" content="https://shopphotokit.net/og.png">
-<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1f6f5c">
 <link rel="stylesheet" href="/style.css"></head>
 <body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
 <main class="{cls}">"""
-FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/multi-marketplace-photos">All marketplaces at once</a> <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-title-generator">Etsy title generator</a> <a href="/ebay-title-generator">eBay title generator</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a> <a href="/heic-to-jpg">HEIC to JPG</a> <a href="/product-photo-collage">Collage maker</a> <a href="/etsy-banner-size">Etsy banner maker</a> <a href="/amazon-white-background-checker">White background checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
+FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-unedited-photo">Etsy unedited photo checker</a> <a href="/multi-marketplace-photos">All marketplaces at once</a> <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-title-generator">Etsy title generator</a> <a href="/ebay-title-generator">eBay title generator</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a> <a href="/heic-to-jpg">HEIC to JPG</a> <a href="/product-photo-collage">Collage maker</a> <a href="/etsy-banner-size">Etsy banner maker</a> <a href="/amazon-white-background-checker">White background checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
 """
 pages = {
 "activate": ("Activate Pro", "Activate your ShopPhoto Kit Pro license key.", "legal", f"""
@@ -116,6 +116,7 @@ guides = {
 <h1>Etsy listing photo size: what to use in 2026</h1>
 <div class="card"><strong>Quick answer:</strong> make every listing photo at least <strong>2,000 px wide and 2,000 px tall</strong>. A square 2000×2000 photo or a landscape 4:3 photo of 2668×2000 both work well. Make the first photo square or landscape, never portrait.</div>
 {CHECKED}
+<p><strong>New since October 2026:</strong> most Etsy listings also need at least one unedited photo of the real item. You can still crop, resize, watermark or convert that photo, as long as no AI tool does it. <a href="/etsy-unedited-photo">See the rule and check your photos</a>.</p>
 <h2>Etsy photo requirements at a glance</h2>
 <table>
 <tr><th>Item</th><th>What Etsy says</th></tr>
@@ -374,6 +375,7 @@ guides["etsy-fee-calculator"]=("Etsy Fee Calculator (2026): See What You Keep pe
 THUMB = r"""
 <h1>Etsy thumbnail crop preview</h1>
 <p class="lead">Drop in your first listing photo and see how it looks when it is cropped to the thumbnail shapes Etsy uses. If the product gets cut off in any of them, add more space around it before you upload. Your photo stays in your browser.</p>
+<p class="note"><strong>New Etsy rule:</strong> most listings need one unedited photo of the real item. Resizing, cropping and watermarks are allowed without AI. <a href="/etsy-unedited-photo">Check your photos</a>.</p>
 <div class="card">
 <label for="tf" class="drop" id="tdrop">Drop your first listing photo here or click to choose</label>
 <input id="tf" type="file" accept="image/*" style="display:none">
@@ -433,6 +435,7 @@ guides["etsy-thumbnail-crop"]=("Etsy Thumbnail Crop Preview: See How Your First 
 COMPRESS = r"""
 <h1>Compress product photos to under 1 MB</h1>
 <p class="lead">Shrink a whole batch of listing photos below a target file size, keeping them as sharp as possible. Etsy warns that images over 1 MB may not finish uploading on slower connections. Everything runs in your browser; your photos are never uploaded.</p>
+<p class="note"><strong>New Etsy rule:</strong> most listings need one unedited photo of the real item. Resizing, cropping and watermarks are allowed without AI. <a href="/etsy-unedited-photo">Check your photos</a>.</p>
 <div class="card">
 <div id="drop" class="drop" tabindex="0">Drop product photos here or click to choose (JPG, PNG, WebP)</div>
 <input id="file" type="file" accept="image/*" multiple hidden>
@@ -507,6 +510,7 @@ guides["compress-photos-for-etsy"]=("Compress Product Photos Under 1 MB for Etsy
 WATERMARK = r"""
 <h1>Batch watermark product photos</h1>
 <p class="lead">Add your shop name or logo to a whole batch of product photos in one go. Choose the position, size and opacity, or tile it across the photo. Everything runs in your browser; your photos are never uploaded.</p>
+<p class="note"><strong>New Etsy rule:</strong> most listings need one unedited photo of the real item. Resizing, cropping and watermarks are allowed without AI. <a href="/etsy-unedited-photo">Check your photos</a>.</p>
 <div class="card">
 <div id="drop" class="drop" tabindex="0">Drop product photos here or click to choose (JPG, PNG, WebP)</div>
 <input id="file" type="file" accept="image/*" multiple hidden>
@@ -604,6 +608,7 @@ guides["watermark-product-photos"]=("Batch Watermark Product Photos Free (Text o
 WHITEBG = r"""
 <h1>Square white background for product photos</h1>
 <p class="lead">Turn a batch of product photos into centred, square images on a pure white (RGB 255, 255, 255) background, with the product filling the frame the way Amazon's main image rules expect. Everything runs in your browser; your photos are never uploaded.</p>
+<p class="note"><strong>Selling on Etsy?</strong> Most listings also need one unedited photo, and a cleaned-up background doesn't count. <a href="/etsy-unedited-photo">See the rule and check your photos</a>.</p>
 <div class="card">
 <div id="drop" class="drop" tabindex="0">Drop product photos here or click to choose (JPG, PNG, WebP)</div>
 <input id="file" type="file" accept="image/*" multiple hidden>
@@ -871,6 +876,7 @@ guides["amazon-title-75-characters"]=("Amazon 75-Character Title Limit (2026): H
 CHECKER = r"""
 <h1>Product photo checker</h1>
 <p class="lead">Drop in a batch of listing photos and check every one against Etsy, Amazon, eBay and Shopify image rules in seconds: pixel size, shape and file size. Photos stay on your device.</p>
+<p class="note"><strong>New Etsy rule:</strong> most listings need one unedited photo of the real item. Resizing, cropping and watermarks are allowed without AI. <a href="/etsy-unedited-photo">Check your photos</a>.</p>
 <div class="card">
 <div id="drop" class="drop" tabindex="0">Drop product photos here or click to choose (any number)</div>
 <input id="file" type="file" accept="image/*" multiple hidden>
@@ -1229,6 +1235,7 @@ guides["shopify-fee-calculator"]=("Shopify Fee Calculator (2026): Fees, Profit a
 HEIC = r"""
 <h1>Convert HEIC to JPG in bulk (free)</h1>
 <p class="lead">Turn a batch of iPhone HEIC photos, or WebP, AVIF and PNG files, into standard JPGs that every marketplace, computer and photo editor can open. Everything runs in your browser; your photos are never uploaded.</p>
+<p class="note"><strong>New Etsy rule:</strong> most listings need one unedited photo of the real item. Resizing, cropping and watermarks are allowed without AI. <a href="/etsy-unedited-photo">Check your photos</a>.</p>
 <div class="card">
 <div id="drop" class="drop" tabindex="0">Drop HEIC, WebP, AVIF or PNG photos here or click to choose</div>
 <input id="file" type="file" accept="image/*,.heic,.heif,.avif" multiple hidden>
@@ -2091,6 +2098,168 @@ build();
 </script>
 """
 guides["ebay-title-generator"]=("eBay Title Generator and 80-Character Limit Checker (2026)", "eBay titles can be up to 80 characters in 2026. Build one in eBay's suggested order, count it, and find invisible characters, ALL CAPS and words eBay doesn't allow. Free.", "legal", EBTITLE)
+UNEDIT = r"""
+<h1>Etsy unedited photo checker</h1>
+<p class="lead">Most Etsy listings now need at least one unedited photo of the real item. Drop your photos in to look for traces of AI or editing apps in the file, then crop, resize or convert them without any AI. Your photos stay in your browser.</p>
+<div class="card">
+<div id="drop" class="drop" tabindex="0" role="button">Drop photos here or click to choose (JPG, PNG, WebP, HEIC)</div>
+<input id="file" type="file" accept="image/*,.heic,.heif" multiple hidden>
+<div class="controls">
+<div><label for="shape">Shape of the Etsy-ready copy</label><select id="shape"><option value="keep">Keep the original shape</option><option value="1">Crop to square</option><option value="1.3333">Crop to landscape 4:3</option></select></div>
+<div><label for="size">Size</label><select id="size"><option value="2000">Shortest side 2000 px</option><option value="3000">Shortest side 3000 px</option><option value="0">Don't resize</option></select></div>
+</div>
+<p><button id="zip" class="btn" disabled>Download all copies as ZIP (Pro)</button></p>
+<p id="status" class="note" aria-live="polite"></p>
+<div id="res"></div>
+</div>
+<p class="note">Checking is free for any number of photos. Copies are free for 10 photos per batch, downloaded one by one. <a href="/pricing">Pro</a> is a one-time $19 for unlimited photos and ZIP downloads on every ShopPhoto Kit tool.</p>
+
+<h2>What Etsy's unedited photo rule says</h2>
+<p>Etsy announced the rule on October 22, 2026 and relaxed it in early November. As it stands in December 2026:</p>
+<ul>
+<li>Most listings need <strong>at least one unedited photo of the actual item against a real background</strong>.</li>
+<li>One per listing is enough, even with several variations.</li>
+<li>It doesn't have to be the first photo.</li>
+<li>A video doesn't count in its place.</li>
+<li>Etsy plans to start proactive enforcement in <strong>early 2027</strong> and says it will give notice first. If a buyer opens a case because the item is materially different and your photos don't meet the rule, you may already have to refund.</li>
+</ul>
+
+<h2>What you can and can't do to that one photo</h2>
+<div class="tablewrap"><table>
+<tr><th>Change</th><th>On the unedited photo</th><th>On your other photos</th></tr>
+<tr><td>Crop</td><td>Yes, without AI tools</td><td>Yes</td></tr>
+<tr><td>Resize</td><td>Yes, without AI tools</td><td>Yes</td></tr>
+<tr><td>Add a watermark</td><td>Yes, without AI tools</td><td>Yes</td></tr>
+<tr><td>Change the file format, such as HEIC to JPG</td><td>Yes, without AI tools</td><td>Yes</td></tr>
+<tr><td>Fix lighting or color</td><td>No</td><td>Yes, if the item still looks the way it really does</td></tr>
+<tr><td>Remove or replace the background</td><td>No</td><td>Yes, if the item still looks the way it really does</td></tr>
+<tr><td>AI edits</td><td>No. Etsy says its systems may flag the photo</td><td>Yes, if the item still looks the way it really does</td></tr>
+</table></div>
+<p>The copies made on this page only use the changes in the first four rows: a plain crop, a plain resize and saving as JPG. No AI is involved, and colors, light and background are left alone. It never enlarges a small photo or adds edges.</p>
+
+<h2>Which listings have different rules?</h2>
+<div class="tablewrap"><table>
+<tr><th>What you sell</th><th>What to show</th></tr>
+<tr><td>Print on demand on standard products</td><td>A stock mockup can be used if the owner of the stock photo allows it</td></tr>
+<tr><td>Printables, templates and other digital files</td><td>A preview or excerpt of what the buyer gets</td></tr>
+<tr><td>Digital items with nothing to see, such as audio</td><td>A picture that represents the item and doesn't mislead</td></tr>
+<tr><td>Custom and made-to-order items</td><td>Photos of finished pieces you've made before</td></tr>
+<tr><td>Patterns, recipes and seeds</td><td>A real, unedited photo of a finished result. For grid patterns such as cross-stitch, a digital preview of the design can be used</td></tr>
+</table></div>
+<p class="note">This is a summary. Read Etsy's Listing Image Requirements, linked below, for your type of item.</p>
+
+<h2>How the checker works, and what it can't tell</h2>
+<p>Cameras, editing apps and AI tools often write notes into a photo file. The checker reads those notes: camera model, editing software, Content Credentials and the standard label for AI-made images.</p>
+<ul>
+<li><strong>"AI label found"</strong> means the file itself says AI was used. Use a different photo.</li>
+<li><strong>"Editing app found"</strong> means an app such as Photoshop, Lightroom or Canva saved the file. If you only cropped or resized, that's allowed. If you changed light, color or background, go back to the original.</li>
+<li><strong>"Looks like a camera file"</strong> means there's a camera model and no editing notes. That's a good sign, not proof.</li>
+<li><strong>"No notes in the file"</strong> is common. Screenshots, messaging apps and many websites remove them, so nothing can be said either way.</li>
+</ul>
+<p>Etsy hasn't published how its own detection works, so no tool can promise that a photo will pass. The safest choice is a photo straight from your camera, kept in its original file.</p>
+
+<h2>Getting ready before early 2027</h2>
+<ol>
+<li>Start with your best sellers and the listings where every photo has a white or replaced background.</li>
+<li>Take one plain photo of each: the real item, on a real table, shelf or wall, in daylight, with no filter.</li>
+<li>Turn off filters and "enhance" options in your camera app, and don't use its AI erase or expand tools.</li>
+<li>Check the photo here, download the Etsy-ready copy, and add it anywhere in the listing.</li>
+<li>Keep the original file in case you need to appeal.</li>
+</ol>
+
+<h2>Questions</h2>
+<p><strong>Can I use a white background photo?</strong> As one of your other photos, yes. If the white background was added or cleaned up afterwards, it can't be the unedited one. Don't run your unedited photo through our <a href="/square-white-background">white background tool</a>.</p>
+<p><strong>Can I add white edges to make it square?</strong> Etsy's list of allowed changes doesn't mention adding edges, so crop instead.</p>
+<p><strong>Do iPhone HEIC photos work?</strong> Yes. They're checked and saved as JPG here. For a whole folder, use the <a href="/heic-to-jpg">HEIC to JPG converter</a>.</p>
+<p><strong>Do copies keep the notes in the file?</strong> No. Saving a new copy drops them, including location. Photos with an AI label don't get a copy here.</p>
+<p>Next: <a href="/etsy-image-size">Etsy's photo size rules</a>, <a href="/etsy-thumbnail-crop">preview how your first photo gets cropped</a>, or <a href="/watermark-product-photos">add a watermark without AI</a>.</p>
+
+<h2>Official sources</h2>
+<ul>
+<li><a href="https://community.etsy.com/forum/announcements-290/topic/updated-nov-6-important-updates-to-ai-on-etsy-190573/" rel="nofollow">Etsy announcement, updated November 6, 2026</a></li>
+<li><a href="https://www.etsy.com/seller-handbook/article/1522733284810" rel="nofollow">Etsy Seller Handbook: updates to AI on Etsy, October 22, 2026</a></li>
+<li><a href="https://www.etsy.com/legal/policy/listing-image-requirements/25396267" rel="nofollow">Etsy: Listing Image Requirements</a></li>
+</ul>
+<p class="note">Last checked December 24, 2026. ShopPhoto Kit isn't connected to Etsy. HEIC decoding uses heic-to and libheif (LGPL-3.0); see <a href="/vendor/LICENSES.txt">licenses</a>.</p>
+<style>.row{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:start;border-top:1px solid var(--line);padding:12px 0;font-size:14px}.row img{width:72px;height:72px;object-fit:contain;background:#f3f3ef;border-radius:6px}.row .n{word-break:break-all;color:var(--muted,#666)}.row p{margin:2px 0}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+var FREE_LIMIT=10;function isPro(){try{return localStorage.getItem('spk_pro')==='1'}catch(e){return false}}
+function $(i){return document.getElementById(i)}
+var items=[],lib=null,run=0,drop=$('drop'),input=$('file');
+drop.onclick=function(){input.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over')};drop.ondragleave=function(){drop.classList.remove('over')};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');add(e.dataTransfer.files)};input.onchange=function(){add(input.files);input.value=''};
+function isHeic(f){return /\.(heic|heif)$/i.test(f.name)||/heic|heif/i.test(f.type)}
+function loadLib(){if(lib)return lib;lib=new Promise(function(res,rej){var t=document.createElement('script');t.src='/vendor/heic-to-1.6.7.js';t.onload=function(){res(window.HeicTo)};t.onerror=function(){lib=null;rej(new Error('Could not load the HEIC decoder. Check your connection and try again.'))};document.head.appendChild(t)});return lib}
+function img(b){return new Promise(function(res,rej){var u=URL.createObjectURL(b),i=new Image();i.onload=function(){res({s:i,w:i.naturalWidth,h:i.naturalHeight,done:function(){URL.revokeObjectURL(u)}})};i.onerror=function(){URL.revokeObjectURL(u);rej(new Error('unreadable'))};i.src=u})}
+async function open(f){try{return await img(f)}catch(e){if(!isHeic(f))throw new Error('This file could not be opened.')}
+ var H=await loadLib(),b;try{b=await H({blob:f,type:'bitmap'})}catch(e){throw new Error('This HEIC file could not be decoded.')}
+ return {s:b,w:b.width,h:b.height,done:function(){if(b.close)b.close()}}}
+function find(a,t,from){var n=t.length,c=t.charCodeAt(0),i=(from||0)-1;while((i=a.indexOf(c,i+1))>=0){var k=1;while(k<n&&a[i+k]===t.charCodeAt(k))k++;if(k===n)return i}return -1}
+function has(a,t){return find(a,t)>=0}
+// read Make, Model and Software from the first EXIF block, wherever the container keeps it
+function exif(a){var from=0,p;while((p=find(a,'Exif\0\0',from))>=0){var r=tiff(a,p+6);if(r)return r;from=p+6}
+ p=find(a,'EXIF');if(p>=0){var r2=tiff(a,p+8);if(r2)return r2}p=find(a,'eXIf');if(p>=0)return tiff(a,p+4)||{};return {}}
+function tiff(a,o){var le=a[o]===73&&a[o+1]===73;if(!le&&!(a[o]===77&&a[o+1]===77))return null;var d=new DataView(a.buffer,a.byteOffset+o),out={};
+ try{if(d.getUint16(2,le)!==42)return null;var i=d.getUint32(4,le),n=d.getUint16(i,le);
+ for(var k=0;k<n&&k<200;k++){var e=i+2+k*12,t=d.getUint16(e,le),nm={271:'make',272:'model',305:'software'}[t];if(!nm||d.getUint16(e+2,le)!==2)continue;
+  var c=Math.min(d.getUint32(e+4,le),120),q=c<=4?e+8:d.getUint32(e+8,le),s='';for(var j=0;j<c;j++){var b=d.getUint8(q+j);if(!b)break;s+=String.fromCharCode(b)}out[nm]=s.trim()}
+ }catch(x){}return out}
+var APPS=['Photoshop','Lightroom','Canva','GIMP','Snapseed','Affinity Photo','Pixelmator','PicsArt','Photoroom','Luminar','Capture One','CorelDRAW','PaintShop','paint.net','Paint.NET','Photopea','Facetune','VSCO','Darktable','darktable','RawTherapee','Fotor','BeFunky','Topaz','Remini','Meitu','CapCut'];
+function xmpText(a){var s=find(a,'<x:xmpmeta');if(s<0)s=find(a,'<rdf:RDF');if(s<0)return '';var e=find(a,'</rdf:RDF>',s);return new TextDecoder().decode(a.subarray(s,Math.min(e<0?s+200000:e+10,s+2000000)))}
+function inspect(a){
+ var x=exif(a),xmp=xmpText(a),ai=[],app='',m;
+ if(has(a,'rainedAlgorithmicMedia'))ai.push('the standard label for AI-made or AI-edited images');
+ if(/(Made|Edited|Created) with (Google )?AI/i.test(xmp)||has(a,'Edited with Google AI')||has(a,'Made with Google AI'))ai.push('a "made or edited with AI" credit');
+ if(a[0]===137&&a[1]===80&&(has(a,'tEXtparameters')||has(a,'iTXtparameters')||has(a,'tEXtprompt')||has(a,'tEXtworkflow')))ai.push('AI image generator settings');
+ if((m=/(Midjourney|DALL[·-]?E|Stable Diffusion|Adobe Firefly|Gemini|ChatGPT|GPT-4o)/i.exec((x.software||'')+' '+xmp)))ai.push('the name '+m[1]);
+ var hay=(x.software||'')+' '+((/CreatorTool(?:="|>)([^"<]*)/.exec(xmp)||[])[1]||'')+' '+(xmp.match(/softwareAgent="([^"]*)"/g)||[]).join(' ');
+ APPS.some(function(n){if(hay.indexOf(n)>=0){app=n;return true}});
+ if(!app&&/crs:(HasSettings|Exposure2012|Version)/.test(xmp))app='Lightroom or Camera Raw';
+ var cam=[x.make,x.model].filter(Boolean).join(' ');if(x.make&&x.model&&x.model.toLowerCase().indexOf(x.make.toLowerCase())===0)cam=x.model;
+ return {ai:ai,app:app,cam:cam,cred:has(a,'c2pa.claim')||has(a,'c2pa.assertions')}}
+function verdict(r){
+ if(r.ai.length)return ['bad','✗ AI label found','The file contains '+r.ai.join(' and ')+'. Don\'t use it as your unedited photo.'];
+ if(r.app)return ['warn','! Editing app found: '+r.app,'Fine if you only cropped, resized, added a watermark or changed the format. If you changed light, color or background, go back to the original.'];
+ if(r.cam)return ['ok','✓ Looks like a camera file','Taken with '+r.cam+', with no editing notes in the file.'];
+ return ['warn','? No notes in the file','Nothing shows how this photo was made. Use the original from your camera or phone if you still have it.']}
+function blob(c,q){return new Promise(function(r){c.toBlob(r,'image/jpeg',q)})}
+async function copy(p){
+ var ar=$('shape').value,sw=p.w,sh=p.h;if(ar!=='keep'){ar=+ar;if(sw/sh>ar)sw=Math.round(sh*ar);else sh=Math.round(sw/ar)}
+ var t=+$('size').value,r=t?Math.min(1,t/Math.min(sw,sh)):1,c=document.createElement('canvas');c.width=Math.round(sw*r);c.height=Math.round(sh*r);
+ var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(p.s,(p.w-sw)/2,(p.h-sh)/2,sw,sh,0,0,c.width,c.height);
+ var q=.92,b=await blob(c,q);while(b.size>1e6&&q>.6){q-=.08;b=await blob(c,q)}
+ var o={b:b,W:c.width,H:c.height};c.width=c.height=0;return o}
+function kb(n){return n>=1e6?(n/1e6).toFixed(2)+' MB':Math.round(n/1e3)+' KB'}
+function el(t,txt,cls){var e=document.createElement(t);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
+var files=[];
+function add(l){files=[].slice.call(l).filter(function(f){return f.type.indexOf('image/')===0||isHeic(f)});go()}
+['shape','size'].forEach(function(i){$(i).onchange=function(){if(files.length)go()}});
+async function go(){
+ var me=++run,used={},made=0,cnt={bad:0,warn:0,ok:0},failed=0;items.forEach(function(o){URL.revokeObjectURL(o.u)});items=[];$('res').innerHTML='';$('zip').disabled=true;
+ if(!files.length){$('status').textContent='No photos found in that selection.';return}
+ for(var n=0;n<files.length;n++){
+  var f=files[n];$('status').textContent='Checking photo '+(n+1)+' of '+files.length+(isHeic(f)?' (HEIC can take a few seconds)':'')+'…';
+  var row=el('div','','row'),im=el('img'),d=el('div');im.alt='';row.appendChild(im);row.appendChild(d);d.appendChild(el('div',f.name,'n'));$('res').appendChild(row);var p=null;
+  try{var r=inspect(new Uint8Array(await f.arrayBuffer())),v=verdict(r);p=await open(f);if(me!==run)return;
+   var s=el('strong',v[1]);s.style.color=v[0]==='bad'?'#b42318':v[0]==='warn'?'#b54708':'var(--accent)';d.appendChild(s);d.appendChild(el('p',v[2]));cnt[v[0]]++;
+   if(r.cred&&!r.ai.length)d.appendChild(el('p','This file also has Content Credentials, a signed history some cameras and apps add. They don\'t mention AI in a way this checker can read.'));
+   if(Math.min(p.w,p.h)<2000)d.appendChild(el('p','It\'s '+p.w+'×'+p.h+' px. Etsy recommends at least 2000 px on both sides, so use a larger original if you have one.'));
+   if(v[0]==='bad'){var t=document.createElement('canvas'),z=144/Math.max(p.w,p.h);t.width=Math.max(1,p.w*z);t.height=Math.max(1,p.h*z);t.getContext('2d').drawImage(p.s,0,0,t.width,t.height);im.src=t.toDataURL('image/jpeg',.8)}
+   else if(made<FREE_LIMIT||isPro()){var o=await copy(p);if(me!==run)return;made++;var b=f.name.replace(/\.[^.]+$/,'')||'photo',nm=b,k=2;while(used[nm.toLowerCase()])nm=b+'-'+k++;used[nm.toLowerCase()]=1;
+    var u=URL.createObjectURL(o.b);items.push({n:nm+'-etsy.jpg',b:o.b,u:u});im.src=u;var a=el('a','Download Etsy-ready copy');a.href=u;a.download=nm+'-etsy.jpg';d.appendChild(a);d.appendChild(document.createTextNode(' ('+o.W+'×'+o.H+', '+kb(o.b.size)+(o.b.size>1e6?', over 1 MB':'')+')'))}
+   else{var g=el('a','Go Pro for copies of more than 10 photos');g.href='/pricing';d.appendChild(g)}
+  }catch(e){if(me!==run)return;failed++;d.appendChild(el('p',e.message))}finally{if(p)p.done()}
+ }
+ $('zip').disabled=!items.length;
+ $('status').textContent='Checked '+(files.length-failed)+' photo(s): '+cnt.ok+' look like camera files, '+cnt.warn+' to look at, '+cnt.bad+' with an AI label.'+(failed?' '+failed+' could not be opened.':'')}
+$('zip').onclick=async function(){if(!isPro()){location.href='/pricing';return}var z=new JSZip();items.forEach(function(o){z.file(o.n,o.b)});var b=await z.generateAsync({type:'blob',compression:'STORE'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='etsy-unedited-photos.zip';a.click()};
+})();
+</script>
+"""
+guides["etsy-unedited-photo"]=("Etsy Unedited Photo Rule 2026: Free Photo Checker", "Etsy now requires one unedited photo per listing. Check your photos for AI and editing traces, see which edits are allowed, and crop or resize without AI. Free.", "legal", UNEDIT)
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:
