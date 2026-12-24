@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eBay Title Generator: Fill 80 Characters the Way eBay Suggests (Free) – ShopPhoto Kit</title><meta name="description" content="Free eBay title generator and checker: build a title from brand, model, size and color in eBay's suggested order, fit it into 80 characters and catch ALL CAPS, symbols, question marks and comparisons.">
+<link rel="canonical" href="https://shopphotokit.net/ebay-title-generator">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ShopPhoto Kit">
+<meta property="og:title" content="eBay Title Generator: Fill 80 Characters the Way eBay Suggests (Free) – ShopPhoto Kit"><meta property="og:description" content="Free eBay title generator and checker: build a title from brand, model, size and color in eBay's suggested order, fit it into 80 characters and catch ALL CAPS, symbols, question marks and comparisons.">
+<meta property="og:url" content="https://shopphotokit.net/ebay-title-generator"><meta property="og:image" content="https://shopphotokit.net/og.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css"></head>
+<body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
+<main class="legal">
+<h1>eBay title generator</h1>
+<p class="lead">Build an eBay listing title from your item's brand, model and details in the order eBay suggests, fit as much as possible into the 80-character limit, and check it for the things eBay says can hurt your listing: ALL CAPS, asterisks, question marks, comparisons and irrelevant words. Free, no AI, nothing you type leaves your browser.</p>
+<div class="card">
+<h2 style="margin-top:0">1. Describe your item</h2>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<div style="flex:1 1 140px"><label for="cond">Condition word (optional)</label><select id="cond"><option value="">None</option><option>New</option><option>New with Tags</option><option>New in Box</option><option>New without Tags</option><option>Pre-Owned</option><option>Vintage</option><option>Refurbished</option></select></div>
+<div style="flex:1 1 140px"><label for="brand">Brand</label><input id="brand" type="text" value="Nike" autocomplete="off"></div>
+</div>
+<label for="item">What is it? Use the words a buyer would search for</label>
+<input id="item" type="text" value="Boys Lace-Up Sneakers" autocomplete="off">
+<label for="model">Model or product line (optional)</label>
+<input id="model" type="text" value="" autocomplete="off" placeholder="e.g. Air Max 90, iPhone 15 Pro, Type III">
+<label for="details">Details buyers filter by, most important first (one per line or separated by commas): size, color, material, style, capacity</label>
+<textarea id="details" rows="3" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit">Blue
+Size 3</textarea>
+<label for="mpn">Model or part number (optional)</label>
+<input id="mpn" type="text" value="AB0011-234" autocomplete="off">
+<label for="extra">Extra keywords, only if true of the item (optional, used last if there's room)</label>
+<input id="extra" type="text" value="" autocomplete="off" placeholder="e.g. Kids Running Shoes">
+<div><label for="case">Capitalization</label><select id="case"><option value="keep">Keep as typed</option><option value="title">Title Case</option></select></div>
+<h2>2. Your title</h2>
+<label for="title">Edit it here, or paste an existing eBay title to check it</label>
+<textarea id="title" rows="2" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit"></textarea>
+<p class="note" id="count"></p>
+<div style="height:8px;background:#eee;border-radius:4px;overflow:hidden"><div id="bar" style="height:8px;width:0;background:var(--accent)"></div></div>
+<p class="note" id="left"></p>
+<ul id="checks" style="padding-left:20px"></ul>
+<p><button id="copy" class="btn" type="button">Copy title</button> <button id="clean" class="btn secondary" type="button">Clean up automatically</button> <span class="note" id="msg"></span></p>
+</div>
+
+<h2>What eBay recommends for listing titles</h2>
+<p>eBay's own advice, from its Seller Center and help pages:</p>
+<ul>
+<li><strong>Use the 80 characters.</strong> eBay matches buyers' searches against listing titles, and its Seller Center says: "You've got 80 characters to use, so use as many as you can." eBay's seller education site adds that titles over 60 characters have a 1.5 times greater chance of selling.</li>
+<li><strong>Include the brand, model or type, color, style and model number.</strong> eBay's example: <em>Nike Boys Blue Lace-Up Sneakers Size 3 AB0011-234</em>. Its suggested format is condition, brand, product name, model number, then variants such as size and color, then an extra keyword.</li>
+<li><strong>Write it clearly, with correct spelling.</strong> Buyers search for real words, so a misspelled brand or model can keep you out of results.</li>
+<li><strong>No special characters or irrelevant words.</strong> eBay says to avoid writing whole words in capitals and putting asterisks or other markers between words, because these can lower your listing in search results.</li>
+<li><strong>Put the rest in item specifics.</strong> Size, color, style and other details also go in item specifics, which buyers use to filter search results.</li>
+</ul>
+
+<h2>What eBay's search manipulation policy doesn't allow in titles</h2>
+<table>
+<tr><th>Not allowed</th><th>Example</th></tr>
+<tr><td>Keywords unrelated to the item, or popular words added to get more views</td><td>"Wireless Earbuds not Apple AirPods"</td></tr>
+<tr><td>Keywords with question marks</td><td>"Gold Ring 14k?"</td></tr>
+<tr><td>Comparisons with other products</td><td>"Better than Brand X", "like Brand Y"</td></tr>
+<tr><td>"fits", "for" or "compatible with" before the brand name of jewelry, clothing, accessories or universal items</td><td>"Charm fits Pandora"</td></tr>
+<tr><td>Compatible vehicles in the title (use the parts compatibility list instead)</td><td>"Brake pads Ford F-150 Chevy Silverado"</td></tr>
+<tr><td>Different brands or models in one listing</td><td>"Nike Adidas Puma Sneakers Lot" for separate items</td></tr>
+</table>
+<p>For accessories, eBay allows "for", "fits" or "compatible with" <em>before the name of the item it works with</em>, such as "Phone Case for iPhone 15 Pro". The checker above flags these words so you can make sure they're used that way.</p>
+
+<h2>eBay title limits</h2>
+<table>
+<tr><th>Field</th><th>Limit</th></tr>
+<tr><td>Title</td><td>80 characters, required</td></tr>
+<tr><td>Subtitle</td><td>55 characters, paid upgrade; shown in search results but not used for matching most searches</td></tr>
+</table>
+
+<h2>Questions</h2>
+<p><strong>Is this an AI title generator?</strong> No. It puts your own words in the order eBay recommends, fits as many as possible into 80 characters and checks them against eBay's rules. Every word in an eBay title has to be true of the item, so the words should come from you.</p>
+<p><strong>Should I write "New" in the title?</strong> eBay already shows the condition you pick, so it's optional. eBay's suggested format starts with it, and it can help buyers who search for "new". If it doesn't fit, drop it before a detail buyers filter by.</p>
+<p><strong>Do I need commas?</strong> No. eBay's own examples use plain spaces, which saves characters for more keywords.</p>
+<p><strong>What if my details don't fit?</strong> The generator adds details in the order you list them and shows what didn't fit. Put those in item specifics and the description.</p>
+<p><strong>Selling on Amazon or Etsy too?</strong> Amazon allows 75 characters for most categories since July 2026, and Etsy recommends short titles. <a href="/listing-title-checker">Check one title against every marketplace</a> or use the <a href="/etsy-title-generator">Etsy title generator</a>.</p>
+<p>Next: <a href="/ebay-fee-calculator">work out your eBay fees and profit</a>, check <a href="/ebay-photo-size">eBay's photo size rules</a>, or <a href="/multi-marketplace-photos">resize your photos for eBay and every other marketplace at once</a>.</p>
+
+<h2>Official sources</h2>
+<ul>
+<li><a href="https://www.ebay.com/sellercenter/listings/create-listings" rel="nofollow">eBay Seller Center: Create great listings</a></li>
+<li><a href="https://www.ebay.com/help/selling/listings/writing-effective-title?id=4166" rel="nofollow">eBay Help: Optimizing your listings for Best Match</a></li>
+<li><a href="https://www.ebay.com/help/Policy/-/Search_and_browse_manipulation_policy?id=4243" rel="nofollow">eBay Help: Search and browse manipulation policy</a></li>
+<li><a href="https://export.ebay.com/en/growth/listings/how-optimize-your-listings/tips-listing-optimization/" rel="nofollow">eBay seller education: Tips on listing optimization</a></li>
+<li><a href="https://developer.ebay.com/api-docs/user-guides/static/trading-user-guide/listing-title.html" rel="nofollow">eBay Developers: Listing title (80 characters; subtitle 55)</a></li>
+</ul>
+<p class="note">Rules last checked December 2026.</p>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var MAX=80;
+var SMALL={a:1,an:1,and:1,or:1,for:1,with:1,of:1,the:1,in:1,on:1,to:1,at:1,by:1,from:1};
+var STOP={a:1,an:1,and:1,or:1,for:1,with:1,of:1,the:1,in:1,on:1,to:1,at:1,by:1,from:1,x:1,size:1};
+var CAPSOK={NEW:1,NWT:1,NWOT:1,NIB:1,NIP:1,BNIB:1,BNWT:1,NOS:1,OEM:1,USB:1,LED:1,LCD:1,HDMI:1,DVD:1,UHD:1,USA:1,XXL:1,XXXL:1,XXS:1,XL:1,XS:1,EUC:1,VGC:1,GPS:1,RGB:1,AWD:1,ATV:1,UTV:1,SSD:1,HDD:1,RAM:1,DDR4:1,DDR5:1,NFL:1,NBA:1,MLB:1,NHL:1,PSA:1,BGS:1,CGC:1,SGC:1,MPN:1,UPC:1,ISBN:1,ASIN:1,IPHONE:0};
+var JUNK=['wow','l@@k','look','must see','must have','free shipping','fast shipping','free ship','ships fast','ships free','same day shipping','quick ship','no reserve','hot','sale','on sale','cheap','deal','best price','great deal','check it out','awesome','amazing','nice','sexy','beautiful','gorgeous','stunning'];
+var CMP=['not','like','similar to','same as','better than','alternative to','dupe','inspired by','style of','compare to','comparable to','look alike','lookalike','knockoff','replica'];
+var FITS=['fits','fit for','compatible with','compatible for','works with','for use with'];
+function tc(s){var i=0;return s.replace(/[\p{L}\p{N}'’]+/gu,function(w){var first=i++===0;if(/[A-Z]/.test(w.slice(1))||/\d/.test(w))return w;var l=w.toLowerCase();if(!first&&SMALL[l])return l;return l.charAt(0).toUpperCase()+l.slice(1)})}
+function clean(s){return s.trim().replace(/\s+/g,' ')}
+function parts(id){return $(id).value.split(/[,\n]+/).map(clean).filter(Boolean)}
+function rx(p){return new RegExp('(^|[^\\p{L}\\p{N}@])('+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?=$|[^\\p{L}\\p{N}@])','giu')}
+function find(t,list){var out=[];list.forEach(function(p){if(rx(p).test(t)&&!out.some(function(o){return o.indexOf(p)>=0}))out.push(p)});return out}
+function norm(w){w=w.toLowerCase().replace(/['’]s$/,'');if(w.length>3&&/[^s]s$/.test(w))w=w.slice(0,-1);return w}
+function words(t){return (t.match(/[\p{L}\p{N}]+(?:['’\-.\/][\p{L}\p{N}]+)*/gu)||[])}
+function len(s){return [...s].length}
+var dropped=[];
+function build(){
+ var cond=$('cond').value,brand=clean($('brand').value),item=clean($('item').value),model=clean($('model').value),mpn=clean($('mpn').value);
+ var core=[cond,brand,item,model].filter(Boolean);
+ // optional pieces, in priority order: details (as listed), part number, extras
+ var opt=parts('details').map(function(s){return {g:'d',s:s}});if(mpn)opt.push({g:'m',s:mpn});parts('extra').forEach(function(s){opt.push({g:'e',s:s})});
+ var keep=[];dropped=[];
+ function assemble(k){var d=k.filter(function(o){return o.g==='d'}).map(function(o){return o.s}),m=k.filter(function(o){return o.g==='m'}).map(function(o){return o.s}),e=k.filter(function(o){return o.g==='e'}).map(function(o){return o.s});return core.concat(d,m,e).join(' ')}
+ var cs=$('case').value==='title';
+ opt.forEach(function(o){var t=assemble(keep.concat([o]));if(cs)t=tc(t);if(len(t)<=MAX)keep.push(o);else dropped.push(o.s)});
+ var t=assemble(keep);if(cs)t=tc(t);
+ $('title').value=t;$('msg').textContent='';check(true);
+}
+function check(fromBuild){
+ var t=$('title').value,n=len(t),W=words(t),li=[];
+ function add(level,html){li.push('<li style="color:'+(level==='bad'?'#b42318':level==='warn'?'#b54708':'var(--accent)')+'">'+(level==='bad'?'✗ ':level==='warn'?'! ':'✓ ')+html+'</li>')}
+ $('count').innerHTML='<strong>'+n+'</strong> / '+MAX+' characters · <strong>'+W.length+'</strong> words';
+ $('bar').style.width=Math.min(100,n/MAX*100)+'%';$('bar').style.background=n>MAX?'#b42318':n>=60?'var(--accent)':'#b54708';
+ var lt=fromBuild&&dropped.length?'Didn\'t fit, put in item specifics or the description: <strong>'+esc(dropped.join(', '))+'</strong>':'';
+ $('left').innerHTML=lt;
+ if(!t.trim()){$('checks').innerHTML='';return}
+ if(n>MAX)add('bad','Too long by '+(n-MAX)+' characters. eBay allows 80.');
+ else if(n<60)add('warn','Only '+n+' characters. eBay suggests using as many of the 80 as you can, and says titles over 60 characters are more likely to sell. Add a detail buyers search for: size, color, material, model number.');
+ else add('ok','Uses '+n+' of 80 characters'+(n<MAX?' ('+(MAX-n)+' left)':'')+'.');
+ if(/\?/.test(t))add('bad','Question mark found. eBay\'s search manipulation policy doesn\'t allow keywords with question marks.');
+ var marks=t.match(/[*~!#^_=<>|\[\]{}]|@@|[★☆✔✓♥❤✨🔥➡►•]|\p{Extended_Pictographic}/gu);
+ if(marks)add('warn','Special characters or markers: <strong>'+esc([...new Set(marks)].join(' '))+'</strong>. eBay says asterisks and other markers between words can lower your listing in search.');
+ var caps=W.filter(function(w){return /^[A-Z]{4,}$/.test(w)&&!CAPSOK[w]});
+ var letters=t.replace(/[^\p{L}]/gu,''),up=letters.replace(/[^\p{Lu}]/gu,'');
+ if(letters.length>15&&up.length/letters.length>0.7)add('warn','Most of the title is in capitals. eBay advises against writing whole words in capitals; it can lower your ranking.');
+ else if(caps.length)add('warn','Words in ALL CAPS: <strong>'+esc(caps.join(', '))+'</strong>. eBay advises against this (common abbreviations like NWT, USB, OEM are fine).');
+ else add('ok','No ALL-CAPS words.');
+ var j=find(t,JUNK);if(j.length)add('warn','Words that don\'t describe the item: <strong>'+esc(j.join(', '))+'</strong>. Buyers don\'t search for these; use the space for brand, model, size or color. Shipping and price show elsewhere on eBay.');
+ var tl=t.toLowerCase().replace(/\blike[\s-]+new\b/g,'');
+ var c=find(tl,CMP);if(c.length)add('bad','Comparison or "not" words: <strong>'+esc(c.join(', '))+'</strong>. eBay doesn\'t allow comparisons with other products or keywords unrelated to the item (e.g. "not Apple"). Remove any other brand names.');
+ var f=find(t,FITS);if(f.length)add('warn','Contains <strong>'+esc(f.join(', '))+'</strong>. eBay allows this only before the name of the item yours works with (e.g. "Case fits iPhone 15"), never before a brand name on jewelry, clothing, accessories or universal items, and compatible vehicles go in the compatibility list, not the title.');
+ var cnt={},rep=[];W.forEach(function(w){var k=norm(w);if(STOP[k]||/^\d+$/.test(k)||k.length<2)return;cnt[k]=(cnt[k]||0)+1;if(cnt[k]===2)rep.push(w.toLowerCase())});
+ if(rep.length)add('warn','Repeated words: <strong>'+esc(rep.join(', '))+'</strong>. Once is enough for eBay search; use the characters for something new.');else add('ok','No repeated words.');
+ var brand=clean($('brand').value).toLowerCase();
+ if(brand){var bi=t.toLowerCase().indexOf(brand);if(bi<0)add('warn','Your brand ("'+esc(clean($('brand').value))+'") isn\'t in the title. eBay suggests including it; many buyers search by brand. If it\'s unbranded, clear the brand box.');else if(words(t.slice(0,bi)).length>2+words($('cond').value).length)add('warn','Your brand starts at word '+(words(t.slice(0,bi)).length+1)+'. eBay\'s suggested format puts it near the start.');else add('ok','Brand near the start.');}
+ if(/\s{2,}|^\s|\s$/.test(t)||/([,\-|\/])\s*\1/.test(t))add('warn','Extra spaces or doubled punctuation. "Clean up" fixes these.');
+ if(/,/.test(t))add('ok','Tip: commas aren\'t needed on eBay. Removing them frees characters ("Clean up" does this).');
+ $('checks').innerHTML=li.join('');
+}
+$('clean').onclick=function(){
+ var t=$('title').value,removed=[];
+ t=t.replace(/\blike[\s-]+new\b/gi,function(m){return m.replace(/[\s-]+/,'\u0001')});
+ JUNK.slice().sort(function(a,b){return b.length-a.length}).forEach(function(p){t=t.replace(rx(p),function(m,a,b){removed.push(b);return a})});
+ t=t.replace(/\u0001/g,' ');
+ t=t.replace(/[?*~!#^_=<>|\[\]{}★☆✔✓♥❤✨🔥➡►•]|@@|\p{Extended_Pictographic}/gu,function(c){removed.push(c);return ' '});
+ t=t.replace(/,/g,' ');
+ // repeated words: keep first
+ var seen={};t=t.replace(/[\p{L}\p{N}]+(?:['’\-.\/][\p{L}\p{N}]+)*/gu,function(w){var k=norm(w);if(STOP[k]||/^\d+$/.test(k)||k.length<2)return w;if(seen[k]){removed.push(w);return ''}seen[k]=1;return w});
+ // ALL CAPS long words to Title Case
+ t=t.replace(/\b[A-Z]{4,}\b/g,function(w){return CAPSOK[w]?w:w.charAt(0)+w.slice(1).toLowerCase()});
+ t=t.replace(/\s+/g,' ').replace(/\s*([\-\/])\s*\1+/g,' $1 ').replace(/^[\s\-\/]+|[\s\-\/]+$/g,'').replace(/\s+/g,' ').trim();
+ $('title').value=t;check(false);
+ $('msg').textContent=removed.length?'Removed: '+[...new Set(removed.map(function(x){return x.toLowerCase()}))].join(' ')+'. Comparison and "fits" words are left for you to review.':'Nothing to remove.';
+};
+$('copy').onclick=function(){var t=$('title').value;function done(){$('msg').textContent='Title copied.'}
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt('Copy your title:',t)});else prompt('Copy your title:',t)};
+['cond','brand','item','model','details','mpn','extra','case'].forEach(function(id){$(id).addEventListener('input',build);$(id).addEventListener('change',build)});
+$('title').addEventListener('input',function(){$('msg').textContent='';check(false)});
+build();
+})();
+</script>
+</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/multi-marketplace-photos">All marketplaces at once</a> <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-title-generator">Etsy title generator</a> <a href="/ebay-title-generator">eBay title generator</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a> <a href="/heic-to-jpg">HEIC to JPG</a> <a href="/product-photo-collage">Collage maker</a> <a href="/etsy-banner-size">Etsy banner maker</a> <a href="/amazon-white-background-checker">White background checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
