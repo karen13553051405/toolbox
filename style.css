@@ -33,5 +33,6 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 footer.site{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 footer.site a{color:var(--muted);margin-right:14px}
+footer.site>div:first-child{display:flex;flex-wrap:wrap;row-gap:6px}
 .legal{max-width:760px}
 .tablewrap{overflow-x:auto}.tablewrap table{min-width:640px}

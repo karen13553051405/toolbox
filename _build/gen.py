@@ -699,8 +699,9 @@ $('zip').onclick=async function(){if(!isPro()){location.href='/pricing';return}v
 """
 guides["square-white-background"]=("Square White Background for Product Photos (Free, Batch)", "Free batch tool: center product photos on a square pure white (255, 255, 255) background, trim empty borders and fill 85% of the frame for Amazon main images. Runs in your browser.", "legal", WHITEBG)
 TITLES = r"""
-<h1>Listing title length checker</h1>
-<p class="lead">Paste one title, or a whole list with one title per line, and see at once whether each fits Etsy, eBay, Amazon, Google Shopping and Shopify. It also flags characters Amazon rejects, repeated words and stray spaces. Nothing you type leaves your browser.</p>
+<h1>Title character limit checker: Amazon, eBay, Etsy (2026)</h1>
+<div class="card"><strong>Quick answer:</strong> title character limits in 2026 are <strong>Amazon 75</strong> (most categories, since July 27, 2026), <strong>eBay 80</strong>, <strong>Etsy 140</strong>, <strong>Google Shopping 150</strong> and <strong>Shopify 255</strong>. Spaces and punctuation count on all of them.</div>
+<p class="lead">Paste one title, or a whole list with one title per line, and see at once whether each fits Etsy, eBay, Amazon, Google Shopping and Shopify. It also flags characters Amazon rejects, invisible characters from copy and paste, repeated words and stray spaces. Nothing you type leaves your browser.</p>
 <div class="card">
 <label for="titles">Titles (one per line)</label>
 <textarea id="titles" rows="6" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit" placeholder="Personalized Leather Dog Collar, Engraved Brass Name Plate, Handmade Gift for Dog Lovers">Personalized Leather Dog Collar, Engraved Brass Name Plate, Handmade Gift for Dog Lovers</textarea>
@@ -714,7 +715,7 @@ TITLES = r"""
 <tr><td>Amazon</td><td>75 characters</td><td>Since July 27, 2026, titles in all non-media categories are limited to 75 characters including spaces, down from 200. Extra details go in the new Item Highlights field (125 characters). Titles that break the rules may be rewritten by Amazon or suppressed from search. Avoid special characters such as ~ ! * $ ? _ { } # &lt; &gt; | ; ^ and emoji. <a href="/amazon-title-75-characters">How to rewrite titles for the 75-character limit</a>.</td></tr>
 <tr><td>eBay</td><td>80 characters</td><td>Spaces count. eBay recommends using as much of the 80 as you can, with brand, model, colour and size. <a href="/ebay-title-generator#too-long">Refused under 80? Check for invisible characters</a>.</td></tr>
 <tr><td>Etsy</td><td>140 characters</td><td>Spaces and punctuation count. Search results and phones show only the start, so put the most important words in the first 40 or so characters.</td></tr>
-<tr><td>Google Shopping</td><td>150 characters</td><td>Merchant Center product titles can be up to 150 characters. Only the first part shows in most ad formats.</td></tr>
+<tr><td>Google Shopping</td><td>150 characters</td><td>Merchant Center product titles can be up to 150 characters. Google says shoppers usually notice only the first 70 characters or fewer, depending on screen size.</td></tr>
 <tr><td>Shopify</td><td>255 characters</td><td>The product title field allows 255 characters, but Google usually shows only about 60 characters of your page title in search results.</td></tr>
 </table></div>
 <h2>Writing one title that works everywhere</h2>
@@ -724,20 +725,34 @@ TITLES = r"""
 <li>Extend it again for Etsy with the materials, style or occasion buyers search for, keeping the core words at the start.</li>
 <li>Say each word once. Repeating keywords doesn't help on any of these marketplaces, and Amazon may flag it.</li>
 </ol>
-<p>Listing photos matter as much as titles. <a href="/marketplace-image-sizes">See every marketplace's photo size</a> or <a href="/">resize a batch for free</a>.</p>
+<h2>Common questions</h2>
+<h3>Do spaces count toward the limit?</h3>
+<p>Yes. Amazon, eBay, Etsy, Google and Shopify all count spaces and punctuation as characters. This checker counts the same way.</p>
+<h3>eBay says my title is too long, but it's under 80. Why?</h3>
+<p>Text copied from a website, a spreadsheet or another listing can carry invisible characters, such as zero-width spaces, that still count. The checker above lists them in the Notes column. The <a href="/ebay-title-generator#too-long">eBay title generator</a> can remove them in one click.</p>
+<h3>What happens to an Amazon title over 75 characters?</h3>
+<p>Amazon may suggest a shorter, rewritten title or suppress the listing from search. Move the extra details into Item Highlights (125 characters). See <a href="/amazon-title-75-characters">how to rewrite titles for the 75-character limit</a>.</p>
+<h3>Is a longer Etsy title better?</h3>
+<p>Not necessarily. Etsy allows 140 characters but its Seller Handbook recommends clear titles of fewer than 15 words, with the item named first. The <a href="/etsy-title-generator">Etsy title generator</a> builds one in that order.</p>
+<h2>Selling the same item on several marketplaces?</h2>
+<p>Photos have different rules too: Etsy suggests 2000 px wide, Amazon needs a pure white main image, eBay doesn't allow borders. The <a href="/multi-marketplace-photos">all-marketplaces photo tool</a> makes a correctly sized set for Etsy, Amazon, Shopify, eBay and Instagram from one batch of photos, in your browser. Or <a href="/marketplace-image-sizes">see every marketplace's photo size</a> and <a href="/">resize a batch for free</a>.</p>
 <h2>Sources</h2>
 <ul>
 <li><a href="https://sellercentral.amazon.com/gp/help/external/GYTR6SYGFA5E3EQC" rel="nofollow">Amazon Seller Central: Product title requirements and guidelines</a></li>
 <li><a href="https://www.ebay.com/sellercenter/listings/create-listings" rel="nofollow">eBay Seller Center: Create great listings</a></li>
 <li><a href="https://developer.ebay.com/api-docs/user-guides/static/trading-user-guide/listing-title.html" rel="nofollow">eBay developer docs: listing title (80 characters)</a></li>
+<li><a href="https://developers.etsy.com/documentation/reference/#operation/createDraftListing" rel="nofollow">Etsy Open API: createDraftListing (title up to 140 characters)</a></li>
+<li><a href="https://www.etsy.com/seller-handbook/article/1347574487014" rel="nofollow">Etsy Seller Handbook: The anatomy of a well-crafted Etsy listing</a></li>
+<li><a href="https://support.google.com/merchants/answer/6324415?hl=en" rel="nofollow">Google Merchant Center Help: Title [title] (1–150 characters)</a></li>
+<li><a href="https://matrixify.app/documentation/shopify-limits/" rel="nofollow">Matrixify: Shopify limits (product title up to 255 characters)</a></li>
 </ul>
 <p class="note">Limits last checked December 2026. Marketplaces change these rules, and some categories have stricter limits, so check your category before a bulk edit.</p>
 <script>
 (function(){
 var L=[['Amazon',75],['eBay',80],['Etsy',140],['Google Shopping',150],['Shopify',255]];
-var bad=/[~!*$?_{}#<>|;^¬¦]/g, emoji=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u, stop={a:1,an:1,and:1,the:1,for:1,of:1,with:1,in:1,to:1,on:1,by:1,or:1,'&':1};
+var HID=/[\u00AD\u034F\u061C\u180E\u200B-\u200F\u2028-\u202E\u2060-\u2064\uFEFF]/g,bad=/[~!*$?_{}#<>|;^¬¦]/g, emoji=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u, stop={a:1,an:1,and:1,the:1,for:1,of:1,with:1,in:1,to:1,on:1,by:1,or:1,'&':1};
 function len(t){return [...t].length}
-function issues(t){var o=[];if(/^\s|\s$/.test(t))o.push('leading/trailing space');if(/\s{2,}/.test(t))o.push('double space');
+function issues(t){var o=[],hid=(t.match(HID)||[]).length;if(hid)o.push(hid+' invisible character'+(hid>1?'s':'')+' (counted; '+([...t].length-hid)+' without)');if(/^\s|\s$/.test(t))o.push('leading/trailing space');if(/\s{2,}/.test(t))o.push('double space');
  var b=t.match(bad);if(b)o.push('Amazon disallows: '+[...new Set(b)].join(' '));if(emoji.test(t))o.push('emoji');
  var c={};t.toLowerCase().split(/[^a-z0-9']+/).forEach(function(w){if(w&&!stop[w])c[w]=(c[w]||0)+1});var r=Object.keys(c).filter(function(w){return c[w]>2});if(r.length)o.push('repeated: '+r.join(', '));
  var caps=t.split(/\s+/).filter(function(w){return w.length>3&&w===w.toUpperCase()&&/[A-Z]/.test(w)});if(caps.length>2)o.push('many ALL-CAPS words');return o}
@@ -760,7 +775,7 @@ document.getElementById('csv').onclick=function(){var q=function(v){return '"'+S
 })();
 </script>
 """
-guides["listing-title-checker"]=("Listing Title Length Checker: Amazon 75, eBay 80, Etsy 140", "Free title length checker for Amazon (75 characters since July 2026), eBay (80), Etsy (140), Google Shopping and Shopify. Check one title or a whole list at once.", "legal", TITLES)
+guides["listing-title-checker"]=("Title Character Limits 2026: Amazon 75, eBay 80, Etsy 140 (Checker)", "Title character limits in one place: Amazon 75 (since July 2026), eBay 80, Etsy 140, Google Shopping 150, Shopify 255. Paste titles to check them all at once, invisible characters included.", "legal", TITLES)
 TAGS = r"""
 <h1>Etsy tag checker</h1>
 <p class="lead">Paste your Etsy tags, separated by commas or one per line. See at once which ones are too long, use characters Etsy rejects, or repeat each other, and copy a clean set of 13 back into your listing. Nothing you type leaves your browser.</p>
