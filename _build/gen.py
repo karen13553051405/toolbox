@@ -707,7 +707,7 @@ TITLES = r"""
 <div class="tablewrap"><table>
 <tr><th>Marketplace</th><th>Limit</th><th>What to know</th></tr>
 <tr><td>Amazon</td><td>75 characters</td><td>Since July 27, 2026, titles in all non-media categories are limited to 75 characters including spaces, down from 200. Extra details go in the new Item Highlights field (125 characters). Titles that break the rules may be rewritten by Amazon or suppressed from search. Avoid special characters such as ~ ! * $ ? _ { } # &lt; &gt; | ; ^ and emoji. <a href="/amazon-title-75-characters">How to rewrite titles for the 75-character limit</a>.</td></tr>
-<tr><td>eBay</td><td>80 characters</td><td>Spaces count. eBay recommends using as much of the 80 as you can, with brand, model, colour and size. Some categories allow fewer.</td></tr>
+<tr><td>eBay</td><td>80 characters</td><td>Spaces count. eBay recommends using as much of the 80 as you can, with brand, model, colour and size. <a href="/ebay-title-generator#too-long">Refused under 80? Check for invisible characters</a>.</td></tr>
 <tr><td>Etsy</td><td>140 characters</td><td>Spaces and punctuation count. Search results and phones show only the start, so put the most important words in the first 40 or so characters.</td></tr>
 <tr><td>Google Shopping</td><td>150 characters</td><td>Merchant Center product titles can be up to 150 characters. Only the first part shows in most ad formats.</td></tr>
 <tr><td>Shopify</td><td>255 characters</td><td>The product title field allows 255 characters, but Google usually shows only about 60 characters of your page title in search results.</td></tr>
@@ -1914,8 +1914,8 @@ build();
 """
 guides["etsy-title-generator"]=("Etsy Title Generator: Build a Title Etsy Recommends (Free)", "Free Etsy title generator and checker: build a short listing title from your item and key details, then check it against Etsy's 140-character limit, character rules and 2025 title advice.", "legal", ETITLE)
 EBTITLE = r"""
-<h1>eBay title generator</h1>
-<p class="lead">Build an eBay listing title from your item's brand, model and details in the order eBay suggests, fit as much as possible into the 80-character limit, and check it for the things eBay says can hurt your listing: ALL CAPS, asterisks, question marks, comparisons and irrelevant words. Free, no AI, nothing you type leaves your browser.</p>
+<h1>eBay title generator and character limit checker</h1>
+<p class="lead">Build an eBay listing title from your item's brand, model and details in the order eBay suggests, fit as much as possible into the 80-character limit, and check it for the things eBay says can hurt your listing: ALL CAPS, asterisks, question marks, comparisons and irrelevant words. It also finds invisible characters that came along with a copy and paste and use up your 80. Free, no AI, nothing you type leaves your browser.</p>
 <div class="card">
 <h2 style="margin-top:0">1. Describe your item</h2>
 <div style="display:flex;gap:12px;flex-wrap:wrap">
@@ -1966,12 +1966,23 @@ Size 3</textarea>
 </table>
 <p>For accessories, eBay allows "for", "fits" or "compatible with" <em>before the name of the item it works with</em>, such as "Phone Case for iPhone 15 Pro". The checker above flags these words so you can make sure they're used that way.</p>
 
-<h2>eBay title limits</h2>
-<table>
-<tr><th>Field</th><th>Limit</th></tr>
-<tr><td>Title</td><td>80 characters, required</td></tr>
-<tr><td>Subtitle</td><td>55 characters, paid upgrade; shown in search results but not used for matching most searches</td></tr>
-</table>
+<h2 id="limit">eBay title character limit in 2026</h2>
+<p><strong>An eBay title can be up to 80 characters, including spaces and punctuation.</strong> A subtitle can be up to 55 characters and costs extra.</p>
+<div class="tablewrap"><table>
+<tr><th>Field</th><th>Limit</th><th>Cost on eBay.com</th></tr>
+<tr><td>Title</td><td>80 characters</td><td>Included</td></tr>
+<tr><td>Subtitle, fixed price listing</td><td>55 characters</td><td>$2.00 if the item price is up to $150, $6.00 above that</td></tr>
+<tr><td>Subtitle, auction up to 10 days</td><td>55 characters</td><td>$1.50 if the starting price is up to $150, $3.00 above that</td></tr>
+</table></div>
+<p class="note">Subtitle fees are for sellers without a Store, checked December 2026. Fees can differ by category and Store plan, so check the amount eBay shows before you list.</p>
+<h2 id="too-long">"Title too long" when you count fewer than 80?</h2>
+<p>Paste the title into the box above. These are the usual things to look for:</p>
+<ul>
+<li><strong>Invisible characters.</strong> Text copied from a website, PDF, spreadsheet or chat app can carry zero-width spaces, direction marks or soft hyphens. You can't see them, but they are characters. The checker counts them and "Clean up automatically" removes them.</li>
+<li><strong>Extra spaces.</strong> Double spaces and a space at either end count too.</li>
+<li><strong>Emoji.</strong> One emoji can be stored as two or more characters, and eBay advises against special characters in titles anyway.</li>
+<li><strong>Your category.</strong> Sellers on eBay's community forum report lower limits in a few categories. We couldn't find an official list, so if a clean title is still refused, go by the number the listing form shows.</li>
+</ul>
 
 <h2>Questions</h2>
 <p><strong>Is this an AI title generator?</strong> No. It puts your own words in the order eBay recommends, fits as many as possible into 80 characters and checks them against eBay's rules. Every word in an eBay title has to be true of the item, so the words should come from you.</p>
@@ -1988,6 +1999,7 @@ Size 3</textarea>
 <li><a href="https://www.ebay.com/help/Policy/-/Search_and_browse_manipulation_policy?id=4243" rel="nofollow">eBay Help: Search and browse manipulation policy</a></li>
 <li><a href="https://export.ebay.com/en/growth/listings/how-optimize-your-listings/tips-listing-optimization/" rel="nofollow">eBay seller education: Tips on listing optimization</a></li>
 <li><a href="https://developer.ebay.com/api-docs/user-guides/static/trading-user-guide/listing-title.html" rel="nofollow">eBay Developers: Listing title (80 characters; subtitle 55)</a></li>
+<li><a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822" rel="nofollow">eBay Help: Selling fees (subtitle prices)</a></li>
 </ul>
 <p class="note">Rules last checked December 2026.</p>
 <script>
@@ -2000,6 +2012,7 @@ var STOP={a:1,an:1,and:1,or:1,for:1,with:1,of:1,the:1,in:1,on:1,to:1,at:1,by:1,f
 var CAPSOK={NEW:1,NWT:1,NWOT:1,NIB:1,NIP:1,BNIB:1,BNWT:1,NOS:1,OEM:1,USB:1,LED:1,LCD:1,HDMI:1,DVD:1,UHD:1,USA:1,XXL:1,XXXL:1,XXS:1,XL:1,XS:1,EUC:1,VGC:1,GPS:1,RGB:1,AWD:1,ATV:1,UTV:1,SSD:1,HDD:1,RAM:1,DDR4:1,DDR5:1,NFL:1,NBA:1,MLB:1,NHL:1,PSA:1,BGS:1,CGC:1,SGC:1,MPN:1,UPC:1,ISBN:1,ASIN:1,IPHONE:0};
 var JUNK=['wow','l@@k','look','must see','must have','free shipping','fast shipping','free ship','ships fast','ships free','same day shipping','quick ship','no reserve','hot','sale','on sale','cheap','deal','best price','great deal','check it out','awesome','amazing','nice','sexy','beautiful','gorgeous','stunning'];
 var CMP=['not','like','similar to','same as','better than','alternative to','dupe','inspired by','style of','compare to','comparable to','look alike','lookalike','knockoff','replica'];
+var HID=/[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u00AD\u034F\u061C\u115F\u1160\u180B-\u180F\u200B-\u200F\u2028-\u202E\u2060-\u206F\u3164\uFE00-\uFE0F\uFEFF\uFFA0]/g;
 var FITS=['fits','fit for','compatible with','compatible for','works with','for use with'];
 function tc(s){var i=0;return s.replace(/[\p{L}\p{N}'’]+/gu,function(w){var first=i++===0;if(/[A-Z]/.test(w.slice(1))||/\d/.test(w))return w;var l=w.toLowerCase();if(!first&&SMALL[l])return l;return l.charAt(0).toUpperCase()+l.slice(1)})}
 function clean(s){return s.trim().replace(/\s+/g,' ')}
@@ -2033,6 +2046,7 @@ function check(fromBuild){
  if(n>MAX)add('bad','Too long by '+(n-MAX)+' characters. eBay allows 80.');
  else if(n<60)add('warn','Only '+n+' characters. eBay suggests using as many of the 80 as you can, and says titles over 60 characters are more likely to sell. Add a detail buyers search for: size, color, material, model number.');
  else add('ok','Uses '+n+' of 80 characters'+(n<MAX?' ('+(MAX-n)+' left)':'')+'.');
+ var hid=(t.match(HID)||[]).length;if(hid)add('bad','<strong>'+hid+' invisible character'+(hid>1?'s':'')+'</strong> found, probably from a copy and paste. '+(hid>1?'They use':'It uses')+' up your 80. Without '+(hid>1?'them':'it')+' the title is '+(n-hid)+' characters. "Clean up automatically" removes '+(hid>1?'them':'it')+'.');
  if(/\?/.test(t))add('bad','Question mark found. eBay\'s search manipulation policy doesn\'t allow keywords with question marks.');
  var marks=t.match(/[*~!#^_=<>|\[\]{}]|@@|[★☆✔✓♥❤✨🔥➡►•]|\p{Extended_Pictographic}/gu);
  if(marks)add('warn','Special characters or markers: <strong>'+esc([...new Set(marks)].join(' '))+'</strong>. eBay says asterisks and other markers between words can lower your listing in search.');
@@ -2054,7 +2068,7 @@ function check(fromBuild){
  $('checks').innerHTML=li.join('');
 }
 $('clean').onclick=function(){
- var t=$('title').value,removed=[];
+ var t=$('title').value,removed=[],hid=(t.match(HID)||[]).length;t=t.replace(HID,'');
  t=t.replace(/\blike[\s-]+new\b/gi,function(m){return m.replace(/[\s-]+/,'\u0001')});
  JUNK.slice().sort(function(a,b){return b.length-a.length}).forEach(function(p){t=t.replace(rx(p),function(m,a,b){removed.push(b);return a})});
  t=t.replace(/\u0001/g,' ');
@@ -2066,7 +2080,7 @@ $('clean').onclick=function(){
  t=t.replace(/\b[A-Z]{4,}\b/g,function(w){return CAPSOK[w]?w:w.charAt(0)+w.slice(1).toLowerCase()});
  t=t.replace(/\s+/g,' ').replace(/\s*([\-\/])\s*\1+/g,' $1 ').replace(/^[\s\-\/]+|[\s\-\/]+$/g,'').replace(/\s+/g,' ').trim();
  $('title').value=t;check(false);
- $('msg').textContent=removed.length?'Removed: '+[...new Set(removed.map(function(x){return x.toLowerCase()}))].join(' ')+'. Comparison and "fits" words are left for you to review.':'Nothing to remove.';
+ $('msg').textContent=(hid?'Removed '+hid+' invisible character'+(hid>1?'s':'')+'. ':'')+(removed.length?'Removed: '+[...new Set(removed.map(function(x){return x.toLowerCase()}))].join(' ')+'. Comparison and "fits" words are left for you to review.':hid?'':'Nothing to remove.');
 };
 $('copy').onclick=function(){var t=$('title').value;function done(){$('msg').textContent='Title copied.'}
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt('Copy your title:',t)});else prompt('Copy your title:',t)};
@@ -2076,7 +2090,7 @@ build();
 })();
 </script>
 """
-guides["ebay-title-generator"]=("eBay Title Generator: Fill 80 Characters the Way eBay Suggests (Free)", "Free eBay title generator and checker: build a title from brand, model, size and color in eBay's suggested order, fit it into 80 characters and catch ALL CAPS, symbols, question marks and comparisons.", "legal", EBTITLE)
+guides["ebay-title-generator"]=("eBay Title Generator and 80-Character Limit Checker (2026)", "eBay titles can be up to 80 characters in 2026. Build one in eBay's suggested order, count it, and find invisible characters, ALL CAPS and words eBay doesn't allow. Free.", "legal", EBTITLE)
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:
