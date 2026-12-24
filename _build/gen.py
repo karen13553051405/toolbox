@@ -1147,7 +1147,8 @@ $('zip').onclick=async function(){if(!isPro()){location.href='/pricing';return}v
 """
 guides["rename-product-photos"]=("Batch Rename Product Photos with SEO File Names (Free)", "Free batch renamer for product photos: turn IMG_4821.JPG into descriptive SEO file names like blue-ceramic-mug-front.jpg, with alt text suggestions. No quality loss, runs in your browser.", "legal", RENAME)
 SHOPFEE = r"""
-<h1>Shopify fee calculator</h1>
+<h1>Shopify fee calculator (2026)</h1>
+<div class="card"><strong>Quick answer:</strong> with Shopify Payments, a US store pays <strong>2.9% + 30¢</strong> per online card sale on Basic, <strong>2.7% + 30¢</strong> on Grow, <strong>2.5% + 30¢</strong> on Advanced and <strong>2.25% + 30¢</strong> on Plus, on top of the monthly plan. There is <strong>no extra transaction fee</strong> unless you use another payment provider; then Shopify adds 2%, 1%, 0.6% or 0.2%. Example: a $46 order on Basic costs $1.63 in card fees.</div>
 <p class="lead">See what Shopify takes from each order, what you keep after your plan and costs, the price you need to break even, and which plan is cheapest at your sales volume. Rates are for US stores. Nothing you type leaves your browser.</p>
 <div class="card">
 <div class="controls">
@@ -1178,13 +1179,13 @@ SHOPFEE = r"""
 <div class="tablewrap"><table id="cmp"></table></div>
 <h2>Shopify's US rates</h2>
 <div class="tablewrap"><table>
-<tr><th>Plan</th><th>Per month, billed yearly</th><th>Per month, billed monthly</th><th>Online card rate</th><th>Amex / business cards</th><th>Fee if you use another provider</th></tr>
-<tr><td>Basic</td><td>$29</td><td>$39</td><td>2.9% + 30¢</td><td>3.5% + 30¢</td><td>2%</td></tr>
-<tr><td>Grow</td><td>$79</td><td>$105</td><td>2.7% + 30¢</td><td>3.3% + 30¢</td><td>1%</td></tr>
-<tr><td>Advanced</td><td>$299</td><td>$399</td><td>2.5% + 30¢</td><td>3.1% + 30¢</td><td>0.6%</td></tr>
-<tr><td>Plus</td><td colspan="2">From $2,300</td><td>2.25% + 30¢</td><td>2.95% + 30¢</td><td>0.2%</td></tr>
+<tr><th>Plan</th><th>Per month, billed yearly</th><th>Per month, billed monthly</th><th>Online card rate</th><th>Amex / business cards</th><th>In person (POS)</th><th>Fee if you use another provider</th></tr>
+<tr><td>Basic</td><td>$29</td><td>$39</td><td>2.9% + 30¢</td><td>3.5% + 30¢</td><td>2.6% + 10¢</td><td>2%</td></tr>
+<tr><td>Grow</td><td>$79</td><td>$105</td><td>2.7% + 30¢</td><td>3.3% + 30¢</td><td>2.5% + 10¢</td><td>1%</td></tr>
+<tr><td>Advanced</td><td>$299</td><td>$399</td><td>2.5% + 30¢</td><td>3.1% + 30¢</td><td>2.4% + 10¢</td><td>0.6%</td></tr>
+<tr><td>Plus</td><td colspan="2">From $2,300</td><td>2.25% + 30¢</td><td>2.95% + 30¢</td><td>2.3% + 10¢</td><td>0.2%</td></tr>
 </table></div>
-<p>Cards issued outside the US add 1%. If the customer pays in a currency other than US dollars, Shopify Payments adds a 1.5% currency conversion fee.</p>
+<p>Cards issued outside the US add 1%. In-person card payments that are keyed in by hand cost 3.5% + 10¢ (3.4% + 10¢ on Plus). If the customer pays in a currency other than US dollars, Shopify Payments adds a 1.5% currency conversion fee.</p>
 <h2>Things that change the numbers</h2>
 <ul>
 <li><strong>Fees are charged on the whole order.</strong> The card rate applies to everything the customer pays, including shipping and sales tax. Shopify's transaction fee for outside providers uses the same total: products minus discounts, plus tax, plus shipping.</li>
@@ -1193,8 +1194,17 @@ SHOPFEE = r"""
 <li><strong>Upgrading pays for itself only at higher volume.</strong> Grow saves 0.2% on card sales but costs $50 more a month on yearly billing, so it starts to pay off around $25,000 a month in standard card sales (about $33,000 on monthly billing). Advanced needs far more. The table above runs this for your own numbers.</li>
 </ul>
 <h2>What this calculator leaves out</h2>
-<p>In-person (POS) payments, which have lower rates; Shop Pay Installments; manually keyed card payments, which cost more; Shopify Tax fees once a store passes its free sales allowance; chargebacks, refunds and duties; and shipping label discounts. Rates differ outside the United States. Plus pricing depends on your contract.</p>
-<p>Selling on marketplaces too? Try the <a href="/etsy-fee-calculator">Etsy fee calculator</a> or the <a href="/ebay-fee-calculator">eBay fee calculator</a>. Getting photos ready for your store? <a href="/shopify-image-size">See Shopify's image sizes</a> or <a href="/?preset=shopify">resize a batch for Shopify</a>.</p>
+<p>In-person (POS) payments (their rates are in the table above); Shop Pay Installments; manually keyed card payments, which cost more; Shopify Tax fees once a store passes its free sales allowance; chargebacks, refunds and duties; and shipping label discounts. Rates differ outside the United States. Plus pricing depends on your contract.</p>
+<h2>Common questions</h2>
+<h3>How much does Shopify take per sale?</h3>
+<p>Two things: the monthly plan, and a card fee on every order paid through Shopify Payments. On Basic the card fee is 2.9% + 30¢ of the full order total, so a $40 item with $6 shipping ($46) costs $1.63. Shopify itself takes no commission on top when you use Shopify Payments.</p>
+<h3>What are Shopify's transaction fees?</h3>
+<p>"Transaction fee" on Shopify means the extra charge for using a payment provider other than Shopify Payments: 2% on Basic, 1% on Grow, 0.6% on Advanced and 0.2% on Plus, on top of that provider's own fee. Choose "Another payment provider" above to see both together.</p>
+<h3>Is it worth upgrading from Basic to Grow?</h3>
+<p>Only for the lower card rate if you sell a lot: on yearly billing Grow pays off at roughly $25,000 a month in standard card sales. Enter your own orders and price above and the plan table shows which plan costs you least in total.</p>
+<h2>Selling the same products on marketplaces too?</h2>
+<p>Each channel wants different photos: 2048 px squares for Shopify, 2000 px for Etsy and Amazon (with a pure white main image), 1600 px for eBay. <a href="/multi-marketplace-photos">ShopPhoto Kit makes every set from one batch</a>, in your browser. Free for 10 photos at a time; <a href="/pricing">Pro ($19 once)</a> removes the limit and downloads everything as one ZIP sorted by marketplace.</p>
+<p>Compare fees there with the <a href="/etsy-fee-calculator">Etsy fee calculator</a> or the <a href="/ebay-fee-calculator">eBay fee calculator</a>. Getting photos ready for your store? <a href="/shopify-image-size">See Shopify's image sizes</a> or <a href="/?preset=shopify">resize a batch for Shopify</a>.</p>
 <h2>Official sources</h2>
 <ul>
 <li><a href="https://www.shopify.com/pricing" rel="nofollow">Shopify pricing (plans, card rates, transaction fees)</a></li>
@@ -1246,7 +1256,7 @@ calc();
 })();
 </script>
 """
-guides["shopify-fee-calculator"]=("Shopify Fee Calculator (2026): Fees, Profit and Best Plan", "Free Shopify fee calculator for US stores: 2026 card rates by plan, Amex and international cards, third-party transaction fees, profit per order, break-even price and the cheapest plan for your volume.", "legal", SHOPFEE)
+guides["shopify-fee-calculator"]=("Shopify Fee Calculator 2026: Transaction and Card Fees by Plan", "How much Shopify takes per sale in 2026: card rates by plan (2.9% + 30¢ on Basic), Amex and international cards, third-party transaction fees, profit per order, break-even price and the cheapest plan for your volume.", "legal", SHOPFEE)
 HEIC = r"""
 <h1>Convert HEIC to JPG in bulk (free)</h1>
 <p class="lead">Turn a batch of iPhone HEIC photos, or WebP, AVIF and PNG files, into standard JPGs that every marketplace, computer and photo editor can open. Everything runs in your browser; your photos are never uploaded.</p>
