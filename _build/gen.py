@@ -12,7 +12,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/style.css"></head>
 <body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
 <main class="{cls}">"""
-FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/multi-marketplace-photos">All marketplaces at once</a> <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a> <a href="/heic-to-jpg">HEIC to JPG</a> <a href="/product-photo-collage">Collage maker</a> <a href="/etsy-banner-size">Etsy banner maker</a> <a href="/amazon-white-background-checker">White background checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
+FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/multi-marketplace-photos">All marketplaces at once</a> <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-title-generator">Etsy title generator</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a> <a href="/heic-to-jpg">HEIC to JPG</a> <a href="/product-photo-collage">Collage maker</a> <a href="/etsy-banner-size">Etsy banner maker</a> <a href="/amazon-white-background-checker">White background checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
 """
 pages = {
 "activate": ("Activate Pro", "Activate your ShopPhoto Kit Pro license key.", "legal", f"""
@@ -776,7 +776,7 @@ TAGS = r"""
 <li><strong>Use all 13.</strong> Every empty slot is a search you can't be matched to.</li>
 <li><strong>Use phrases, not single words.</strong> Etsy recommends multi-word phrases: "leather dog collar" can match more specific searches than "collar".</li>
 <li><strong>Make each tag different.</strong> Thirteen variations of the same phrase add little. Cover the item, material, style, occasion and who it's for.</li>
-<li><strong>Match your title.</strong> Put your two or three strongest phrases in both your title and your tags. <a href="/listing-title-checker">Check your title length here</a>.</li>
+<li><strong>Match your title.</strong> Put your two or three strongest phrases in both your title and your tags. <a href="/etsy-title-generator">Build and check your Etsy title here</a>.</li>
 </ul>
 <p>Good tags bring shoppers to your listing; good photos make them click. <a href="/etsy-thumbnail-crop">Preview your Etsy thumbnail</a> or <a href="/?preset=etsy">resize a batch for Etsy</a>.</p>
 <h2>Official sources</h2>
@@ -806,6 +806,7 @@ function run(){
  var left=13-valid.length;
  document.getElementById('sum').textContent=raw.length?valid.length+' of 13 tag slots filled with valid tags.'+(left>0?' You have '+left+' slot'+(left>1?'s':'')+' left.':''):'';
 }
+try{var q=new URLSearchParams(location.search).get('tags');if(q)document.getElementById('tags').value=q}catch(e){}
 document.getElementById('tags').addEventListener('input',run);run();
 document.getElementById('copy').onclick=function(){var t=valid.join(', ');function done(){document.getElementById('copied').textContent='Copied '+valid.length+' tag(s).'}
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt('Copy your tags:',t)});else prompt('Copy your tags:',t)};
@@ -1753,6 +1754,163 @@ $('csv').onclick=function(){var h=[['file','pixels','format','background_pure_wh
 </script>
 """
 guides["amazon-white-background-checker"]=("Amazon White Background Checker (RGB 255 Test)", "Free checker: is your Amazon main image background pure white (255, 255, 255)? See off-white pixels highlighted, how much of the frame the product fills and if it touches the edge. No upload.", "legal", WBCHECK)
+ETITLE = r"""
+<h1>Etsy title generator</h1>
+<p class="lead">Build a clear Etsy listing title from your item and its key details, following Etsy's own 2025 advice: name the item first, keep it under about 15 words, no repeated words, no "perfect" or "free shipping". Or paste a title you already have to check it. Free, no AI, nothing you type leaves your browser.</p>
+<div class="card">
+<h2 style="margin-top:0">1. Describe your item</h2>
+<label for="item">What is it? Use the words a shopper would search for</label>
+<input id="item" type="text" value="Personalized Leather Dog Collar" autocomplete="off">
+<label for="details">Most important details, in order of importance (one per line or separated by commas): material, color, size, key feature</label>
+<textarea id="details" rows="3" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit">Brass Name Plate
+Adjustable, Small to XL</textarea>
+<label for="occ">Occasion or recipient (optional)</label>
+<input id="occ" type="text" value="Gift for Dog Lovers" autocomplete="off">
+<label style="font-weight:normal"><input id="ess" type="checkbox"> This occasion is essential to what the item is (e.g. a Christmas ornament, a wedding guest book)</label>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<div><label for="sep">Separate parts with</label><select id="sep"><option value=", ">commas</option><option value=" - ">dashes</option><option value=" | ">vertical bars</option></select></div>
+<div><label for="case">Capitalization</label><select id="case"><option value="title">Title Case</option><option value="keep">Keep as typed</option></select></div>
+</div>
+<h2>2. Your title</h2>
+<label for="title">Edit it here, or paste an existing title to check it</label>
+<textarea id="title" rows="3" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit"></textarea>
+<p class="note" id="count"></p>
+<p id="first" class="note"></p>
+<ul id="checks" style="padding-left:20px"></ul>
+<p><button id="copy" class="btn" type="button">Copy title</button> <button id="clean" class="btn secondary" type="button">Clean up automatically</button> <span class="note" id="msg"></span></p>
+<div id="tagbox" style="display:none"><h2>3. Put the rest in your tags</h2><p class="note">Etsy suggests short titles, so use your 13 tags for the details, synonyms and occasions that didn't make the title. Ideas from what you typed:</p><p id="tagideas"></p><p><a class="btn secondary" id="tagslink" href="/etsy-tag-checker">Check these as Etsy tags</a></p></div>
+</div>
+
+<h2>What Etsy recommends for listing titles</h2>
+<p>In its 2025 Seller Handbook article on well-crafted listings, Etsy gives this advice for titles:</p>
+<ul>
+<li><strong>Keep it short.</strong> Etsy suggests using fewer than 15 words, and says your title should be "short and easy to read".</li>
+<li><strong>Name the item clearly</strong>, like "mug" or "dress", and put the most important traits upfront: color, material and size.</li>
+<li><strong>Lead with your best words.</strong> Shoppers only see the first few words of a title in search results, especially on mobile.</li>
+<li><strong>Occasions and recipients only if essential.</strong> Add holidays, occasions or "gift for…" only when they're part of what the item is. Otherwise, use tags.</li>
+<li><strong>Move subjective words to the description.</strong> Words like "perfect" or "beautiful" don't describe the item.</li>
+<li><strong>Don't repeat words</strong>, and don't add price, shipping or sale information.</li>
+</ul>
+<p>Etsy's Keywords 101 article adds that where a phrase sits in your title doesn't change its ranking, but long keyword lists can confuse shoppers. So put the words that best describe the item first for the shopper, not for the algorithm.</p>
+
+<h2>Etsy's technical title rules</h2>
+<table>
+<tr><th>Rule</th><th>Limit</th></tr>
+<tr><td>Length</td><td>Up to 140 characters</td></tr>
+<tr><td>Allowed characters</td><td>Letters, numbers, punctuation, maths symbols, spaces, ™ © ®. Emoji and symbols such as $ ^ ` are rejected.</td></tr>
+<tr><td>% : &amp; +</td><td>Each can be used only once</td></tr>
+</table>
+<p>The character rules come from Etsy's Open API listing reference, which states the same validation the listing form uses. The generator above checks all of them.</p>
+
+<h2>Example: before and after</h2>
+<table>
+<tr><th></th><th>Title</th></tr>
+<tr><td>Before</td><td>Beautiful Personalized Dog Collar, Personalized Leather Dog Collar, Perfect Gift for Dog Lovers, Custom Dog Collar, FREE SHIPPING</td></tr>
+<tr><td>After</td><td>Personalized Leather Dog Collar, Brass Name Plate, Adjustable, Small to XL</td></tr>
+</table>
+<p>The "after" title names the item in the first four words, drops the repeats, the subjective words and the shipping note, and adds the details a shopper compares: material, name plate, sizes. "Gift for dog lovers" and "custom dog collar" move to the tags.</p>
+
+<h2>Questions</h2>
+<p><strong>Is this an AI title generator?</strong> No. It puts your own words in the order Etsy recommends and checks them against Etsy's rules. You know your product better than any tool, so the words stay yours.</p>
+<p><strong>Should I use all 140 characters?</strong> No. Etsy now recommends short, readable titles of under about 15 words. Put extra keywords in your 13 tags. <a href="/etsy-tag-checker">Check your tags here</a>.</p>
+<p><strong>Does Title Case matter?</strong> Etsy has no rule on it. Title Case is easy to scan, but avoid writing words in ALL CAPS.</p>
+<p><strong>Selling on other marketplaces too?</strong> Amazon (75 characters for most categories since July 2026) and eBay (80) have shorter limits. <a href="/listing-title-checker">Check one title against every marketplace</a>.</p>
+<p>A good title gets you found; your first photo gets the click. <a href="/etsy-thumbnail-crop">Preview your Etsy thumbnail crop</a> or <a href="/multi-marketplace-photos">resize your photos for Etsy and every other marketplace at once</a>.</p>
+
+<h2>Official sources</h2>
+<ul>
+<li><a href="https://www.etsy.com/seller-handbook/article/1347574487014" rel="nofollow">Etsy Seller Handbook: The Anatomy of a Well-Crafted Etsy Listing (Aug 2025)</a></li>
+<li><a href="https://www.etsy.com/seller-handbook/article/keywords-101-everything-you-need-to-know/382774281517" rel="nofollow">Etsy Seller Handbook: Keywords 101 (Aug 2025)</a></li>
+<li><a href="https://developers.etsy.com/documentation/reference/#operation/createDraftListing" rel="nofollow">Etsy Open API v3: createDraftListing, title field</a></li>
+</ul>
+<p class="note">Rules last checked December 2026.</p>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var SMALL={a:1,an:1,and:1,or:1,for:1,with:1,of:1,the:1,in:1,on:1,to:1,at:1,by:1,from:1,nor:1,but:1};
+var UNIT={oz:1,ml:1,cm:1,mm:1,kg:1,g:1,lb:1,lbs:1,ft:1};
+var STOP={a:1,an:1,and:1,or:1,for:1,with:1,of:1,the:1,in:1,on:1,to:1,at:1,by:1,from:1,set:0,x:1};
+var SUBJ=['perfect','beautiful','best','cute','amazing','unique','stunning','gorgeous','lovely','adorable','awesome','great','nice','pretty','wonderful','fabulous','exquisite','high quality','top quality','must have','must-have','trendy','incredible','fantastic','super cute'];
+var PRICE=['free shipping','fast shipping','ships fast','ships free','quick shipping','same day shipping','on sale','sale','discount','cheap','clearance','bogo','best price','% off','percent off','deal'];
+var OCC=["gift for her","gift for him","gift for mom","gift for dad","gifts for her","gifts for him","for her","for him","for mom","for dad","for women","for men","gift","gifts","christmas","xmas","birthday","wedding","anniversary","valentine","valentines","valentine's","mother's day","mothers day","father's day","fathers day","easter","halloween","graduation","bridesmaid"];
+var BAD=/[^\p{L}\p{Nd}\p{P}\p{Sm}\p{Zs}™©®]/gu;
+function tc(s){var i=0;return s.replace(/[\p{L}\p{N}'’]+/gu,function(w){var first=i++===0;if(/[A-Z]/.test(w.slice(1))||/\d/.test(w))return w;var l=w.toLowerCase();if(!first&&(SMALL[l]||UNIT[l]))return l;return l.charAt(0).toUpperCase()+l.slice(1)})}
+function parts(){return $('details').value.split(/[,\n]+/).map(function(s){return s.trim().replace(/\s+/g,' ')}).filter(Boolean)}
+function rx(p){return new RegExp('(^|[^\\p{L}\\p{N}])('+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?=$|[^\\p{L}\\p{N}])','giu')}
+function find(t,list){var out=[];list.forEach(function(p){if(rx(p).test(t)&&!out.some(function(o){return o.indexOf(p)>=0}))out.push(p)});return out}
+function norm(w){w=w.toLowerCase().replace(/['’]s$/,'');if(w.length>3&&/[^s]s$/.test(w))w=w.slice(0,-1);return w}
+function words(t){return (t.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu)||[])}
+var manual=false;
+function build(){
+ var item=$('item').value.trim().replace(/\s+/g,' '),ps=parts(),occ=$('occ').value.trim().replace(/\s+/g,' ');
+ var all=(item?[item]:[]).concat(ps);if(occ&&$('ess').checked)all.push(occ);
+ var t=all.join($('sep').value);if($('case').value==='title')t=tc(t);
+ $('title').value=t;manual=false;$('msg').textContent='';check();
+}
+function tagIdeas(){
+ var ids=[],seen={};function add(s){s=s.toLowerCase().replace(/[^\p{L}\p{N} '’\-]/gu,'').replace(/\s+/g,' ').trim();if(s&&[...s].length<=20&&!seen[s]){seen[s]=1;ids.push(s)}}
+ add($('item').value);parts().forEach(add);var o=$('occ').value;if(o)add(o);
+ var w=words($('item').value);if(w.length>=3)add(w.slice(-2).join(' '));if(w.length>=3)add(w.slice(-3).join(' '));
+ return ids.slice(0,13);
+}
+function check(){
+ var t=$('title').value,n=[...t].length,W=words(t),li=[];
+ function add(level,html){li.push('<li style="color:'+(level==='bad'?'#b42318':level==='warn'?'#b54708':'var(--accent)')+'">'+(level==='bad'?'✗ ':level==='warn'?'! ':'✓ ')+html+'</li>')}
+ $('count').innerHTML='<strong>'+n+'</strong> / 140 characters · <strong>'+W.length+'</strong> words';
+ $('first').innerHTML=W.length?'Shoppers see the first few words first: <strong>'+esc(W.slice(0,5).join(' '))+'</strong>'+(W.length>5?' …':''):'';
+ if(!t.trim()){$('checks').innerHTML='';$('tagbox').style.display='none';return}
+ if(n>140)add('bad','Too long by '+(n-140)+' characters. Etsy allows 140.');else add('ok','Within Etsy\'s 140-character limit.');
+ if(W.length>=15)add('warn','Etsy suggests fewer than 15 words. You have '+W.length+'. Move extra keywords to your tags.');else add('ok','Under 15 words, as Etsy suggests.');
+ var bad=t.match(BAD);if(bad){var u=[...new Set(bad)];add('bad','Etsy rejects these characters: '+esc(u.join(' '))+' (emoji and symbols such as $ ^ ` aren\'t allowed).')}
+ ['%',':','&','+'].forEach(function(c){var k=t.split(c).length-1;if(k>1)add('bad','"'+esc(c)+'" appears '+k+' times. Etsy allows each of % : &amp; + only once.')});
+ var cnt={},rep=[];W.forEach(function(w){var k=norm(w);if(STOP[k]||/^\d+$/.test(k))return;cnt[k]=(cnt[k]||0)+1;if(cnt[k]===2)rep.push(w.toLowerCase())});
+ if(rep.length)add('warn','Repeated words: <strong>'+esc(rep.join(', '))+'</strong>. Etsy suggests not repeating words; one mention is enough for search.');else add('ok','No repeated words.');
+ var s=find(t,SUBJ);if(s.length)add('warn','Subjective words: <strong>'+esc(s.join(', '))+'</strong>. Etsy suggests moving these to the description.');
+ var p=find(t,PRICE);if(p.length)add('warn','Price, shipping or sale words: <strong>'+esc(p.join(', '))+'</strong>. Etsy says titles don\'t need this information.');
+ var o=$('ess').checked?[]:find(t,OCC);if(o.length)add('warn','Occasion or recipient words: <strong>'+esc(o.join(', '))+'</strong>. Keep them only if they\'re essential to what the item is; otherwise use tags.');
+ var caps=W.filter(function(w){return w.length>=4&&/^[A-Z]+$/.test(w)});if(caps.length)add('warn','Words in ALL CAPS: <strong>'+esc(caps.join(', '))+'</strong>. Normal case is easier to read.');
+ var item=$('item').value.trim().toLowerCase();
+ if(item){var at=t.toLowerCase().indexOf(item);var lead=W.slice(0,6).join(' ').toLowerCase();
+  if(at<0){var iw=words(item).map(norm);var hit=iw.filter(function(x){return W.slice(0,6).map(norm).indexOf(x)>=0}).length;if(hit<Math.min(2,iw.length))add('warn','Your item name ("'+esc($('item').value.trim())+'") isn\'t near the start. Etsy suggests naming the item clearly, up front.')}
+  else if(words(t.slice(0,at)).length>3)add('warn','Your item name starts at word '+(words(t.slice(0,at)).length+1)+'. Move it to the start, where shoppers look first.');
+  else add('ok','The item is named at the start.');}
+ if(/\s{2,}|^\s|\s$/.test(t)||/([,|\-])\s*\1/.test(t))add('warn','Extra spaces or doubled separators. "Clean up" fixes these.');
+ $('checks').innerHTML=li.join('');
+ var ids=tagIdeas();$('tagbox').style.display=ids.length?'':'none';
+ $('tagideas').innerHTML=ids.map(function(x){return '<code style="display:inline-block;margin:2px 4px 2px 0;padding:2px 6px;border:1px solid var(--line);border-radius:6px">'+esc(x)+'</code>'}).join('');
+ $('tagslink').href='/etsy-tag-checker?tags='+encodeURIComponent(ids.join(', '));
+}
+function tidy(t){
+ t=t.replace(/\s+/g,' ');
+ for(var i=0;i<4;i++)t=t.replace(/\s*([,|])\s*(?:[,|\-–]\s*)+/g,'$1 ').replace(/\s+-\s+(?:[,|\-–]\s*)+/g,' - ');
+ t=t.replace(/\s+,/g,',').replace(/,(?=\S)/g,', ').replace(/^[\s,|\-–]+|[\s,|\-–]+$/g,'').replace(/\s+/g,' ');
+ return t.trim();
+}
+$('clean').onclick=function(){
+ var t=$('title').value,removed=[];
+ SUBJ.concat(PRICE).sort(function(a,b){return b.length-a.length}).forEach(function(p){t=t.replace(rx(p),function(m,a,b){removed.push(b);return a})});
+ t=t.replace(BAD,function(c){removed.push(c);return ''});
+ var segs=t.split(/(\s*[,|]\s*|\s+[-–]\s+)/).filter(function(x,j){return j%2===0}),sets=segs.map(function(seg){return words(seg).map(norm).filter(function(k){return !STOP[k]&&!/^\d+$/.test(k)})}),kept=[];
+ segs.forEach(function(seg,i){var si=sets[i];var dup=si.length&&sets.some(function(sj,j){return j!==i&&sj.length&&si.every(function(k){return sj.indexOf(k)>=0})&&(sj.length>si.length||j<i)});
+  if(dup)removed.push(seg.trim());else kept.push(seg.trim())});
+ var sep=(t.match(/\s*([,|]|\s[-–]\s)\s*/)||[', '])[0].trim();sep=sep===','?', ':' '+sep+' ';
+ t=tidy(kept.filter(Boolean).join(sep));
+ ['%',':','&','+'].forEach(function(c){var k=0;t=t.split(c).map(function(seg,i){return seg}).reduce(function(a,seg,i){if(i===0)return seg;k++;return a+(k===1?c:(c==='&'||c==='+'?' and ':' '))+seg},'')});
+ t=tidy(t);
+ $('title').value=t;manual=true;check();
+ var left=/Repeated words/.test($('checks').textContent);
+ $('msg').textContent=(removed.length?'Removed: '+[...new Set(removed.map(function(x){return x.toLowerCase()}))].join(', ')+'.':'Nothing to remove.')+(left?' Some words still repeat inside other phrases: reword those yourself.':'');
+};
+$('copy').onclick=function(){var t=$('title').value;function done(){$('msg').textContent='Title copied.'}
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt('Copy your title:',t)});else prompt('Copy your title:',t)};
+['item','details','occ','ess','sep','case'].forEach(function(id){$(id).addEventListener('input',build);$(id).addEventListener('change',build)});
+$('title').addEventListener('input',function(){manual=true;$('msg').textContent='';check()});
+build();
+})();
+</script>
+"""
+guides["etsy-title-generator"]=("Etsy Title Generator: Build a Title Etsy Recommends (Free)", "Free Etsy title generator and checker: build a short listing title from your item and key details, then check it against Etsy's 140-character limit, character rules and 2025 title advice.", "legal", ETITLE)
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:
