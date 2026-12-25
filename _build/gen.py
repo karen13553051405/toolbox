@@ -12,7 +12,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="/style.css"><script src="/offer.js?v=3" defer></script></head>
 <body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
 <main class="{cls}">"""
-FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/affiliates">Affiliates</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-unedited-photo">Etsy unedited photo checker</a> <a href="/multi-marketplace-photos">All marketplaces at once</a> <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-title-generator">Etsy title generator</a> <a href="/ebay-title-generator">eBay title generator</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a> <a href="/heic-to-jpg">HEIC to JPG</a> <a href="/product-photo-collage">Collage maker</a> <a href="/etsy-banner-size">Etsy banner maker</a> <a href="/amazon-white-background-checker">White background checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
+FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/affiliates">Affiliates</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/browser-extension">Browser extension</a> <a href="/etsy-unedited-photo">Etsy unedited photo checker</a> <a href="/multi-marketplace-photos">All marketplaces at once</a> <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-title-generator">Etsy title generator</a> <a href="/ebay-title-generator">eBay title generator</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a> <a href="/heic-to-jpg">HEIC to JPG</a> <a href="/product-photo-collage">Collage maker</a> <a href="/etsy-banner-size">Etsy banner maker</a> <a href="/amazon-white-background-checker">White background checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
 """
 pages = {
 "activate": ("Activate Pro", "Activate your ShopPhoto Kit Pro license key.", "legal", f"""
@@ -1431,6 +1431,7 @@ MULTI = r"""
 <li><strong>It doesn't remove backgrounds.</strong> Amazon's main image needs a pure white background behind the product, not only at the edges. If yours is slightly grey, run it through the <a href="/square-white-background">white background tool</a>.</li>
 <li><strong>It can't add detail to small photos.</strong> A 900 px photo will reach 2,000 px but look soft. The tool names the photos this affects so you can reshoot or leave them out.</li>
 </ul>
+<p>Use Microsoft Edge? The free <a href="/browser-extension">browser extension</a> does batches of up to 10 and checks your title length while you write the listing.</p>
 <h2>Listing the same product in several places</h2>
 <ol>
 <li>Pick your best photos and put the main one first, so the numbers in the file names match your listing order.</li>
@@ -2530,6 +2531,26 @@ def loc_page(l):
      f'<h2>{t["faq"]}</h2>\n'+"\n".join(f"<p><strong>{a}</strong> {b}</p>" for a,b in t["q"])+
      f'\n<p class="note">{t["src"]} '+", ".join(f'<a href="/{s}">{n}</a>' for s,n,_,_ in rows)+f'. {t["heic"]} <a href="/vendor/LICENSES.txt">{t["lic"]}</a>.</p>\n'+act+"\n"+js)
 for _l in _T: guides[_l]=(_T[_l]["title"],_T[_l]["desc"],"legal",loc_page(_l))
+# ---- Browser extension page. Add Firefox here once addons.mozilla.org lists it.
+guides["browser-extension"]=("Browser Extension for Marketplace Sellers", "Free Microsoft Edge extension: check title length and Etsy tags, estimate Etsy fees and resize listing photos without leaving your browser.", "legal", """
+<h1>Check titles, tags and photos without leaving your listing</h1>
+<p class="lead">The free ShopPhoto Kit extension puts the checks you repeat for every listing behind one toolbar button.</p>
+<p><a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/alhlgoeeoegccnekpdaecdpcfdpbogac">Get it for Microsoft Edge</a></p>
+<p class="note">Works in Microsoft Edge on a computer. A Firefox version is waiting for Mozilla's review.</p>
+<p><img src="/extension.webp" width="1280" height="800" alt="The extension popup showing title length for Amazon, eBay and Etsy, an Etsy tag check and a fee estimate" style="width:100%;height:auto;border-radius:10px"></p>
+<h2>What it does</h2>
+<ul>
+<li><strong>Title length:</strong> characters left for Amazon (75 in most categories), eBay (80) and Etsy (140) as you type. It also finds hidden characters that use up space.</li>
+<li><strong>Etsy tags:</strong> counts them, flags any over 20 characters and points out repeats.</li>
+<li><strong>Etsy fees:</strong> enter price, shipping and costs to see what a US shop keeps.</li>
+<li><strong>Photos:</strong> up to 10 at a time, sized for Etsy, Amazon, Shopify, eBay and Instagram.</li>
+</ul>
+<h2>What it asks for</h2>
+<p>Nothing. It requests no permissions, needs no account and sends no data. Photos stay on your device. The title, tags and prices you type are saved only in your browser so they're there next time. See the <a href="/privacy">privacy policy</a>.</p>
+<h2>When to use the website instead</h2>
+<p>The extension doesn't open iPhone HEIC photos and has no ZIP download. For those, or for more than 10 photos at once, use the <a href="/multi-marketplace-photos">all-marketplaces tool</a>. HEIC works there for free; larger batches and the ZIP are part of <a href="/pricing">Pro</a>.</p>
+<p class="note">The interface is available in English, German, French, Spanish and Chinese. ShopPhoto Kit is independent and not affiliated with Etsy, Amazon, Shopify, eBay or Microsoft.</p>
+""")
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:
