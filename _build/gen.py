@@ -1,4 +1,4 @@
-import sys, os
+import sys, os, re
 root = sys.argv[1]
 EMAIL = "13553051405@163.com"
 HEAD = """<!doctype html>
@@ -1390,7 +1390,7 @@ $('zip').onclick=async function(){var z=new JSZip();outputs.forEach(function(o){
 guides["heic-to-jpg"]=("Bulk HEIC to JPG Converter (No Upload, Full Quality)", "Convert iPhone HEIC photos to JPG in bulk, in your browser. No upload, no install, no watermark, original size kept. Free for 50 photos at a time, with ZIP download.", "legal", HEIC)
 MULTI = r"""
 <h1>Resize one batch of photos for every marketplace</h1>
-<p class="lead">Sell the same product on Etsy, Amazon, Shopify and eBay? Drop your photos in once and get a correctly sized set for each, sorted into folders. iPhone HEIC photos work too. Everything runs in your browser; your photos are never uploaded.</p>
+<p class="lead">Sell the same product on Etsy, Amazon, Shopify and eBay? Drop your photos in once and get a correctly sized set for each, sorted into folders. iPhone HEIC photos work too. Everything runs in your browser; your photos are never uploaded. <a href="/zh" lang="zh">中文</a></p>
 <div class="card">
 <div id="drop" class="drop" tabindex="0" role="button">Drop product photos here or click to choose (JPG, PNG, WebP, HEIC)</div>
 <input id="file" type="file" accept="image/*,.heic,.heif" multiple hidden>
@@ -2349,10 +2349,94 @@ AFFIL = r"""
 <p>Questions, or need a screenshot or a Pro key to test? Email <a href="mailto:13553051405@163.com">13553051405@163.com</a>.</p>
 """
 guides["affiliates"]=("Affiliate Program: Earn 40%", "Join the ShopPhoto Kit affiliate program and earn 40% of every Pro sale you refer. For blogs, newsletters and channels that help online sellers.", "legal", AFFIL)
+# ---- Chinese page: tool, price, purchase and activation on one page. Reuses the MULTI script with translated strings.
+ZH_JS = MULTI[MULTI.index("<style>.mk{"):]
+for _a,_b in [
+ ("' photo(s) selected.'","' 张照片已选。'"),
+ ("' The free version processes the first '+FREE_LIMIT+'. <a href=\"/pricing\">Go Pro</a> for unlimited.'","' 免费版处理前 '+FREE_LIMIT+' 张，<a href=\"#pro\">Pro 版</a>不限张数。'"),
+ ("'Could not load the HEIC decoder. Check your connection and try again.'","'HEIC 解码组件没加载出来，请检查网络后重试'"),
+ ("'this file could not be opened'","'文件打不开'"),
+ ("'this HEIC file could not be decoded'","'这个 HEIC 文件无法解码'"),
+ ("'Working on photo '+(n+1)+' of '+batch.length+(isHeic(f)?' (HEIC can take a few seconds)':'')+'…'","'正在处理第 '+(n+1)+' / '+batch.length+' 张'+(isHeic(f)?'（HEIC 要多等几秒）':'')+'…'"),
+ ("'Download '+f.name+' for '+LABEL[ks[j]]","'下载 '+f.name+' 的 '+LABEL[ks[j]]+' 版'"),
+ ("'Done: '+ok+' photo(s) × '+ks.length+' marketplace(s) = '+outputs.length+' files.'","'完成：'+ok+' 张照片 × '+ks.length+' 个平台 = '+outputs.length+' 个文件。'"),
+ ("' Download them all as one ZIP, or pick single files below.'","'可以打包下载，也可以在下面单张下载。'"),
+ ("' Download each one below, or <a href=\"/pricing\">go Pro</a> to get every folder in one ZIP.'","'可以在下面逐张下载；<a href=\"#pro\">Pro 版</a>可以一次打包，按平台分好文件夹。'"),
+ ("'Skipped: '+bad.join('; ')+'.'","'已跳过：'+bad.join('；')+'。'"),
+ ("'Enlarged for at least one marketplace, so check sharpness: '+soft.join(', ')+'.'","'原图偏小、被放大过，请检查清晰度：'+soft.join('、')+'。'"),
+ ("'Still over 1 MB for Etsy: '+over.join(', ')+'.'","'Etsy 版仍超过 1 MB：'+over.join('、')+'。'"),
+ ("location.href='/pricing';return","document.getElementById('pro').scrollIntoView({behavior:'smooth'});return"),
+ ("'Building the ZIP…'","'正在打包…'"),
+ ("'ZIP ready: '+outputs.length+' files, '+kb(b.size)+'.'","'已打包：'+outputs.length+' 个文件，'+kb(b.size)+'。'"),
+]:
+    assert ZH_JS.count(_a)==1, _a
+    ZH_JS = ZH_JS.replace(_a,_b)
+ZH = r"""
+<h1>一批商品图，一次做好四个平台的尺寸</h1>
+<p class="lead">同一款产品在亚马逊、Etsy、Shopify、eBay 都卖？照片拖进来一次，每个平台各得一套尺寸合适的图，按文件夹分好。图片只在你的浏览器里处理，不会上传。</p>
+<div class="card">
+<div id="drop" class="drop" tabindex="0" role="button">把商品图拖到这里，或点击选择（JPG、PNG、WebP、HEIC）</div>
+<input id="file" type="file" accept="image/*,.heic,.heif" multiple hidden>
+<fieldset style="border:0;padding:0;margin:18px 0 0"><legend class="note" style="padding:0">要做哪些平台</legend>
+<div class="mk" id="mk">
+<label><input type="checkbox" value="amazon" checked> <span><strong>亚马逊</strong><br>2000×2000，白色补边</span></label>
+<label><input type="checkbox" value="etsy" checked> <span><strong>Etsy</strong><br>2000×2000，1 MB 以内</span></label>
+<label><input type="checkbox" value="shopify" checked> <span><strong>Shopify</strong><br>2048×2048</span></label>
+<label><input type="checkbox" value="ebay" checked> <span><strong>eBay</strong><br>长边 1600，不补边</span></label>
+<label><input type="checkbox" value="instagram"> <span><strong>Instagram</strong><br>1080×1350 竖图</span></label>
+</div></fieldset>
+<div class="controls">
+<div><label for="mode">照片不是正方形时</label><select id="mode"><option value="pad">保留整张，四周补边</option><option value="cover">填满画面，裁掉边缘</option></select></div>
+<div><label for="shape">Etsy 图片形状</label><select id="shape"><option value="sq">正方形 2000×2000</option><option value="land">横图 4:3，2668×2000</option></select></div>
+<div><label for="bg">补边颜色（亚马逊固定白色）</label><select id="bg"><option value="#ffffff">白色</option><option value="#f5f5f5">浅灰</option><option value="#000000">黑色</option></select></div>
+<div><label for="base">文件名（可不填，建议英文）</label><input id="base" type="text" maxlength="60" placeholder="例如 blue ceramic mug"></div>
+</div>
+<p><button id="run" class="btn" disabled>生成全部尺寸</button> <button id="zip" class="btn secondary" disabled>打包下载（Pro）</button></p>
+<p id="status" class="note" aria-live="polite"></p>
+<p id="warns" class="note warn"></p>
+<div id="res"></div>
+</div>
+<p class="note">免费版每批 10 张，逐张下载，不用注册，没有水印。</p>
+<p><img src="/sample-sets.webp" width="1600" height="640" alt="一张商品图生成 Etsy、亚马逊、Shopify、eBay 四个文件夹" style="width:100%;height:auto;border-radius:10px"></p>
+<p class="note">示意图：每张照片都会得到这样一套。</p>
+<h2 id="pro">Pro 版</h2>
+<div class="card"><div class="price" id="price">$19 <span class="note" style="font-weight:400">一次买断，不是订阅</span></div>
+<ul><li>每批张数不限，整个款式一次做完</li><li>打包成一个 ZIP，按平台分好文件夹</li><li>全站工具通用：压缩、水印、白底、改文件名、HEIC 转 JPG，包括以后新增的</li></ul>
+<p><a class="btn" id="buy" href="https://www.creem.io/product/prod_6rYt5t8qH9je714pVt8z6k">购买 Pro – $19</a></p>
+<p><strong>14 天内不满意可以退款。</strong>发邮件到 <a href="mailto:13553051405@163.com">13553051405@163.com</a> 即可，中文沟通，见<a href="/refund">退款政策</a>。</p>
+<p class="note">付款由海外收款平台 Creem 处理，支持支付宝和国际信用卡，具体以付款页显示的为准。账单地址的国家选 China。付款页上的商家名 chuangjiyuan 就是我们。付款后页面会直接显示激活码，同时发到你的邮箱。</p></div>
+<h2 id="activate">激活 Pro</h2>
+<div class="card"><label for="key">把激活码粘贴到这里</label><input id="key" type="text" autocomplete="off" placeholder="XXXXX-XXXXX-XXXXX-XXXXX">
+<p><button id="go" class="btn">激活</button></p><p id="msg" class="note" aria-live="polite"></p></div>
+<h2>常见问题</h2>
+<p><strong>会帮我抠图、换白底吗？</strong> 不会抠图。亚马逊主图要求产品背后也是纯白，本页只保证补的边是纯白。底色只是略灰的，可以先用<a href="/square-white-background">白底工具</a>（英文页面）处理。</p>
+<p><strong>原图很小怎么办？</strong> 尺寸能放大，但细节补不出来。被放大的照片会单独列出来，方便你决定要不要重拍。</p>
+<p><strong>图片会泄露吗？</strong> 图片不离开你的电脑，我们看不到也不保存。</p>
+<p><strong>换电脑或浏览器怎么办？</strong> Pro 在你输入激活码的那个浏览器里生效。要换设备，发邮件给我们处理。</p>
+<p class="note">尺寸规则核对于 2026 年 12 月，来源见各平台指南（英文）：<a href="/amazon-image-requirements">亚马逊</a>、<a href="/etsy-image-size">Etsy</a>、<a href="/shopify-image-size">Shopify</a>、<a href="/ebay-photo-size">eBay</a>。HEIC 解码使用 heic-to 和 libheif（LGPL-3.0），见<a href="/vendor/LICENSES.txt">许可说明</a>。</p>
+<script>
+(function(){var P='prod_6rYt5t8qH9je714pVt8z6k',m=function(t){document.getElementById('msg').textContent=t};
+try{if(localStorage.getItem('spk_pro')==='1')m('这个浏览器已经激活 Pro。')}catch(e){}
+document.getElementById('go').onclick=async function(){var k=document.getElementById('key').value.trim();if(!k)return m('请先粘贴激活码。');m('正在验证…');
+try{var r=await fetch('https://api.creem.io/v1/client/licenses/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:k,instance_name:'browser-'+Math.random().toString(36).slice(2,10)})});
+if(r.status===404)return m('没有找到这个激活码，请检查后重试。');if(!r.ok)return m('暂时无法验证（错误 '+r.status+'），请一分钟后再试。');
+var d=await r.json();if(d.product_id!==P||d.status!=='active')return m('这个激活码不是有效的 ShopPhoto Kit Pro 激活码。');
+localStorage.setItem('spk_pro','1');localStorage.setItem('spk_key',k);if(d.instance&&d.instance.id)localStorage.setItem('spk_instance',d.instance.id);
+m('Pro 已激活，正在刷新页面…');setTimeout(function(){location.hash='';location.reload()},1200)}catch(e){m('连不上验证服务器，请检查网络后重试。')}}})();
+</script>
+""" + ZH_JS
+guides["zh"]=("跨境卖家商品图批量改尺寸：亚马逊、Etsy、Shopify、eBay", "商品图拖进来一次，自动生成亚马逊、Etsy、Shopify、eBay 各平台尺寸，按文件夹分好。浏览器内处理，图片不上传，免费试用，不用注册。", "legal", ZH)
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:
-        f.write(HEAD.format(title=title, desc=desc, cls=cls, slug=slug) + body + FOOT)
+        h, t = HEAD.format(title=title, desc=desc, cls=cls, slug=slug), FOOT
+        alt = '<link rel="alternate" hreflang="en" href="https://shopphotokit.net/multi-marketplace-photos"><link rel="alternate" hreflang="zh" href="https://shopphotokit.net/zh">'
+        if slug in ("zh", "multi-marketplace-photos"): h = h.replace("</head>", alt + "</head>")
+        if slug == "zh":
+            h = h.replace('lang="en"', 'lang="zh-CN"')
+            h = re.sub(r"<nav>.*?</nav>", '<nav><a href="#pro">价格</a><a href="#activate">激活</a><a href="/multi-marketplace-photos">English</a></nav>', h)
+            t = '</main><footer class="site"><div><a href="/terms">服务条款</a><a href="/privacy">隐私政策</a><a href="/refund">退款政策</a><a href="/">全部工具（英文）</a><a href="mailto:' + EMAIL + '">联系我们</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>\n'
+        f.write(h + body + t)
 import datetime, re, subprocess
 # lastmod: keep the committed date unless the page itself changed (header/footer edits don't count).
 # Works in shallow clones, where git history isn't available.
