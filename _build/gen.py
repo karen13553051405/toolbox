@@ -9,7 +9,7 @@ HEAD = """<!doctype html>
 <meta property="og:title" content="{title} – ShopPhoto Kit"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://shopphotokit.net/{slug}"><meta property="og:image" content="https://shopphotokit.net/og.png">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1f6f5c">
-<link rel="stylesheet" href="/style.css"></head>
+<link rel="stylesheet" href="/style.css"><script src="/offer.js" defer></script></head>
 <body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
 <main class="{cls}">"""
 FOOT = """</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/affiliates">Affiliates</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/etsy-unedited-photo">Etsy unedited photo checker</a> <a href="/multi-marketplace-photos">All marketplaces at once</a> <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/etsy-title-generator">Etsy title generator</a> <a href="/ebay-title-generator">eBay title generator</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a> <a href="/heic-to-jpg">HEIC to JPG</a> <a href="/product-photo-collage">Collage maker</a> <a href="/etsy-banner-size">Etsy banner maker</a> <a href="/amazon-white-background-checker">White background checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
@@ -59,7 +59,7 @@ document.getElementById('go').onclick = async () => {{
  <div class="card"><h3>Free</h3><div class="price">$0</div>
   <ul><li>Up to 10 photos per batch</li><li><a href="/heic-to-jpg">HEIC to JPG</a>: 50 photos per batch, with ZIP download</li><li>All marketplace presets and custom sizes</li><li>JPG, PNG and WebP output</li><li>Download photos one by one</li></ul>
   <a class="btn secondary" href="/">Start resizing</a></div>
- <div class="card"><h3>Pro (lifetime)</h3><div class="price">$19 <span class="note" style="font-weight:400">once, no subscription</span></div>
+ <div class="card"><h3>Pro (lifetime)</h3><div class="price" id="price">$19 <span class="note" style="font-weight:400">once, no subscription</span></div>
   <ul><li><strong><a href="/multi-marketplace-photos">Every marketplace at once</a>:</strong> one ZIP with a folder each for Etsy, Amazon, Shopify and eBay</li><li>No limit on photos per batch, on every tool</li><li>ZIP download on every tool, instead of saving photos one by one</li><li>Includes the resizer, compressor, watermark, white background, renamer, Etsy photo checker and every tool we add later</li><li>Email support</li></ul>
   <a class="btn" id="buy" href="https://www.creem.io/product/prod_6rYt5t8qH9je714pVt8z6k">Buy Pro – $19</a>
   <p><strong>14-day money-back guarantee.</strong> If it doesn't suit your shop, email us for a <a href="/refund">refund</a>.</p>
@@ -2319,6 +2319,7 @@ guides["etsy-unedited-photo"]=("Etsy Unedited Photo Rule 2026: Free Photo Checke
 AFFIL = r"""
 <h1>Earn 40% as a ShopPhoto Kit partner</h1>
 <p class="lead">Do you write, film or teach for people who sell on Etsy, Amazon, Shopify or eBay? Share your link to ShopPhoto Kit and earn $7.60 on every $19 Pro sale it brings in.</p>
+<p class="note" data-offer hidden>Through December 31, 2026, Pro sells for $9 with our year-end code. A sale at that price pays $3.60.</p>
 <div class="card">
 <p><a class="btn" href="https://affiliates.creem.io/join/shopphotokit" rel="nofollow">Apply to join</a></p>
 <p class="note">It's free. We read each application before approving it.</p>
