@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amazon Title Bulk Checker: Find Every Title Over 75 Characters – ShopPhoto Kit</title><meta name="description" content="Free: open your Seller Central listing report and see every Amazon title over 75 characters, banned characters and repeated words. Nothing is uploaded.">
+<link rel="canonical" href="https://shopphotokit.net/amazon-title-bulk-checker">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ShopPhoto Kit">
+<meta property="og:title" content="Amazon Title Bulk Checker: Find Every Title Over 75 Characters – ShopPhoto Kit"><meta property="og:description" content="Free: open your Seller Central listing report and see every Amazon title over 75 characters, banned characters and repeated words. Nothing is uploaded.">
+<meta property="og:url" content="https://shopphotokit.net/amazon-title-bulk-checker"><meta property="og:image" content="https://shopphotokit.net/og.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1f6f5c">
+<link rel="stylesheet" href="/style.css"><script src="/offer.js?v=3" defer></script></head>
+<body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="/">Resizer</a><a href="/pricing">Pricing</a><a href="/activate">Activate</a><a href="/about">About</a></nav></header>
+<main class="legal">
+<h1>Check every Amazon title in your catalog at once</h1>
+<p class="lead">Drop in a listing report from Seller Central and get a list of every title over 75 characters, with banned characters, repeated words and hidden characters. The file is read in your browser and never uploaded.</p>
+<div class="card">
+<div id="drop" class="drop" tabindex="0" role="button">Drop your report here or click to choose (.txt, .csv, .xlsx, .xlsm)</div>
+<input id="file" type="file" accept=".txt,.tsv,.csv,.xlsx,.xlsm" hidden>
+<p><button id="demo" class="btn secondary" type="button">Try it with sample data</button> <button id="csv" class="btn" type="button" hidden>Download the full list (CSV)</button></p>
+<p id="status" class="note" aria-live="polite"></p>
+<div id="tiles" class="tiles"></div>
+<div id="bar" hidden><label for="show">Show</label><select id="show" style="max-width:320px"></select></div>
+<div class="tablewrap"><table id="res"></table></div>
+<p id="more" class="note"></p>
+</div>
+<h2>Where to get the file</h2>
+<ul>
+<li><strong>All Listings report</strong> (quickest): in Seller Central, open Inventory Reports, request the All Listings report and download the .txt file.</li>
+<li><strong>Category Listings report</strong>: a spreadsheet with your full product data. Amazon says you can edit Item name and Item highlights in it and upload it again to update listings in bulk.</li>
+<li><strong>Any other list</strong>: a CSV or Excel file with a column named Title, Item name or Product name.</li>
+</ul>
+<h2>What it checks</h2>
+<div class="tablewrap"><table>
+<tr><th>Check</th><th>Why it matters</th></tr>
+<tr><td>Over 75 characters</td><td>The limit for non-media categories since July 27, 2026, spaces included. Amazon recommends shorter titles for listings that go over, and brand owners get 14 days to review AI-generated changes.</td></tr>
+<tr><td>Characters Amazon doesn't allow</td><td>Such as ! $ ? _ { } ^ and similar symbols, plus emoji.</td></tr>
+<tr><td>A word used more than twice</td><td>Amazon's title rules limit repetition, apart from small words such as "and" or "for".</td></tr>
+<tr><td>Hidden characters</td><td>Left over from copy and paste. You can't see them, but they use up the limit.</td></tr>
+<tr><td>Same title on several SKUs</td><td>Fine for some variations, worth a look for everything else.</td></tr>
+</table></div>
+<h2>About the suggested split</h2>
+<p>For titles that are too long, the list adds a first draft: the start of your title cut at a natural break, and the rest moved to Item highlights, which holds up to 125 characters. It only moves your own words and doesn't know which detail sells the product, so read each one before you upload it. For how to choose, see <a href="/amazon-title-75-characters">rewriting titles for the 75-character limit</a>.</p>
+<div class="card" id="pilot"><h2 style="margin-top:0">Hundreds of listings to rewrite?</h2>
+<p>We're building a tool that rewrites a whole catalog from the same report: Amazon titles and highlights, plus versions for eBay, Etsy and Shopify in several languages, for you to review before anything goes live. It isn't for sale yet. We're looking for a few sellers and agencies to test it on real reports, free.</p>
+<p><a class="btn" href="mailto:13553051405@163.com?subject=Catalog%20rewrite%20test&body=Marketplaces%20I%20sell%20on%3A%0AAbout%20how%20many%20SKUs%3A%0ALanguages%20I%20need%3A">Ask to join the test</a></p>
+<p class="note">Please don't attach your report to the first email. We'll reply in English or Chinese.</p></div>
+<p class="note">Rules last checked December 2026. Media products such as books, music and video follow different title rules, so ignore the length result for those. ShopPhoto Kit isn't affiliated with Amazon. Spreadsheets are opened with fflate (MIT); see <a href="/vendor/LICENSES.txt">licenses</a>.</p>
+<style>.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:6px 0 14px}.tiles div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.35}.tiles b{display:block;font-size:24px;color:var(--fg);font-variant-numeric:tabular-nums}#res td{vertical-align:top;font-size:14px}#res td:nth-child(2){min-width:240px}#res .s{color:var(--muted)}</style>
+<script src="/vendor/fflate-0.8.4.js"></script>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var HID=/[\u00AD\u034F\u061C\u180E\u200B-\u200F\u2028-\u202E\u2060-\u2064\uFEFF]/g,BAD=/[!$?_{}^\u00AC\u00A6]/g,EMO=/\p{Extended_Pictographic}/u;
+var STOP=new Set('a an and the for of with in to on by or at from as is \u0026 de la le les el los las y et un une und der die das mit f\u00fcr von para con pour avec di e il per'.split(' '));
+var rows=[],SHOW=50;
+function len(t){return Array.from(t).length}
+function clean(t){return t.replace(HID,'').replace(/\s+/g,' ').trim()}
+function split(t){
+ t=clean(t);if(len(t)<=75)return null;
+ var a=Array.from(t),cut=-1,i;
+ for(i=75;i>=40;i--){var c=a[i],n=a[i+1];if(/[,|;(]/.test(c)||(/[-\u2013\u2014]/.test(c)&&n===' '&&a[i-1]===' ')){cut=i;break}}
+ if(cut<0)for(i=75;i>=25;i--)if(a[i]===' '){cut=i;break}
+ if(cut<0)cut=75;
+ var h=a.slice(0,cut).join('').replace(/[\s,|;(\-\u2013\u2014]+$/,''),r=a.slice(cut).join('').replace(/^[\s,|;\-\u2013\u2014]+/,'');
+ if(r[0]==='('&&r.indexOf(')')<0)r=r.slice(1);
+ var ra=Array.from(r),lost=false;if(ra.length>125){lost=true;var k=125;while(k>60&&ra[k]!==' ')k--;r=ra.slice(0,k).join('').replace(/[\s,|;(\-]+$/,'')}
+ return {name:h,hi:r,lost:lost}}
+function check(t){
+ var o={n:len(t.trim()),bad:[],rep:[],hid:(t.match(HID)||[]).length};
+ o.bad=Array.from(new Set(t.match(BAD)||[]));if(EMO.test(t.replace(/[\u00A9\u00AE\u2122]/g,'')))o.bad.push('emoji');
+ var c={};clean(t).toLowerCase().split(/[^\p{L}\p{N}']+/u).forEach(function(w){if(w.length>1&&!STOP.has(w))c[w]=(c[w]||0)+1});
+ o.rep=Object.keys(c).filter(function(w){return c[w]>2});o.long=o.n>75;return o}
+var TITLE=/^(item[ _-]?name(#1\.value)?|item_name\[.*\]#1\.value|title|product[ _-]?(name|title)|listing title|titel|titre|t\u00edtulo|\u5546\u54c1\u540d\u79f0|\u6807\u9898)$/i,SKU=/^(seller[ _-]?sku|contribution_sku(#1\.value)?|item_sku|sku|variant sku)$/i,ASIN=/^(asin1?|merchant_suggested_asin(#1\.value)?)$/i;
+function norm(v){return String(v==null?'':v).replace(/^\uFEFF/,'').trim()}
+function locate(g){
+ var best=null;for(var r=0;r<Math.min(g.length,12);r++){var row=g[r]||[],t=-1,s=-1,a=-1;
+  for(var i=0;i<row.length;i++){var v=norm(row[i]);if(!v)continue;if(t<0&&(TITLE.test(v)||/^item_name(\[[^\]]*\])?#1\.value$/i.test(v)))t=i;if(s<0&&(SKU.test(v)||/^contribution_sku/i.test(v)))s=i;if(a<0&&ASIN.test(v))a=i}
+  if(t>=0)best={r:r,t:t,s:s<0&&best?best.s:s,a:a<0&&best?best.a:a}}
+ return best}
+function take(g){
+ var h=locate(g);if(!h)return null;var out=[];
+ for(var r=h.r+1;r<g.length;r++){var row=g[r]||[],t=String(row[h.t]==null?'':row[h.t]);if(!clean(t))continue;var s=h.s<0?'':norm(row[h.s]);if(/^abc123$/i.test(s)&&r===h.r+1)continue;out.push({t:t,sku:s,asin:h.a<0?'':norm(row[h.a])})}
+ return out}
+function delim(s,d){
+ if(d==='\t'){return s.split(/\r\n|\n|\r/).map(function(l){return l.split('\t')})}
+ var g=[],row=[],c='',q=false;for(var i=0;i<s.length;i++){var x=s[i];
+  if(q){if(x==='"'){if(s[i+1]==='"'){c+='"';i++}else q=false}else c+=x}
+  else if(x==='"'&&c==='')q=true;else if(x===d){row.push(c);c=''}else if(x==='\n'||x==='\r'){if(x==='\r'&&s[i+1]==='\n')i++;row.push(c);c='';g.push(row);row=[]}else c+=x}
+ if(c||row.length){row.push(c);g.push(row)}return g}
+function text(u8){
+ if(u8[0]===255&&u8[1]===254)return new TextDecoder('utf-16le').decode(u8);
+ try{return new TextDecoder('utf-8',{fatal:true}).decode(u8)}catch(e){return new TextDecoder('windows-1252').decode(u8)}}
+function un(s){return s.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi,function(m,e){e=e.toLowerCase();return e[0]==='#'?String.fromCodePoint(e[1]==='x'?parseInt(e.slice(2),16):+e.slice(1)):{amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"}[e]}).replace(/_x([0-9A-F]{4})_/g,function(m,h){return String.fromCharCode(parseInt(h,16))})}
+function runs(x){var o='',m,re=/<(?:\w+:)?t(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?t>/g;x=x.replace(/<(?:\w+:)?rPh[\s\S]*?<\/(?:\w+:)?rPh>/g,'');while(m=re.exec(x))o+=m[1];return un(o)}
+function col(r){var n=0;for(var i=0;i<r.length;i++){var c=r.charCodeAt(i);if(c<65||c>90)break;n=n*26+c-64}return n-1}
+function xlsx(u8){
+ var z=fflate.unzipSync(u8,{filter:function(f){return /^xl\/(sharedStrings\.xml|worksheets\/sheet\d+\.xml)$/i.test(f.name)}}),dec=new TextDecoder(),ss=[],m,re;
+ var sk=Object.keys(z).filter(function(n){return /sharedStrings/i.test(n)})[0];
+ if(sk){re=/<(?:\w+:)?si(?:\s[^>]*)?(?:\/>|>([\s\S]*?)<\/(?:\w+:)?si>)/g;var s=dec.decode(z[sk]);while(m=re.exec(s))ss.push(runs(m[1]||''))}
+ var best=null;Object.keys(z).filter(function(n){return /worksheets/i.test(n)}).forEach(function(n){
+  var x=dec.decode(z[n]),g=[],rr=/<(?:\w+:)?row(\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?row>/g,q;
+  while(q=rr.exec(x)){var num=/\br="(\d+)"/.exec(q[1]||''),row=[],cc=/<(?:\w+:)?c(\s[^>]*?)?(?:\/>|>([\s\S]*?)<\/(?:\w+:)?c>)/g,k,next=0;
+   while(k=cc.exec(q[2])){var at=k[1]||'',ref=/\br="([A-Z]+)/.exec(at),ty=/\bt="(\w+)"/.exec(at),i=ref?col(ref[1]):next;next=i+1;if(!k[2])continue;
+    if(ty&&ty[1]==='inlineStr')row[i]=runs(k[2]);else{var v=/<(?:\w+:)?v(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?v>/.exec(k[2]);if(v)row[i]=ty&&ty[1]==='s'?ss[+v[1]]:un(v[1])}}
+   g[num?num[1]-1:g.length]=row}
+  var o=take(g);if(o&&(!best||o.length>best.length))best=o});
+ return best}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var KIND={any:'Every title with an issue',long:'Over 75 characters',bad:'Banned characters',rep:'Repeated words',hid:'Hidden characters',dup:'Same title on several SKUs'};
+function has(r,k){return k==='any'?(r.long||r.bad.length||r.rep.length||r.hid||r.dup>1):k==='bad'||k==='rep'?r[k].length>0:k==='dup'?r.dup>1:!!r[k]}
+function notes(r){var o=[];if(r.long)o.push((r.n-75)+' over');if(r.bad.length)o.push('not allowed: '+r.bad.join(' '));if(r.rep.length)o.push('repeated: '+r.rep.slice(0,4).join(', '));if(r.hid)o.push(r.hid+' hidden');if(r.dup>1)o.push('on '+r.dup+' SKUs');return o}
+function analyse(list,name){
+ var c=new Map();rows=list.map(function(x){var r=Object.assign(x,check(x.t));r.fix=r.long?split(x.t):null;var k=clean(x.t).toLowerCase();c.set(k,(c.get(k)||0)+1);r.key=k;return r});rows.forEach(function(r){r.dup=c.get(r.key)});
+ var cnt=function(k){return rows.filter(function(r){return has(r,k)}).length},nf=new Intl.NumberFormat('en-US');
+ $('tiles').innerHTML='<div><b>'+nf.format(rows.length)+'</b>titles checked</div>'+['long','bad','rep','hid','dup'].map(function(k){return '<div><b>'+nf.format(cnt(k))+'</b>'+KIND[k].toLowerCase()+'</div>'}).join('');
+ $('show').innerHTML=Object.keys(KIND).map(function(k){return '<option value="'+k+'">'+KIND[k]+' ('+nf.format(cnt(k))+')</option>'}).join('');
+ $('bar').hidden=false;$('csv').hidden=false;$('status').textContent=name+': '+nf.format(cnt('any'))+' of '+nf.format(rows.length)+' titles need a look.';table()}
+function table(){
+ var k=$('show').value,l=rows.filter(function(r){return has(r,k)});if(!l.length){$('res').innerHTML='';$('more').textContent='Nothing here. These titles pass this check.';return}
+ $('res').innerHTML='<tr><th>SKU</th><th>Title</th><th>Length</th><th>Notes</th></tr>'+l.slice(0,SHOW).map(function(r){return '<tr><td>'+esc(r.sku||r.asin||'\u2013')+'</td><td>'+esc(clean(r.t))+(r.fix?'<br><span class="s">Draft name: '+esc(r.fix.name)+'<br>Draft highlights: '+esc(r.fix.hi)+'</span>':'')+'</td><td>'+r.n+'</td><td>'+esc(notes(r).join('; '))+'</td></tr>'}).join('');
+ $('more').textContent=l.length>SHOW?'Showing the first '+SHOW+' of '+l.length.toLocaleString('en-US')+'. The CSV has them all.':''}
+$('show').onchange=table;
+$('csv').onclick=function(){
+ var q=function(v){v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},o=[['SKU','ASIN','Current title','Length','Over 75 by','Issues','Draft item name','Draft length','Draft item highlights','Highlights length','Words left out'].map(q).join(',')];
+ rows.forEach(function(r){var f=r.fix;o.push([r.sku,r.asin,r.t,r.n,r.long?r.n-75:0,notes(r).join('; '),f?f.name:'',f?len(f.name):'',f?f.hi:'',f?len(f.hi):'',f&&f.lost?'yes':''].map(q).join(','))});
+ var a=document.createElement('a'),u=URL.createObjectURL(new Blob(['\ufeff'+o.join('\r\n')],{type:'text/csv'}));a.href=u;a.download='amazon-title-check.csv';a.click();setTimeout(function(){URL.revokeObjectURL(u)},5000)};
+function fail(m){rows=[];$('tiles').innerHTML='';$('res').innerHTML='';$('more').textContent='';$('bar').hidden=true;$('csv').hidden=true;$('status').textContent=m}
+async function load(f){
+ if(!f)return;fail('Reading '+f.name+'\u2026');await new Promise(function(r){setTimeout(r,30)});
+ try{var u8=new Uint8Array(await f.arrayBuffer()),l;
+  if(u8[0]===0x50&&u8[1]===0x4B)l=xlsx(u8);
+  else if(u8[0]===0xD0&&u8[1]===0xCF)return fail('This is an old .xls file or a password-protected workbook. Save it as .xlsx and try again.');
+  else{var s=text(u8),head=s.slice(0,4000).split(/\r\n|\n|\r/)[0],d=head.indexOf('\t')>=0?'\t':(head.split(';').length>head.split(',').length?';':',');l=take(delim(s,d))}
+  if(!l)return fail('No title column found in '+f.name+'. The file needs a column named item-name, Item Name or Title.');
+  if(!l.length)return fail('The title column in '+f.name+' is empty.');
+  analyse(l,f.name)}catch(e){console.error(e);fail('Could not read '+f.name+'. Try the .txt report, or save the sheet as .xlsx or .csv.')}}
+var drop=$('drop'),inp=$('file');drop.onclick=function(){inp.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over')};drop.ondragleave=function(){drop.classList.remove('over')};drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');load(e.dataTransfer.files[0])};inp.onchange=function(){load(inp.files[0]);inp.value=''};
+$('demo').onclick=function(){analyse([
+ ['MUG-BLU-12','Oakfield Handmade Ceramic Coffee Mug 12 oz, Speckled Blue Stoneware Mug for Tea and Coffee, Microwave and Dishwasher Safe, Gift for Mom'],
+ ['MUG-GRN-12','Oakfield Handmade Ceramic Coffee Mug, 12 oz, Speckled Green'],
+ ['TWL-SET-6','Bath Towel Set Bath Towels Cotton Bath Towel 6 Pack - Soft Absorbent Quick Dry Towels for Bathroom, Gym and Spa'],
+ ['LMP-DSK-01','LED Desk Lamp!! Best Price $$ Dimmable, USB Charging Port'],
+ ['BAG-CNV-01','Canvas\u200b Tote\u200b Bag with Zipper and Inner Pocket, Natural'],
+ ['BAG-CNV-02','Canvas\u200b Tote\u200b Bag with Zipper and Inner Pocket, Natural']].map(function(x){return{sku:x[0],asin:'',t:x[1]}}),'Sample data')};
+})();
+</script>
+</main><footer class="site"><div><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/affiliates">Affiliates</a><a href="/about">Contact</a></div><div class="note">Guides: <a href="/etsy-image-size">Etsy</a> <a href="/amazon-image-requirements">Amazon</a> <a href="/shopify-image-size">Shopify</a> <a href="/ebay-photo-size">eBay</a> <a href="/marketplace-image-sizes">All sizes</a> <a href="/amazon-title-75-characters">Amazon 75-char titles</a> · Tools: <a href="/browser-extension">Browser extension</a> <a href="/etsy-unedited-photo">Etsy unedited photo checker</a> <a href="/multi-marketplace-photos">All marketplaces at once</a> <a href="/etsy-fee-calculator">Etsy fee calculator</a> <a href="/ebay-fee-calculator">eBay fee calculator</a> <a href="/shopify-fee-calculator">Shopify fee calculator</a> <a href="/etsy-thumbnail-crop">Etsy thumbnail preview</a> <a href="/compress-photos-for-etsy">Photo compressor</a> <a href="/watermark-product-photos">Watermark</a> <a href="/square-white-background">White background</a> <a href="/listing-title-checker">Title checker</a> <a href="/amazon-title-bulk-checker">Amazon bulk title checker</a> <a href="/etsy-title-generator">Etsy title generator</a> <a href="/ebay-title-generator">eBay title generator</a> <a href="/etsy-tag-checker">Etsy tag checker</a> <a href="/product-photo-checker">Photo checker</a> <a href="/rename-product-photos">Photo renamer</a> <a href="/heic-to-jpg">HEIC to JPG</a> <a href="/product-photo-collage">Collage maker</a> <a href="/etsy-banner-size">Etsy banner maker</a> <a href="/amazon-white-background-checker">White background checker</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>

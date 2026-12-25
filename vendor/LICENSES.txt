@@ -12,3 +12,5 @@ heic-to-1.6.7.js — heic-to 1.6.7 (IIFE build), https://github.com/hoppergee/he
   The full LGPL-3.0 text: https://www.gnu.org/licenses/lgpl-3.0.txt
   You may replace this file with your own build of these libraries; the page
   loads it from /vendor/heic-to-1.6.7.js.
+
+fflate 0.8.4 - MIT License - Copyright (c) 2026 Arjun Barrett - https://github.com/101arrowz/fflate
