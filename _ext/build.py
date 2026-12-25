@@ -65,7 +65,7 @@ for k,v in S.items(): assert len(v)==5,k
 for i in range(5):
     assert len(S["name"][i])<=75 and len(S["desc"][i])<=132,(L[i],len(S["name"][i]),len(S["desc"][i]))
 shutil.rmtree("dist",ignore_errors=True)
-ic=Image.open("/home/claude/toolbox/icon-512.png").convert("RGBA")
+ic=Image.open("icon-512.png").convert("RGBA")
 for t in("edge","firefox"):
     d=f"dist/{t}";shutil.copytree("src",d)
     for s in(16,32,48,128):ic.resize((s,s),Image.LANCZOS).save(f"{d}/icon-{s}.png")
