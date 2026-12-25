@@ -1195,6 +1195,16 @@ SHOPFEE = r"""
 </ul>
 <h2>What this calculator leaves out</h2>
 <p>In-person (POS) payments (their rates are in the table above); Shop Pay Installments; manually keyed card payments, which cost more; Shopify Tax fees once a store passes its free sales allowance; chargebacks, refunds and duties; and shipping label discounts. Rates differ outside the United States. Plus pricing depends on your contract.</p>
+<h2 id="100-dollar-sale">How much does Shopify take from a $100 sale?</h2>
+<p><strong>$3.20 on the Basic plan</strong>, so you receive $96.80. That's for a standard US card, paid online through Shopify Payments, when $100 is the full order total including shipping and tax.</p>
+<div class="tablewrap"><table>
+<tr><th>Plan</th><th>Card fee on $100</th><th>You receive</th></tr>
+<tr><td>Basic</td><td>2.9% + 30¢ = $3.20</td><td>$96.80</td></tr>
+<tr><td>Grow</td><td>2.7% + 30¢ = $3.00</td><td>$97.00</td></tr>
+<tr><td>Advanced</td><td>2.5% + 30¢ = $2.80</td><td>$97.20</td></tr>
+<tr><td>Plus</td><td>2.25% + 30¢ = $2.55</td><td>$97.45</td></tr>
+</table></div>
+<p>The monthly plan comes on top. If you take the payment through another provider on Basic, Shopify charges 2% ($2.00), and the provider charges its own card fee.</p>
 <h2>Common questions</h2>
 <h3>How much does Shopify take per sale?</h3>
 <p>Two things: the monthly plan, and a card fee on every order paid through Shopify Payments. On Basic the card fee is 2.9% + 30¢ of the full order total, so a $40 item with $6 shipping ($46) costs $1.63. Shopify itself takes no commission on top when you use Shopify Payments.</p>
@@ -1258,8 +1268,8 @@ calc();
 """
 guides["shopify-fee-calculator"]=("Shopify Fee Calculator 2026: Transaction and Card Fees by Plan", "How much Shopify takes per sale in 2026: card rates by plan (2.9% + 30¢ on Basic), Amex and international cards, third-party transaction fees, profit per order, break-even price and the cheapest plan for your volume.", "legal", SHOPFEE)
 HEIC = r"""
-<h1>Convert HEIC to JPG in bulk (free)</h1>
-<p class="lead">Turn a batch of iPhone HEIC photos, or WebP, AVIF and PNG files, into standard JPGs that every marketplace, computer and photo editor can open. Everything runs in your browser; your photos are never uploaded.</p>
+<h1>Bulk HEIC to JPG converter</h1>
+<p class="lead">Convert a whole batch of iPhone HEIC photos to JPG at once, at full size. It runs in your browser, so your photos are never uploaded and there's nothing to install. WebP, AVIF and PNG files work too.</p>
 <p class="note"><strong>New Etsy rule:</strong> most listings need one unedited photo of the real item. Resizing, cropping and watermarks are allowed without AI. <a href="/etsy-unedited-photo">Check your photos</a>.</p>
 <div class="card">
 <div id="drop" class="drop" tabindex="0">Drop HEIC, WebP, AVIF or PNG photos here or click to choose</div>
@@ -1274,6 +1284,19 @@ HEIC = r"""
 <div id="grid" class="grid"></div>
 </div>
 <p class="note">Free: up to 10 photos per batch, downloaded one by one. <a href="/pricing">Pro</a> unlocks unlimited batches and ZIP download on every ShopPhoto Kit tool. Already bought? <a href="/activate">Activate your key</a>.</p>
+<h2>How to convert HEIC to JPG in bulk</h2>
+<ol>
+<li>Get the photos onto your computer, or open this page on your phone.</li>
+<li>Drop them all into the box above. In the file window you can press Ctrl+A (Cmd+A on a Mac) to select a whole folder.</li>
+<li>Keep "JPG, high quality" and "Keep original size", then press <strong>Convert photos</strong>.</li>
+<li>Download the JPGs. Your HEIC originals aren't changed.</li>
+</ol>
+<div class="tablewrap"><table>
+<tr><th></th><th>Free</th><th><a href="/pricing">Pro</a>, $19 once</th></tr>
+<tr><td>Photos per batch</td><td>10, as many batches as you like</td><td>Unlimited</td></tr>
+<tr><td>Download</td><td>One photo at a time</td><td>One photo at a time or all in one ZIP</td></tr>
+<tr><td>Quality, size, watermark</td><td>Full quality, original size, no watermark</td><td>The same</td></tr>
+</table></div>
 <h2>Do you need to convert HEIC for your marketplace?</h2>
 <p>Not always. Etsy, eBay and Shopify now accept HEIC uploads. Amazon does not, and neither do many other sites, desktop apps and print or wholesale partners. Here is what each platform's help pages list:</p>
 <div class="tablewrap"><table>
@@ -1358,7 +1381,7 @@ $('zip').onclick=async function(){if(!isPro()){location.href='/pricing';return}v
 })();
 </script>
 """
-guides["heic-to-jpg"]=("Convert HEIC to JPG in Bulk (Free, No Upload)", "Free batch HEIC to JPG converter for sellers: turn iPhone HEIC, WebP and AVIF photos into JPGs for Amazon, Etsy, eBay and Shopify. Runs in your browser; photos are never uploaded.", "legal", HEIC)
+guides["heic-to-jpg"]=("Bulk HEIC to JPG Converter (No Upload, Full Quality)", "Convert iPhone HEIC photos to JPG in bulk, in your browser. No upload, no install, no watermark, original size kept. Free for 10 photos per batch.", "legal", HEIC)
 MULTI = r"""
 <h1>Resize one batch of photos for every marketplace</h1>
 <p class="lead">Sell the same product on Etsy, Amazon, Shopify and eBay? Drop your photos in once and get a correctly sized set for each, sorted into folders. iPhone HEIC photos work too. Everything runs in your browser; your photos are never uploaded.</p>
