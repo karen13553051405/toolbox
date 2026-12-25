@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Produktfotos für Etsy, eBay und Amazon anpassen – ShopPhoto Kit</title><meta name="description" content="Produktfotos einmal hochziehen und passende Größen für Etsy, eBay, Amazon und Shopify erhalten. Läuft im Browser, ohne Upload und ohne Anmeldung.">
+<link rel="canonical" href="https://shopphotokit.net/de">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ShopPhoto Kit">
+<meta property="og:title" content="Produktfotos für Etsy, eBay und Amazon anpassen – ShopPhoto Kit"><meta property="og:description" content="Produktfotos einmal hochziehen und passende Größen für Etsy, eBay, Amazon und Shopify erhalten. Läuft im Browser, ohne Upload und ohne Anmeldung.">
+<meta property="og:url" content="https://shopphotokit.net/de"><meta property="og:image" content="https://shopphotokit.net/og.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1f6f5c">
+<link rel="stylesheet" href="/style.css"><script src="/offer.js?v=3" defer></script><link rel="alternate" hreflang="en" href="https://shopphotokit.net/multi-marketplace-photos"><link rel="alternate" hreflang="zh" href="https://shopphotokit.net/zh"><link rel="alternate" hreflang="de" href="https://shopphotokit.net/de"><link rel="alternate" hreflang="fr" href="https://shopphotokit.net/fr"><link rel="alternate" hreflang="es" href="https://shopphotokit.net/es"><link rel="alternate" hreflang="x-default" href="https://shopphotokit.net/multi-marketplace-photos"></head>
+<body><header class="site"><a class="brand" href="/">ShopPhoto Kit</a><nav><a href="#pro">Preis</a><a href="#activate">Aktivieren</a><a href="/multi-marketplace-photos">English</a></nav></header>
+<main class="legal"><h1>Produktfotos für alle Marktplätze auf einmal anpassen</h1>
+<p class="lead">Du verkaufst dasselbe Produkt bei Etsy, eBay, Amazon oder Shopify? Zieh deine Fotos einmal hierher und du bekommst für jeden Marktplatz einen Satz in der passenden Größe, nach Ordnern sortiert. Die Fotos werden in deinem Browser verarbeitet und nie hochgeladen.</p>
+<div class="card">
+<div id="drop" class="drop" tabindex="0" role="button">Produktfotos hier ablegen oder zum Auswählen klicken (JPG, PNG, WebP, HEIC)</div>
+<input id="file" type="file" accept="image/*,.heic,.heif" multiple hidden>
+<fieldset style="border:0;padding:0;margin:18px 0 0"><legend class="note" style="padding:0">Größen erstellen für</legend>
+<div class="mk" id="mk">
+<label><input type="checkbox" value="etsy" checked> <span><strong>Etsy</strong><br>2000×2000, unter 1 MB</span></label>
+<label><input type="checkbox" value="amazon" checked> <span><strong>Amazon</strong><br>2000×2000, weiße Ränder</span></label>
+<label><input type="checkbox" value="shopify" checked> <span><strong>Shopify</strong><br>2048×2048</span></label>
+<label><input type="checkbox" value="ebay" checked> <span><strong>eBay</strong><br>1600 px lange Seite, ohne Ränder</span></label>
+<label><input type="checkbox" value="instagram"> <span><strong>Instagram</strong><br>1080×1350 Hochformat</span></label>
+</div></fieldset>
+<div class="controls">
+<div><label for="mode">Nicht quadratische Fotos</label><select id="mode"><option value="pad">Ganzes Foto behalten, Ränder füllen</option><option value="cover">Fläche füllen, Ränder abschneiden</option></select></div>
+<div><label for="shape">Format für Etsy</label><select id="shape"><option value="sq">Quadratisch 2000×2000</option><option value="land">Querformat 4:3, 2668×2000</option></select></div>
+<div><label for="bg">Randfarbe (Amazon immer weiß)</label><select id="bg"><option value="#ffffff">Weiß</option><option value="#f5f5f5">Hellgrau</option><option value="#000000">Schwarz</option></select></div>
+<div><label for="base">Produktname für die Dateien (optional)</label><input id="base" type="text" maxlength="60" placeholder="z. B. blaue Keramiktasse"></div>
+</div>
+<p><button id="run" class="btn" disabled>Alle Größen erstellen</button> <button id="zip" class="btn secondary" disabled>Alle Ordner als ZIP (Pro)</button></p>
+<p id="status" class="note" aria-live="polite"></p>
+<p id="warns" class="note warn"></p>
+<div id="res"></div>
+</div>
+<p class="note">Kostenlos: bis zu 10 Fotos pro Durchgang, einzeln herunterladen, ohne Anmeldung und ohne Wasserzeichen.</p>
+<p><img src="/sample-sets.webp" width="1600" height="640" alt="Ein Produktfoto wird zu vier Ordnern: Etsy, Amazon, Shopify und eBay" style="width:100%;height:auto;border-radius:10px"></p>
+<p class="note">Beispielbild. Jedes deiner Fotos bekommt denselben Satz.</p>
+<h2>Welche Größe braucht welcher Marktplatz?</h2>
+<div class="tablewrap"><table><tr><th>Marktplatz</th><th>Größe</th><th>Warum</th></tr>
+<tr><td>Etsy</td><td>2000×2000 / 2668×2000</td><td>Etsy empfiehlt mindestens 2000 px auf beiden Seiten. Dateien über 1 MB laden bei langsamer Verbindung manchmal nicht vollständig.</td></tr>
+<tr><td>Amazon</td><td>2000×2000</td><td>Über 1000 px funktioniert der Zoom. Hinzugefügte Ränder sind reinweiß, passend zur Regel für das Hauptbild.</td></tr>
+<tr><td>Shopify</td><td>2048×2048</td><td>Üblich für scharfen Zoom. Gleiche Formate halten dein Produktraster ruhig.</td></tr>
+<tr><td>eBay</td><td>1600 px lange Seite, Originalformat</td><td>eBay empfiehlt rund 1600 px und erlaubt keine Rahmen, deshalb kommen keine Ränder dazu.</td></tr></table></div>
+<h2 id="pro">Pro</h2>
+<div class="card"><div class="price" id="price">$19 <span class="note" style="font-weight:400">einmalig, kein Abo</span></div>
+<ul><li>Beliebig viele Fotos pro Durchgang</li><li>Eine ZIP-Datei mit einem Ordner pro Marktplatz</li><li>Gilt für alle Tools auf dieser Website: komprimieren, Wasserzeichen, weißer Hintergrund, umbenennen, HEIC zu JPG</li></ul>
+<p><a class="btn" id="buy" href="https://www.creem.io/product/prod_6rYt5t8qH9je714pVt8z6k">Pro kaufen – $19</a></p>
+<p><strong>14 Tage Geld zurück.</strong> Schreib an <a href="mailto:13553051405@163.com">13553051405@163.com</a>. Wir antworten auf Englisch. Es gilt die <a href="/refund">Rückerstattungsregelung</a> (Englisch).</p>
+<p class="note">Die Zahlung läuft über Creem. Als Händler steht dort chuangjiyuan, das sind wir. Den Schlüssel siehst du direkt nach dem Kauf, und er kommt per E-Mail.</p></div>
+<h2 id="activate">Pro aktivieren</h2>
+<div class="card"><label for="key">Schlüssel hier einfügen</label><input id="key" type="text" autocomplete="off" placeholder="XXXXX-XXXXX-XXXXX-XXXXX">
+<p><button id="go" class="btn">Aktivieren</button></p><p id="msg" class="note" aria-live="polite"></p></div>
+<h2>Häufige Fragen</h2>
+<p><strong>Entfernt das Tool den Hintergrund?</strong> Nein. Amazon verlangt beim Hauptbild auch hinter dem Produkt reines Weiß, hier sind nur die hinzugefügten Ränder reinweiß. Bei leicht grauem Hintergrund hilft das <a href="/square-white-background">Tool für weißen Hintergrund</a> (Englisch).</p>
+<p><strong>Was passiert mit kleinen Fotos?</strong> Sie werden vergrößert, aber fehlende Details kommen nicht zurück. Das Tool nennt dir die betroffenen Fotos, damit du sie neu aufnehmen kannst.</p>
+<p><strong>Sieht jemand meine Fotos?</strong> Nein. Sie bleiben auf deinem Gerät.</p>
+<p><strong>Gilt Pro auf mehreren Geräten?</strong> Pro gilt in dem Browser, in dem du den Schlüssel eingibst. Für einen Gerätewechsel schreib uns.</p>
+<p class="note">Größenregeln zuletzt im Dezember 2026 geprüft. Quellen stehen in den englischen Anleitungen: <a href="/etsy-image-size">Etsy</a>, <a href="/amazon-image-requirements">Amazon</a>, <a href="/shopify-image-size">Shopify</a>, <a href="/ebay-photo-size">eBay</a>. HEIC wird mit heic-to und libheif (LGPL-3.0) gelesen, siehe <a href="/vendor/LICENSES.txt">Lizenzen</a>.</p>
+<script>
+(function(){var P='prod_6rYt5t8qH9je714pVt8z6k',m=function(t){document.getElementById('msg').textContent=t};
+try{if(localStorage.getItem('spk_pro')==='1')m('Pro ist in diesem Browser bereits aktiv.')}catch(e){}
+document.getElementById('go').onclick=async function(){var k=document.getElementById('key').value.trim();if(!k)return m('Bitte zuerst den Schlüssel einfügen.');m('Wird geprüft…');
+try{var r=await fetch('https://api.creem.io/v1/client/licenses/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:k,instance_name:'browser-'+Math.random().toString(36).slice(2,10)})});
+if(r.status===404)return m('Dieser Schlüssel wurde nicht gefunden. Bitte prüfen und noch einmal versuchen.');if(!r.ok)return m('Prüfung gerade nicht möglich (Fehler '+r.status+'). Bitte in einer Minute noch einmal versuchen.');
+var d=await r.json();if(d.product_id!==P||d.status!=='active')return m('Das ist kein gültiger Schlüssel für ShopPhoto Kit Pro.');
+localStorage.setItem('spk_pro','1');localStorage.setItem('spk_key',k);if(d.instance&&d.instance.id)localStorage.setItem('spk_instance',d.instance.id);
+m('Pro ist aktiv. Die Seite wird neu geladen…');setTimeout(function(){location.hash='';location.reload()},1200)}catch(e){m('Der Prüfserver ist nicht erreichbar. Bitte Verbindung prüfen und noch einmal versuchen.')}}})();
+</script>
+<style>.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:6px}.mk label{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--fg);cursor:pointer;margin:0;line-height:1.4}.mk input{margin-top:3px}.mk label:has(input:checked){border-color:var(--accent);background:#f0f7f4}.row{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 0;font-size:14px}.row img{width:72px;height:72px;object-fit:contain;background:#f3f3ef;border-radius:6px}.row .n{word-break:break-all}.row a{margin-right:14px;white-space:nowrap}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+var FREE_LIMIT=10;function isPro(){try{return localStorage.getItem('spk_pro')==='1'}catch(e){return false}}
+function $(i){return document.getElementById(i)}
+var files=[],outputs=[],urls=[],lib=null,busy=false,drop=$('drop'),input=$('file');
+var LABEL={etsy:'Etsy',amazon:'Amazon',shopify:'Shopify',ebay:'eBay',instagram:'Instagram'};
+drop.onclick=function(){input.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add('over')};drop.ondragleave=function(){drop.classList.remove('over')};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove('over');add(e.dataTransfer.files)};input.onchange=function(){add(input.files);input.value=''};
+$('mk').onchange=ready;
+function isHeic(f){return /\.(heic|heif)$/i.test(f.name)||/heic|heif/i.test(f.type)}
+function sets(){return [].map.call(document.querySelectorAll('#mk input:checked'),function(x){return x.value})}
+function ready(){$('run').disabled=busy||!files.length||!sets().length}
+function clear(){urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[];outputs=[];$('res').innerHTML='';$('warns').textContent='';$('zip').disabled=true}
+function add(list){if(busy)return;files=[].slice.call(list).filter(function(f){return f.type.indexOf('image/')===0||isHeic(f)});clear();
+ var m=files.length+' Foto(s) ausgewählt.';if(!isPro()&&files.length>FREE_LIMIT)m+=' Die kostenlose Version verarbeitet die ersten '+FREE_LIMIT+'. Mit <a href="#pro">Pro</a> gibt es kein Limit.';$('status').innerHTML=m;ready()}
+function loadLib(){if(lib)return lib;lib=new Promise(function(res,rej){var t=document.createElement('script');t.src='/vendor/heic-to-1.6.7.js';t.onload=function(){res(window.HeicTo)};t.onerror=function(){lib=null;rej(new Error('Der HEIC-Decoder konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.'))};document.head.appendChild(t)});return lib}
+function img(b){return new Promise(function(res,rej){var u=URL.createObjectURL(b),i=new Image();i.onload=function(){res({s:i,w:i.naturalWidth,h:i.naturalHeight,done:function(){URL.revokeObjectURL(u)}})};i.onerror=function(){URL.revokeObjectURL(u);rej(new Error('unreadable'))};i.src=u})}
+async function open(f){try{return await img(f)}catch(e){if(!isHeic(f))throw new Error('Datei lässt sich nicht öffnen')}
+ var H=await loadLib(),b;try{b=await H({blob:f,type:'bitmap'})}catch(e){throw new Error('HEIC-Datei lässt sich nicht lesen')}
+ return {s:b,w:b.width,h:b.height,done:function(){if(b.close)b.close()}}}
+function spec(k,w,h){
+ if(k==='etsy')return $('shape').value==='land'?{W:2668,H:2000,max:1e6}:{W:2000,H:2000,max:1e6};
+ if(k==='amazon')return {W:2000,H:2000,bg:'#ffffff'};
+ if(k==='shopify')return {W:2048,H:2048};
+ if(k==='instagram')return {W:1080,H:1350};
+ var r=1600/Math.max(w,h);return {W:Math.max(1,Math.round(w*r)),H:Math.max(1,Math.round(h*r)),exact:true}}
+function blob(c,q){return new Promise(function(r){c.toBlob(r,'image/jpeg',q)})}
+async function make(p,k,mode,bg){
+ var t=spec(k,p.w,p.h),c=document.createElement('canvas');c.width=t.W;c.height=t.H;var x=c.getContext('2d');
+ x.fillStyle=t.bg||bg;x.fillRect(0,0,t.W,t.H);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ var r=mode==='cover'?Math.max(t.W/p.w,t.H/p.h):Math.min(t.W/p.w,t.H/p.h),w=t.exact?t.W:p.w*r,h=t.exact?t.H:p.h*r;
+ x.drawImage(p.s,(t.W-w)/2,(t.H-h)/2,w,h);
+ var q=.9,b=await blob(c,q);while(t.max&&b.size>t.max&&q>.5){q-=.08;b=await blob(c,q)}
+ var o={k:k,W:t.W,H:t.H,b:b,up:r>1.05,big:!!t.max&&b.size>t.max};c.width=c.height=0;return o}
+function slug(t){return t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'')}
+function kb(n){return n>=1e6?(n/1e6).toFixed(2)+' MB':Math.round(n/1e3)+' KB'}
+$('run').onclick=async function(){
+ var ks=sets(),mode=$('mode').value,bg=$('bg').value,batch=isPro()?files:files.slice(0,FREE_LIMIT),base=slug($('base').value),used={},soft=[],bad=[],over=[],ok=0,pad=Math.max(2,String(batch.length).length);
+ clear();busy=true;ready();
+ for(var n=0;n<batch.length;n++){
+  var f=batch[n];$('status').textContent='Foto '+(n+1)+' von '+batch.length+' wird bearbeitet'+(isHeic(f)?' (HEIC dauert ein paar Sekunden)':'')+'…';
+  var p=null;try{p=await open(f);
+   var name=base?base+'-'+String(n+1).padStart(pad,'0'):(slug(f.name.replace(/\.[^.]+$/,''))||'photo'),u=name,z=2;while(used[u])u=name+'-'+z++;used[u]=1;
+   var row=document.createElement('div');row.className='row';var im=document.createElement('img');im.alt='';row.appendChild(im);
+   var d=document.createElement('div'),t=document.createElement('div');t.className='n';t.textContent=f.name;d.appendChild(t);row.appendChild(d);
+   var up=false;
+   for(var j=0;j<ks.length;j++){var o=await make(p,ks[j],mode,bg);up=up||o.up;if(o.big)over.push(f.name);
+    outputs.push({path:ks[j]+'/'+u+'.jpg',blob:o.b});var l=URL.createObjectURL(o.b);urls.push(l);if(!j)im.src=l;
+    var a=document.createElement('a');a.href=l;a.download=u+'-'+ks[j]+'.jpg';a.textContent=LABEL[ks[j]];a.title=o.W+'×'+o.H+', '+kb(o.b.size);a.setAttribute('aria-label',f.name+' für '+LABEL[ks[j]]+' herunterladen');d.appendChild(a)}
+   if(up)soft.push(f.name);$('res').appendChild(row);ok++;
+  }catch(e){bad.push(f.name+' ('+e.message+')')}finally{if(p)p.done()}
+ }
+ busy=false;ready();$('zip').disabled=!outputs.length;
+ $('status').innerHTML='Fertig: '+ok+' Foto(s) × '+ks.length+' Marktplätze = '+outputs.length+' Dateien.'+(!outputs.length?'':isPro()?' Lade alles als eine ZIP-Datei herunter oder wähle unten einzelne Dateien.':' Lade sie unten einzeln herunter. Mit <a href="#pro">Pro</a> bekommst du alle Ordner in einer ZIP-Datei.');
+ var w=[];if(bad.length)w.push('Übersprungen: '+bad.join('; ')+'.');if(soft.length)w.push('Für mindestens einen Marktplatz vergrößert, bitte Schärfe prüfen: '+soft.join(', ')+'.');if(over.length)w.push('Für Etsy noch über 1 MB: '+over.join(', ')+'.');
+ $('warns').textContent=w.join(' ')};
+$('zip').onclick=async function(){if(!isPro()){document.getElementById('pro').scrollIntoView({behavior:'smooth'});return}
+ var z=new JSZip();outputs.forEach(function(o){z.file(o.path,o.blob)});$('status').textContent='ZIP-Datei wird erstellt…';
+ var b=await z.generateAsync({type:'blob',compression:'STORE'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(slug($('base').value)||'shopphoto-kit')+'-all-marketplaces.zip';a.click();$('status').textContent='ZIP-Datei fertig: '+outputs.length+' Dateien, '+kb(b.size)+'.'};
+})();
+</script>
+</main><footer class="site"><div><a href="/terms">Nutzungsbedingungen</a><a href="/privacy">Datenschutz</a><a href="/refund">Rückerstattung</a><a href="/">Alle Tools (Englisch)</a><a href="mailto:13553051405@163.com">Kontakt</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>
