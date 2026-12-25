@@ -88,7 +88,7 @@ document.getElementById('go').onclick = async () => {{
 <li><strong>License status:</strong> when you activate Pro, your license key is sent to Creem to check that it is valid, and the result is stored in your browser's local storage.</li>
 <li><strong>Hosting logs:</strong> our host, Cloudflare, may process standard technical data such as IP address and browser type to deliver and secure the website.</li>
 <li><strong>Support emails:</strong> if you email us, we keep the conversation to help you.</li></ul>
-<h2>Analytics and cookies</h2><p>We use Cloudflare Web Analytics to count page views. It does not use cookies or track you across sites. We do not use advertising or tracking cookies.</p>
+<h2>Analytics and cookies</h2><p>We use Cloudflare Web Analytics to count page views. It does not use cookies or track you across sites. We do not use advertising or tracking cookies.</p><p>The home page footer shows a small badge image from neeed.directory, a product directory that lists us. When it loads, that site receives your IP address, as with any image on the web. No photos are sent.</p>
 <h2>Your rights</h2><p>You can ask us to access, correct or delete the personal data we hold about you by emailing <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>Changes</h2><p>We will post any changes to this policy on this page.</p>
 """),
