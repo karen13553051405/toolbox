@@ -55,7 +55,7 @@ document.getElementById('go').onclick = async () => {{
 <p class="lead">Use it free for small batches. Pay once for Pro, with no subscription.</p>
 <div class="plans">
  <div class="card"><h3>Free</h3><div class="price">$0</div>
-  <ul><li>Up to 10 photos per batch</li><li>All marketplace presets and custom sizes</li><li>JPG, PNG and WebP output</li><li>Download photos one by one</li></ul>
+  <ul><li>Up to 10 photos per batch</li><li><a href="/heic-to-jpg">HEIC to JPG</a>: 50 photos per batch, with ZIP download</li><li>All marketplace presets and custom sizes</li><li>JPG, PNG and WebP output</li><li>Download photos one by one</li></ul>
   <a class="btn secondary" href="/">Start resizing</a></div>
  <div class="card"><h3>Pro (lifetime)</h3><div class="price">$19 <span class="note">one-time</span></div>
   <ul><li>Unlimited photos per batch</li><li>Download everything as one ZIP</li><li><a href="/multi-marketplace-photos">Every marketplace at once</a>: one ZIP with a folder each for Etsy, Amazon, Shopify and eBay</li><li>Works on every ShopPhoto Kit tool: the resizer, compressor, watermark tool, white background tool, photo renamer, HEIC converter and every tool we add later</li><li>Email support</li></ul>
@@ -1279,23 +1279,24 @@ HEIC = r"""
 <div><label for="max">Size</label><select id="max"><option value="0" selected>Keep original size</option><option value="4000">Longest side up to 4000 px</option><option value="3000">Longest side up to 3000 px</option><option value="2000">Longest side up to 2000 px</option></select></div>
 <div><label for="bg">Transparent areas</label><select id="bg"><option value="#ffffff" selected>Fill with white</option><option value="keep">Keep transparent (PNG only)</option></select></div>
 </div>
-<p><button id="run" class="btn" disabled>Convert photos</button> <button id="zip" class="btn secondary" disabled>Download all as ZIP (Pro)</button></p>
+<p><button id="run" class="btn" disabled>Convert photos</button> <button id="zip" class="btn secondary" disabled>Download all as ZIP</button></p>
 <p id="status" class="note" aria-live="polite"></p>
 <div id="grid" class="grid"></div>
 </div>
-<p class="note">Free: up to 10 photos per batch, downloaded one by one. <a href="/pricing">Pro</a> unlocks unlimited batches and ZIP download on every ShopPhoto Kit tool. Already bought? <a href="/activate">Activate your key</a>.</p>
+<p class="note">Free: up to 50 photos per batch, with ZIP download. <a href="/pricing">Pro</a> removes the limit here and on every ShopPhoto Kit tool. Already bought? <a href="/activate">Activate your key</a>.</p>
 <h2>How to convert HEIC to JPG in bulk</h2>
 <ol>
 <li>Get the photos onto your computer, or open this page on your phone.</li>
 <li>Drop them all into the box above. In the file window you can press Ctrl+A (Cmd+A on a Mac) to select a whole folder.</li>
 <li>Keep "JPG, high quality" and "Keep original size", then press <strong>Convert photos</strong>.</li>
-<li>Download the JPGs. Your HEIC originals aren't changed.</li>
+<li>Press <strong>Download all as ZIP</strong>, or save photos one by one. Your HEIC originals aren't changed.</li>
 </ol>
 <div class="tablewrap"><table>
 <tr><th></th><th>Free</th><th><a href="/pricing">Pro</a>, $19 once</th></tr>
-<tr><td>Photos per batch</td><td>10, as many batches as you like</td><td>Unlimited</td></tr>
-<tr><td>Download</td><td>One photo at a time</td><td>One photo at a time or all in one ZIP</td></tr>
-<tr><td>Quality, size, watermark</td><td>Full quality, original size, no watermark</td><td>The same</td></tr>
+<tr><td>Photos per batch</td><td>50, as many batches as you like</td><td>Unlimited</td></tr>
+<tr><td>Download</td><td>One by one or all in one ZIP</td><td>The same</td></tr>
+<tr><td>Quality, size, watermark</td><td>High quality, original size, no watermark</td><td>The same</td></tr>
+<tr><td><a href="/multi-marketplace-photos">Sizes for every marketplace in one go</a></td><td>10 photos, downloaded one by one</td><td>Unlimited, one ZIP with a folder per marketplace</td></tr>
 </table></div>
 <h2>Do you need to convert HEIC for your marketplace?</h2>
 <p>Not always. Etsy, eBay and Shopify now accept HEIC uploads. Amazon does not, and neither do many other sites, desktop apps and print or wholesale partners. Here is what each platform's help pages list:</p>
@@ -1336,7 +1337,7 @@ HEIC = r"""
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 (function(){
-var FREE_LIMIT=10;function isPro(){try{return localStorage.getItem('spk_pro')==='1'}catch(e){return false}}
+var FREE_LIMIT=50;function isPro(){try{return localStorage.getItem('spk_pro')==='1'}catch(e){return false}}
 function $(i){return document.getElementById(i)}
 var files=[],outputs=[],drop=$('drop'),input=$('file'),lib=null;
 drop.onclick=function(){input.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' ')input.click()};
@@ -1375,13 +1376,13 @@ $('run').onclick=async function(){
   await new Promise(function(r){setTimeout(r,0)})}
  var m='Done: converted '+outputs.length+' of '+batch.length+' photo(s).';
  if(errs.length)m+=' <span class="warn">'+errs.map(esc).join(' ')+'</span>';
- if(outputs.length&&!isPro())m+=' Download each one below, or <a href="/pricing">go Pro</a> to get them all as one ZIP.';
+ if(outputs.length)m+=' Selling these items? <a href="/multi-marketplace-photos">Make Etsy, Amazon, Shopify and eBay sizes from this batch</a>.';
  $('status').innerHTML=m;$('run').disabled=false;$('zip').disabled=!outputs.length};
-$('zip').onclick=async function(){if(!isPro()){location.href='/pricing';return}var z=new JSZip();outputs.forEach(function(o){z.file(o.name,o.blob)});var b=await z.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='shopphoto-kit-converted.zip';a.click()};
+$('zip').onclick=async function(){var z=new JSZip();outputs.forEach(function(o){z.file(o.name,o.blob)});var b=await z.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='shopphoto-kit-converted.zip';a.click()};
 })();
 </script>
 """
-guides["heic-to-jpg"]=("Bulk HEIC to JPG Converter (No Upload, Full Quality)", "Convert iPhone HEIC photos to JPG in bulk, in your browser. No upload, no install, no watermark, original size kept. Free for 10 photos per batch.", "legal", HEIC)
+guides["heic-to-jpg"]=("Bulk HEIC to JPG Converter (No Upload, Full Quality)", "Convert iPhone HEIC photos to JPG in bulk, in your browser. No upload, no install, no watermark, original size kept. Free for 50 photos at a time, with ZIP download.", "legal", HEIC)
 MULTI = r"""
 <h1>Resize one batch of photos for every marketplace</h1>
 <p class="lead">Sell the same product on Etsy, Amazon, Shopify and eBay? Drop your photos in once and get a correctly sized set for each, sorted into folders. iPhone HEIC photos work too. Everything runs in your browser; your photos are never uploaded.</p>
