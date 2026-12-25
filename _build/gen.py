@@ -50,20 +50,25 @@ document.getElementById('go').onclick = async () => {{
 }};
 </script>
 """),
-"pricing": ("Pricing", "ShopPhoto Kit pricing: free for small batches, one-time payment for Pro.", "", f"""
-<h1>Simple pricing</h1>
-<p class="lead">Use it free for small batches. Pay once for Pro, with no subscription.</p>
+"pricing": ("Pricing: Pro for $19, Once", "Resize a whole shoot for Etsy, Amazon, Shopify and eBay in one go. $19 once, no subscription, 14-day money-back guarantee. Free for up to 10 photos.", "", f"""
+<h1>One shoot, ready for every marketplace</h1>
+<p class="lead">With Pro, you drop in the whole shoot once and get one ZIP with a folder for each marketplace, every photo already the right size. Pay once, no subscription.</p>
+<p><img src="/sample-sets.webp" width="1600" height="640" alt="One product photo turned into four folders: Etsy, Amazon, Shopify and eBay, each at its own size" style="width:100%;height:auto;border-radius:10px"></p>
+<p class="note">Sample picture. Each photo in your batch gets the same set.</p>
 <div class="plans">
  <div class="card"><h3>Free</h3><div class="price">$0</div>
   <ul><li>Up to 10 photos per batch</li><li><a href="/heic-to-jpg">HEIC to JPG</a>: 50 photos per batch, with ZIP download</li><li>All marketplace presets and custom sizes</li><li>JPG, PNG and WebP output</li><li>Download photos one by one</li></ul>
   <a class="btn secondary" href="/">Start resizing</a></div>
- <div class="card"><h3>Pro (lifetime)</h3><div class="price">$19 <span class="note">one-time</span></div>
-  <ul><li>Unlimited photos per batch</li><li>Download everything as one ZIP</li><li><a href="/multi-marketplace-photos">Every marketplace at once</a>: one ZIP with a folder each for Etsy, Amazon, Shopify and eBay</li><li>Works on every ShopPhoto Kit tool: the resizer, compressor, watermark tool, white background tool, photo renamer, HEIC converter and every tool we add later</li><li>Email support</li></ul>
+ <div class="card"><h3>Pro (lifetime)</h3><div class="price">$19 <span class="note" style="font-weight:400">once, no subscription</span></div>
+  <ul><li><strong><a href="/multi-marketplace-photos">Every marketplace at once</a>:</strong> one ZIP with a folder each for Etsy, Amazon, Shopify and eBay</li><li>No limit on photos per batch, on every tool</li><li>ZIP download on every tool, instead of saving photos one by one</li><li>Includes the resizer, compressor, watermark, white background, renamer, Etsy photo checker and every tool we add later</li><li>Email support</li></ul>
   <a class="btn" id="buy" href="https://www.creem.io/product/prod_6rYt5t8qH9je714pVt8z6k">Buy Pro – $19</a>
-  <p class="note">Payments are processed securely by our reseller Creem, which handles checkout, invoices and sales tax. After purchase your license key is shown on the confirmation page and sent by email. <a href="/activate">Enter it here</a> to unlock Pro.</p></div>
+  <p><strong>14-day money-back guarantee.</strong> If it doesn't suit your shop, email us for a <a href="/refund">refund</a>.</p>
+  <p class="note">Secure checkout by Creem, which handles invoices and sales tax. The seller name shown there is chuangjiyuan, our store account. Your license key appears right after payment and is also emailed to you. <a href="/activate">Enter it here</a> to unlock Pro.</p></div>
 </div>
 <h2>Questions</h2>
 <p><strong>Is it a subscription?</strong> No. Pro is a single payment for lifetime access to all ShopPhoto Kit batch tools, including new ones as we add them.</p>
+<p><strong>Can I try it first?</strong> Yes. <a href="/multi-marketplace-photos">Run up to 10 photos</a> for free, with the same sizes and quality as Pro. If they look right, Pro does the same for the whole shoot.</p>
+<p><strong>Can I use it on more than one device?</strong> Pro is unlocked in the browser where you enter your key. Email us if you need help moving it.</p>
 <p><strong>Can I get a refund?</strong> Yes, within 14 days. See our <a href="/refund">refund policy</a>.</p>
 <p><strong>Are my photos uploaded?</strong> No. All processing happens in your browser.</p>
 """),
@@ -1410,6 +1415,8 @@ MULTI = r"""
 </div>
 <p class="note">Free: up to 10 photos per batch for every marketplace, downloaded one by one. <a href="/pricing">Pro</a> is a one-time $19 for unlimited photos and one ZIP with a folder per marketplace, on this and every other ShopPhoto Kit tool. Already bought? <a href="/activate">Activate your key</a>.</p>
 <h2>What you get</h2>
+<p><img src="/sample-sets.webp" width="1600" height="640" alt="One product photo turned into four folders: Etsy, Amazon, Shopify and eBay, each at its own size" style="width:100%;height:auto;border-radius:10px"></p>
+<p class="note">Sample picture. Each photo in your batch gets the same set.</p>
 <div class="tablewrap"><table>
 <tr><th>Folder</th><th>Size</th><th>Why</th></tr>
 <tr><td><a href="/etsy-image-size">etsy</a></td><td>2000×2000 or 2668×2000 JPG, under 1 MB</td><td>Etsy recommends at least 2,000 px on both sides, and warns that files over 1 MB may not finish uploading on slow connections.</td></tr>
