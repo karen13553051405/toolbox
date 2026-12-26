@@ -2696,7 +2696,7 @@ guides["amazon-title-bulk-checker"]=("Amazon Title Bulk Checker: Find Every Titl
 CATALOG = r"""
 <h1>Rewrite your whole catalog for Amazon's 75-character titles, and every other marketplace</h1>
 <p class="lead">Send one listing report. Get back a spreadsheet with a new Amazon title and Item Highlights for every product, plus matching titles for eBay, Etsy and Shopify and in German, French and Spanish, ready for you to review.</p>
-<div class="card"><strong>Status: free pilot.</strong> This isn't for sale yet and there is nothing to pay. We're looking for a small number of sellers and agencies with real catalogs to try it and tell us what's wrong with it. <a href="#join">Ask to join</a></div>
+<div class="card"><strong>Status: free pilot.</strong> This isn't for sale yet and there is nothing to pay. We're looking for a small number of sellers and agencies with real catalogs to try it and tell us what's wrong with it. <a href="#join">Ask to join</a> or <a href="#sample">see a 10-product sample</a>.</div>
 <h2>Who it's for</h2>
 <ul>
 <li><strong>Amazon sellers with hundreds or thousands of SKUs</strong> whose titles went over the 75-character limit on July 27, 2026, and who don't want to rewrite them one by one.</li>
@@ -2729,6 +2729,7 @@ CATALOG = r"""
 <tr><td>Amazon.fr</td><td><code>Oakpaw Collier pour chien en cuir personnalisé, marron, taille M</code></td><td>64</td></tr>
 <tr><td>Amazon.es</td><td><code>Oakpaw Collar de cuero personalizado para perro, marrón, talla M</code></td><td>64</td></tr>
 </table></div>
+{SAMPLE10}
 <p class="note">Other Amazon stores can set their own title rules. During the pilot we keep every Amazon title within 75 characters unless you tell us otherwise.</p>
 <h2>Why not just accept Amazon's suggestions?</h2>
 <p>You can, and for a small shop that may be enough. Amazon's suggestions only change your Amazon listings, one at a time, and you still have to check that nothing important was dropped. This is for when you'd rather review a whole catalog in one spreadsheet and keep your other marketplaces and languages in step.</p>
@@ -2788,6 +2789,23 @@ $('cr-copy').addEventListener('click',function(){
 })();
 </script>
 """.replace("{EMAIL}", EMAIL)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalog_sample as _cs, html as _html
+_cs.check()
+def _sample10():
+    e=_html.escape
+    over=sum(len(r["before"])>75 for r in _cs.S)
+    lab=dict(_cs.COLS)
+    out=[f'<h2 id="sample">A 10-product sample, every column</h2><p>Ten made-up products from nine brands, plus one with no brand, the kind of mix an agency gets. {("All 10" if over==10 else str(over)+" of the 10")} original titles are over 75 characters. Every row below was drafted the way pilot catalogs are and then checked by script: Amazon titles in all four languages at 75 characters or fewer, highlights at 125 or fewer, eBay at 80, no characters Amazon rejects, no word used more than twice, brand first where there is one. <a href="/catalog-rewrite-sample.csv" download>Download the sample as a spreadsheet (CSV)</a>.</p>',
+         '<p class="note">German, French and Spanish usually run longer than English, so they are rewritten to fit, not translated word for word: a detail that doesn\'t fit moves to the highlights. The yellow notes are the part that saves the most time: they show what a reviewer has to check before upload.</p>']
+    for r in _cs.S:
+        rows="".join(f'<tr><td>{e(lab[k])}</td><td>{e(r[k]) if r[k] else "<em>left empty</em>"}</td><td>{len(r[k]) if r[k] else ""}</td></tr>' for k,_ in _cs.COLS[1:-1])
+        name=r["brand"] or "No brand"
+        out.append(f'<details class="cs"><summary><strong>{e(name)}</strong>: {e(r["amazon"])} <span class="note">({len(r["before"])} → {len(r["amazon"])} chars)</span></summary><div class="tablewrap"><table><tr><th>Field</th><th>Text</th><th>Chars</th></tr>{rows}</table></div><p class="csflag"><strong>Check before upload:</strong> {e(r["flags"])}</p></details>')
+    out.append('<style>details.cs{border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:8px 12px}details.cs summary{cursor:pointer}.csflag{background:#fff8db;border-radius:8px;padding:8px 10px}</style>')
+    return "\n".join(out)
+CATALOG = CATALOG.replace("{SAMPLE10}", _sample10())
+open(os.path.join(root, "catalog-rewrite-sample.csv"), "w", encoding="utf-8", newline="").write(_cs.csv_text())
 guides["catalog-rewrite"]=("Amazon Catalog Title Rewrite for 75 Characters, plus eBay, Etsy and Shopify (Free Pilot)", "Rewrite every Amazon title in your catalog to 75 characters with Item Highlights, plus eBay, Etsy and Shopify titles and German, French and Spanish versions. Free pilot for sellers and agencies.", "legal", CATALOG)
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
