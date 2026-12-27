@@ -2320,7 +2320,10 @@ $('zip').onclick=async function(){if(!isPro()){location.href='/pricing';return}v
 })();
 </script>
 """
-guides["etsy-unedited-photo"]=("Etsy Unedited Photo Rule 2026: Free Photo Checker", "Etsy now requires one unedited photo per listing. Check your photos for AI and editing traces, see which edits are allowed, and crop or resize without AI. Free.", "legal", UNEDIT)
+guides["etsy-unedited-photo"]=("Etsy Unedited Photo Rule 2026: Free Photo Checker", "Etsy now requires one unedited photo per listing. Check your photos for AI and editing traces, see which edits are allowed, and crop or resize without AI. Free.", "legal", UNEDIT.replace('Your photos stay in your browser.</p>', 'Your photos stay in your browser. <a href="/etsy-unbearbeitetes-foto" hreflang="de" lang="de">Auf Deutsch</a></p>', 1))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import unedit_de as _ud
+guides[_ud.SLUG]=(_ud.TITLE, _ud.DESC, "legal", _ud.build(UNEDIT))
 AFFIL = r"""
 <h1>Earn 40% as a ShopPhoto Kit partner</h1>
 <p class="lead">Do you write, film or teach for people who sell on Etsy, Amazon, Shopify or eBay? Share your link to ShopPhoto Kit and earn $7.60 on every $19 Pro sale it brings in.</p>
@@ -2534,6 +2537,7 @@ def loc_page(l):
      f'<h2>{t["faq"]}</h2>\n'+"\n".join(f"<p><strong>{a}</strong> {b}</p>" for a,b in t["q"])+
      f'\n<p class="note">{t["src"]} '+", ".join(f'<a href="/{s}">{n}</a>' for s,n,_,_ in rows)+f'. {t["heic"]} <a href="/vendor/LICENSES.txt">{t["lic"]}</a>.</p>\n'+act+"\n"+js)
 for _l in _T: guides[_l]=(_T[_l]["title"],_T[_l]["desc"],"legal",loc_page(_l))
+_t,_d,_c,_b=guides["de"]; guides["de"]=(_t,_d,_c,_b.replace('<h2 id="pro">','<p class="note"><strong>Neu bei Etsy:</strong> Die meisten Angebote brauchen ein unbearbeitetes Foto des echten Artikels. Zuschneiden, verkleinern und Wasserzeichen sind ohne KI erlaubt. <a href="/etsy-unbearbeitetes-foto">Regel lesen und Fotos prüfen</a>.</p>\n<h2 id="pro">',1))
 # ---- Browser extension page. Add Firefox here once addons.mozilla.org lists it.
 guides["browser-extension"]=("Browser Extension for Marketplace Sellers", "Free Microsoft Edge extension: check title length and Etsy tags, estimate Etsy fees and resize listing photos without leaving your browser.", "legal", """
 <h1>Check titles, tags and photos without leaving your listing</h1>
@@ -2813,6 +2817,13 @@ for slug,(title,desc,cls,body) in pages.items():
         h, t = HEAD.format(title=title, desc=desc, cls=cls, slug=slug), FOOT
         alt = "".join(f'<link rel="alternate" hreflang="{c}" href="https://shopphotokit.net/{u}">' for c,u in [("en","multi-marketplace-photos"),("zh","zh"),("de","de"),("fr","fr"),("es","es"),("x-default","multi-marketplace-photos")])
         if slug in LOCALES or slug == "multi-marketplace-photos": h = h.replace("</head>", alt + "</head>")
+        if slug in ("etsy-unedited-photo", "etsy-unbearbeitetes-foto"):
+            h = h.replace("</head>", "".join(f'<link rel="alternate" hreflang="{c}" href="https://shopphotokit.net/{u}">' for c,u in [("en","etsy-unedited-photo"),("de","etsy-unbearbeitetes-foto"),("x-default","etsy-unedited-photo")]) + "</head>")
+        if slug == "etsy-unbearbeitetes-foto":
+            n, o = _T["de"]["nav"], _T["de"]["foot"]
+            h = h.replace('lang="en"', 'lang="de"', 1)
+            h = re.sub(r"<nav>.*?</nav>", f'<nav><a href="/de#pro">{n[0]}</a><a href="/de#activate">{n[1]}</a><a href="/etsy-unedited-photo">English</a></nav>', h)
+            t = f'</main><footer class="site"><div><a href="/terms">{o[0]}</a><a href="/privacy">{o[1]}</a><a href="/refund">{o[2]}</a><a href="/">{o[3]}</a><a href="mailto:{EMAIL}">{o[4]}</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>'
         if slug in LOCALES:
             n, o = (("价格","激活"), ("服务条款","隐私政策","退款政策","全部工具（英文）","联系我们")) if slug == "zh" else (_T[slug]["nav"], _T[slug]["foot"])
             h = h.replace('lang="en"', 'lang="' + LOCALES[slug] + '"', 1)
