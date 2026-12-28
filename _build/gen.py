@@ -613,14 +613,15 @@ $('zip').onclick=async function(){if(!isPro()){location.href='/pricing';return}v
 """
 guides["watermark-product-photos"]=("Batch Watermark Product Photos Free (Text or Logo)", "Free batch watermark tool for Etsy and Shopify sellers: add your shop name or logo to many product photos at once, in a corner or tiled. Runs in your browser.", "legal", WATERMARK)
 WHITEBG = r"""
-<h1>Square white background for product photos</h1>
+<h1>Square white background maker for product photos</h1>
+<div class="card"><strong>Quick answer:</strong> drop your photos below and each one comes back as a <strong>square (1:1) image on a pure white background</strong>, RGB 255, 255, 255, with empty borders trimmed and the product centred at 85% of the frame. Sizes: 2000 × 2000 for Amazon and Etsy, 2048 for Shopify, 1600 for eBay, 1080 for Instagram. Free for up to 10 photos per batch, with no sign-up and no uploads.</div>
 <p class="lead">Turn a batch of product photos into centred, square images on a pure white (RGB 255, 255, 255) background, with the product filling the frame the way Amazon's main image rules expect. Everything runs in your browser; your photos are never uploaded.</p>
 <p class="note"><strong>Selling on Etsy?</strong> Most listings also need one unedited photo, and a cleaned-up background doesn't count. <a href="/etsy-unedited-photo">See the rule and check your photos</a>.</p>
 <div class="card">
 <div id="drop" class="drop" tabindex="0">Drop product photos here or click to choose (JPG, PNG, WebP)</div>
 <input id="file" type="file" accept="image/*" multiple hidden>
 <div class="controls">
-<div><label for="size">Canvas size</label><select id="size"><option value="2000" selected>2000 × 2000 (Amazon, Etsy)</option><option value="2048">2048 × 2048 (Shopify)</option><option value="1600">1600 × 1600 (eBay)</option><option value="1000">1000 × 1000 (smallest with Amazon zoom)</option></select></div>
+<div><label for="size">Canvas size</label><select id="size"><option value="2000" selected>2000 × 2000 (Amazon, Etsy)</option><option value="2048">2048 × 2048 (Shopify)</option><option value="1600">1600 × 1600 (eBay)</option><option value="1000">1000 × 1000 (smallest with Amazon zoom)</option><option value="1080">1080 × 1080 (Instagram)</option></select></div>
 <div><label for="fill">Product fills</label><select id="fill"><option value="0.85" selected>85% of the frame</option><option value="0.9">90%</option><option value="0.8">80%</option><option value="0.95">95%</option></select></div>
 <div><label for="trim">Trim empty borders first</label><select id="trim"><option value="1" selected>Yes: crop to the product</option><option value="0">No: keep the whole photo</option></select></div>
 <div><label for="clean">Off-white background</label><select id="clean"><option value="12" selected>Turn near-white to pure white</option><option value="24">Stronger (light grey backdrops)</option><option value="0">Leave as is</option></select></div>
@@ -633,6 +634,16 @@ WHITEBG = r"""
 <div id="grid" class="grid"></div>
 </div>
 <p class="note">Free: up to 10 photos per batch, downloaded one by one. <a href="/pricing">Pro</a> unlocks unlimited batches and ZIP download on every ShopPhoto Kit tool. Already bought? <a href="/activate">Activate your key</a>.</p>
+<h2>Free or Pro</h2>
+<div class="tablewrap"><table>
+<tr><th></th><th>Free</th><th>Pro ($19 once)</th></tr>
+<tr><td>Square white background, trim, 85% fill</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Photos per batch</td><td>10</td><td>Unlimited</td></tr>
+<tr><td>Download</td><td>One by one</td><td>One by one or one ZIP</td></tr>
+<tr><td>Same batch sized for Etsy, Amazon, Shopify, eBay and Instagram at once</td><td>10 photos, one by one</td><td>Unlimited, ZIP with a folder per marketplace</td></tr>
+<tr><td>Other tools (resize, compress, watermark, rename, HEIC to JPG)</td><td>10 per batch</td><td>Unlimited, ZIP</td></tr>
+</table></div>
+<p>If you list the same products on more than one marketplace, the <a href="/multi-marketplace-photos">all-marketplaces tool</a> makes every set from one batch, with Amazon's edges forced to pure white. That's where Pro saves the most time. <a href="/pricing">See pricing</a>.</p>
 <h2>What this tool does (and doesn't)</h2>
 <ul>
 <li><strong>Works best with</strong> photos shot on a white or very light backdrop, and PNGs with a transparent background (for example from a background remover). Transparent areas become pure white.</li>
@@ -651,8 +662,14 @@ WHITEBG = r"""
 <ul>
 <li>Shoot on white paper or a light box with even lighting. The less shadow on the backdrop, the cleaner the result.</li>
 <li>If a white product blends into the backdrop, choose <em>Leave as is</em> for the off-white option so its edges aren't touched.</li>
-<li>Next steps: <a href="/product-photo-checker">check the batch against marketplace rules</a> or <a href="/compress-photos-for-etsy">compress the files</a>.</li>
+<li>Next steps: <a href="/amazon-white-background-checker">check that the background reads as pure white</a>, <a href="/product-photo-checker">check the batch against marketplace rules</a> or <a href="/compress-photos-for-etsy">compress the files</a>.</li>
 </ul>
+<h2>Questions</h2>
+<p><strong>Does every marketplace want a square photo on white?</strong> No. Amazon's main image needs a pure white background, and square is the usual choice. Etsy shows a square crop in search results but recommends leaving room so the photo also works in landscape and portrait; <a href="/etsy-thumbnail-crop">preview the Etsy crops</a>. eBay's picture policy doesn't allow added borders, so for eBay you may prefer to resize without padding, which the <a href="/multi-marketplace-photos">all-marketplaces tool</a> does.</p>
+<p><strong>Will it remove my background?</strong> No. It cleans a white or near-white backdrop to pure white and turns transparent areas white. A coloured or busy background needs a background remover first, or a reshoot on white.</p>
+<p><strong>Can I make the background light grey instead?</strong> Yes, choose Light grey (#F5F5F5) as the canvas colour. Keep pure white for Amazon main images.</p>
+<p><strong>Is my product cut off?</strong> No. The whole product is scaled to fit inside the square, and the preview shows the first photo before you run the batch.</p>
+<p><strong>Can I use it on Etsy's unedited photo?</strong> No. A cleaned-up background means the photo is edited. Keep one straight-from-the-camera photo for that slot; see the <a href="/etsy-unedited-photo">unedited photo rule</a>.</p>
 <h2>Official sources</h2>
 <ul>
 <li><a href="https://sellercentral.amazon.com/gp/help/external/G1881" rel="nofollow">Amazon Seller Central: Product image requirements</a></li>
@@ -704,7 +721,7 @@ $('zip').onclick=async function(){if(!isPro()){location.href='/pricing';return}v
 })();
 </script>
 """
-guides["square-white-background"]=("Square White Background for Product Photos (Free, Batch)", "Free batch tool: center product photos on a square pure white (255, 255, 255) background, trim empty borders and fill 85% of the frame for Amazon main images. Runs in your browser.", "legal", WHITEBG)
+guides["square-white-background"]=("Square White Background for Product Photos: Free Batch Maker", "Put product photos on a square pure white (255, 255, 255) background in one batch: trims borders, centres the product at 85%, sizes for Amazon, Etsy, Shopify, eBay and Instagram. Free, runs in your browser.", "legal", WHITEBG)
 TITLES = r"""
 <h1>Title character limit checker: Amazon, eBay, Etsy (2026)</h1>
 <div class="card"><strong>Quick answer:</strong> title character limits in 2026 are <strong>Amazon 75</strong> (most categories, since July 27, 2026), <strong>eBay 80</strong>, <strong>Etsy 140</strong>, <strong>Google Shopping 150</strong> and <strong>Shopify 255</strong>. Spaces and punctuation count on all of them.</div>
