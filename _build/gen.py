@@ -2719,6 +2719,7 @@ CATALOG = r"""
 <h1>Rewrite your whole catalog for Amazon's 75-character titles, and every other marketplace</h1>
 <p class="lead">Send one listing report. Get back a spreadsheet with a new Amazon title and Item Highlights for every product, plus matching titles for eBay, Etsy and Shopify and in German, French and Spanish, ready for you to review.</p>
 <div class="card"><strong>Status: free pilot.</strong> This isn't for sale yet and there is nothing to pay. We're looking for a small number of sellers and agencies with real catalogs to try it and tell us what's wrong with it. <a href="#join">Ask to join</a> or <a href="#sample">see a 10-product sample</a>.</div>
+<div class="card"><strong>Agency that can't share client data?</strong> You don't have to. Send a plain list of 10 to 20 titles with no client name, SKU or account details, change the brand to a placeholder, or use products of your own. That's enough to judge the drafts. If your contract rules out any outside service, please don't send client data at all.</div>
 <h2>Who it's for</h2>
 <ul>
 <li><strong>Amazon sellers with hundreds or thousands of SKUs</strong> whose titles went over the 75-character limit on July 27, 2026, and who don't want to rewrite them one by one.</li>
@@ -2759,7 +2760,7 @@ CATALOG = r"""
 <ol>
 <li>Fill in the short form below. It writes an email for you; nothing is sent from this page.</li>
 <li>We reply within two business days, in English or Chinese, and tell you which report to export.</li>
-<li>You send the report, or just the rows you want to try. Pilot catalogs are done free, up to 100 products.</li>
+<li>You send the report, or just the rows you want to try. A list of titles is enough. Pilot catalogs are done free, up to 100 products.</li>
 <li>You get the spreadsheet back, check it, and tell us what you'd change. That feedback is the price of the pilot.</li>
 </ol>
 <p>Drafts are written with AI and then checked by rules for length, banned characters and repeated words. They're a first draft for you to review, not something to upload unread.</p>
