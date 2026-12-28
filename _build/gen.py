@@ -2428,6 +2428,7 @@ ZH = r"""
 <h2 id="activate">激活 Pro</h2>
 <div class="card"><label for="key">把激活码粘贴到这里</label><input id="key" type="text" autocomplete="off" placeholder="XXXXX-XXXXX-XXXXX-XXXXX">
 <p><button id="go" class="btn">激活</button></p><p id="msg" class="note" aria-live="polite"></p></div>
+<p>标题也要改？亚马逊标题现在限 75 字符，<a href="/zh-catalog">整店标题改写正在免费试用</a>。</p>
 <h2>常见问题</h2>
 <p><strong>会帮我抠图、换白底吗？</strong> 不会抠图。亚马逊主图要求产品背后也是纯白，本页只保证补的边是纯白。底色只是略灰的，可以先用<a href="/square-white-background">白底工具</a>（英文页面）处理。</p>
 <p><strong>原图很小怎么办？</strong> 尺寸能放大，但细节补不出来。被放大的照片会单独列出来，方便你决定要不要重拍。</p>
@@ -2811,6 +2812,8 @@ def _sample10():
 CATALOG = CATALOG.replace("{SAMPLE10}", _sample10())
 open(os.path.join(root, "catalog-rewrite-sample.csv"), "w", encoding="utf-8", newline="").write(_cs.csv_text())
 guides["catalog-rewrite"]=("Amazon Catalog Title Rewrite for 75 Characters, plus eBay, Etsy and Shopify (Free Pilot)", "Rewrite every Amazon title in your catalog to 75 characters with Item Highlights, plus eBay, Etsy and Shopify titles and German, French and Spanish versions. Free pilot for sellers and agencies.", "legal", CATALOG)
+import zh_catalog
+guides["zh-catalog"]=("整店标题改写：亚马逊 75 字符、多平台、多语言（免费试用）", "把整店亚马逊标题改到 75 字符以内，附 125 字符商品亮点，还可加 eBay、Etsy、Shopify 标题和德、法、西站标题。最多 100 个商品免费试用。", "legal", zh_catalog.page(EMAIL))
 pages.update(guides)
 for slug,(title,desc,cls,body) in pages.items():
     with open(os.path.join(root, slug + ".html"), "w") as f:
@@ -2824,6 +2827,13 @@ for slug,(title,desc,cls,body) in pages.items():
             h = h.replace('lang="en"', 'lang="de"', 1)
             h = re.sub(r"<nav>.*?</nav>", f'<nav><a href="/de#pro">{n[0]}</a><a href="/de#activate">{n[1]}</a><a href="/etsy-unedited-photo">English</a></nav>', h)
             t = f'</main><footer class="site"><div><a href="/terms">{o[0]}</a><a href="/privacy">{o[1]}</a><a href="/refund">{o[2]}</a><a href="/">{o[3]}</a><a href="mailto:{EMAIL}">{o[4]}</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>'
+        if slug in ("catalog-rewrite", "zh-catalog"):
+            h = h.replace("</head>", "".join(f'<link rel="alternate" hreflang="{c}" href="https://shopphotokit.net/{u}">' for c,u in [("en","catalog-rewrite"),("zh","zh-catalog"),("x-default","catalog-rewrite")]) + "</head>")
+        if slug == "zh-catalog":
+            h = h.replace('lang="en"', 'lang="zh-CN"', 1)
+            h = re.sub(r'<script src="/offer\.js[^>]*></script>', "", h)  # the photo-tool offer doesn't belong on this page
+            h = re.sub(r"<nav>.*?</nav>", '<nav><a href="#sample">样例</a><a href="/zh">图片工具</a><a href="/catalog-rewrite">English</a></nav>', h)
+            t = f'</main><footer class="site"><div><a href="/terms">服务条款</a><a href="/privacy">隐私政策</a><a href="/">全部工具（英文）</a><a href="mailto:{EMAIL}">联系我们</a></div><div>© 2026 ShopPhoto Kit</div></footer></body></html>'
         if slug in LOCALES:
             n, o = (("价格","激活"), ("服务条款","隐私政策","退款政策","全部工具（英文）","联系我们")) if slug == "zh" else (_T[slug]["nav"], _T[slug]["foot"])
             h = h.replace('lang="en"', 'lang="' + LOCALES[slug] + '"', 1)
